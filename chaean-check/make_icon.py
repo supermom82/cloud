@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""채안 체크 앱 아이콘 — icon.svg 를 PNG(512·192·180)로 만든다. `make` 로 실행."""
+"""채안이의 완벽한 하루 앱 아이콘 — icon.svg 를 PNG(512·192·180)로 만든다. `make` 로 실행."""
 import os
 os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/workspace/tmp/pw')
 from playwright.sync_api import sync_playwright

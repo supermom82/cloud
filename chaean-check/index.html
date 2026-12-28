@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>채안's 월~금 체크리스트</title>
-<meta name="description" content="채안의 월~금 체크리스트 — 할 일을 체크하면 달력에 병아리 얼굴 스티커가 찍혀요" />
+<title>채안이의 완벽한 하루</title>
+<meta name="description" content="채안이의 완벽한 하루 — 할 일을 체크하면 달력에 병아리 얼굴 스티커가 찍혀요" />
 <meta name="theme-color" content="#FFF9EA" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="채안 체크" />
+<meta name="apple-mobile-web-app-title" content="채안이의 완벽한 하루" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="manifest" href="manifest.webmanifest?v=20261228a" />
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261228a" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261228a" />
+<link rel="manifest" href="manifest.webmanifest?v=20261228b" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261228b" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261228b" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
   :root {
     --bg: #FFF9EA;
     --glow: #FFF0C2;
@@ -22,15 +25,20 @@
     --ink: #3D3120;
     --ink-2: #5C4B2E;
     --muted: #A3906C;
-    --accent: #F2AC2C;
-    --accent-d: #C98410;
-    --accent-t: #FFF4D4;
-    --accent-m: #F7DF9E;
+    --accent: #F2A61F;
+    --accent-d: #C17F0C;
+    --accent-t: #FFF3CC;
+    --accent-m: #F4D57E;
     --row-bg: #FFFBF0;
+    --done-bg: #FFF1C6;
+    --done-line: #F4DB93;
+    --done-ink: #A37F3F;
     --placeholder: #D3C39E;
     --radius: 18px;
+    --jua: 'Jua', 'Noto Sans KR', sans-serif;
     --shadow: 0 1px 2px rgba(60, 40, 30, .04), 0 4px 14px rgba(60, 40, 30, .05);
   }
+  .hidden { display: none !important; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
   html, body { height: 100%; }
@@ -60,16 +68,23 @@
   }
 
   /* ── 상단 헤더 ── */
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; }
-  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .brand-ico { flex: none; width: 34px; height: 34px; display: block; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1 1 auto; }
+  .brand-ico { flex: none; width: 42px; height: 42px; display: block; filter: drop-shadow(0 2px 2px rgba(120, 80, 50, .14)); }
   .brand-ico svg { display: block; width: 100%; height: 100%; }
-  h1 { margin: 0; display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
-  h1 .who { font-size: 12.5px; font-weight: 800; letter-spacing: .01em; color: var(--accent-d); }
-  h1 .what { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+  h1 {
+    margin: 0; min-width: 0;
+    font-family: var(--jua);
+    font-weight: 400;
+    font-size: clamp(20px, 6.9vw, 27px);
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
   .top-actions { display: flex; align-items: center; gap: 6px; flex: none; }
   .icon-btn {
-    width: 32px; height: 32px; padding: 0; border-radius: 50%;
+    width: 34px; height: 34px; padding: 0; border-radius: 50%;
     border: 1.5px solid var(--accent-m); background: var(--card); color: var(--accent-d);
     display: flex; align-items: center; justify-content: center;
     -webkit-appearance: none; appearance: none;
@@ -80,20 +95,12 @@
   .icon-btn.off { background: var(--accent-t); color: var(--muted); border-color: var(--line); }
   .icon-btn.off .ico-on { display: none; }
   .icon-btn.off .ico-off { display: block; }
-  .install-btn {
-    white-space: nowrap; font-size: 11.5px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em;
-    padding: 6px 10px; border: 1.5px solid var(--accent-m); border-radius: 999px;
-    background: var(--card); color: var(--accent-d);
-    -webkit-appearance: none; appearance: none;
-    transition: background .15s, transform .1s;
-  }
-  .install-btn:active { background: var(--accent-t); transform: scale(.96); }
 
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 
   /* ── 달력 ── */
-  .cal-card { padding: 9px 12px 7px; }
-  .cal-head { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 3px; }
+  .cal-card { padding: 10px 12px 8px; }
+  .cal-head { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 4px; }
   .nav-btn {
     width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
     background: var(--accent-t); color: var(--accent-d);
@@ -102,33 +109,36 @@
     transition: background .15s, transform .1s;
   }
   .nav-btn:active { transform: scale(.9); }
-  #month-label { margin: 0; min-width: 112px; text-align: center; font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  #month-label {
+    margin: 0; min-width: 112px; text-align: center; font-family: var(--jua); font-weight: 400;
+    font-size: 20px; letter-spacing: 0; line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--ink);
+  }
   .cal-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
   .wd { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 1px 0 3px; letter-spacing: .04em; }
-  .day-slot, .day { height: 43px; }
+  .day-slot, .day { height: 46px; }
   .day {
     position: relative; display: flex; align-items: center; justify-content: center;
     border: 0; padding: 0; background: transparent; -webkit-appearance: none; appearance: none;
   }
   .day .circle {
-    position: relative; width: 37px; height: 37px; border-radius: 50%; padding: 2.5px;
+    position: relative; width: 38px; height: 38px; border-radius: 50%; padding: 3px;
     background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), var(--accent-m) 0);
-    display: flex; transition: box-shadow .15s, transform .1s;
+    display: flex; transition: box-shadow .15s, transform .1s; box-shadow: 0 1px 1.5px rgba(120, 80, 50, .06);
   }
   .day .disc {
     flex: 1 1 auto; width: 100%; height: 100%; border-radius: 50%; background: #fff;
     display: flex; align-items: center; justify-content: center;
     font-size: 14.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: -.01em;
   }
-  .day.partial .disc { color: var(--accent-d); }
+  .day.partial .disc { color: var(--accent-d); font-weight: 800; }
   .day:active .circle { transform: scale(.92); }
   .day.selected .circle { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
   .day.today::after {
-    content: ""; position: absolute; left: 50%; bottom: -1px; width: 4px; height: 4px; margin-left: -2px;
+    content: ""; position: absolute; left: 50%; bottom: -1px; width: 5px; height: 5px; margin-left: -2.5px;
     border-radius: 50%; background: var(--accent-d);
   }
-  .day.done .circle { padding: 0; background: transparent; }
-  .day.done .stk { display: block; width: 100%; height: 100%; transform: rotate(var(--tilt, 0deg)); }
+  .day.done .circle { width: 43px; height: 43px; padding: 0; background: transparent; box-shadow: none; }
+  .day.done .stk { display: block; width: 100%; height: 100%; transform: rotate(var(--tilt, 0deg)); filter: drop-shadow(0 2px 2px rgba(120, 80, 50, .2)); }
   .day.done .stk svg { display: block; width: 100%; height: 100%; }
   .day.just-done .circle { animation: stickerPop .52s cubic-bezier(.2, 1.45, .45, 1) both; }
   @keyframes stickerPop {
@@ -149,7 +159,10 @@
   /* ── 선택한 날짜 구분선 ── */
   .day-bar { display: flex; align-items: center; gap: 9px; padding: 1px 6px 0; min-height: 26px; }
   .day-title { display: flex; align-items: center; gap: 6px; flex: none; }
-  #day-label { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #day-label {
+    margin: 0; font-family: var(--jua); font-weight: 400; font-size: 18px; letter-spacing: 0; line-height: 1.3;
+    color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
   .today-chip {
     font-size: 10.5px; font-weight: 800; line-height: 1.3; color: #fff; background: var(--accent);
     border-radius: 999px; padding: 2px 7px; letter-spacing: 0;
@@ -164,9 +177,9 @@
 
   /* ── 체크리스트 ── */
   .list-card { padding: 9px 9px 9px; }
-  .tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .tasks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .task {
-    display: flex; align-items: center; gap: 9px; height: 35px; padding: 0 10px 0 7px;
+    display: flex; align-items: center; gap: 9px; height: 35px; min-width: 0; padding: 0 10px 0 7px;
     border-radius: 12px; background: var(--row-bg); border: 1.5px solid transparent;
     transition: background .15s, border-color .15s;
   }
@@ -182,11 +195,15 @@
     width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round;
     opacity: 0; transform: scale(.4); transition: opacity .12s, transform .16s cubic-bezier(.2, 1.5, .4, 1);
   }
+  .task.done { background: var(--done-bg); border-color: var(--done-line); }
   .task.done .check { background: var(--accent); border-color: var(--accent); }
   .task.done .check svg { opacity: 1; transform: scale(1); }
   .check.tick { animation: tickPop .3s ease; }
   @keyframes tickPop { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
-  .task.done input { color: #B9A99F; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .task.done input {
+    color: var(--done-ink); text-decoration: line-through; text-decoration-thickness: 1.6px;
+    text-decoration-color: var(--accent);
+  }
   .task input {
     flex: 1 1 auto; min-width: 0; height: 32px; padding: 0; border: 0; outline: none; background: transparent;
     font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.2;
@@ -197,50 +214,6 @@
 
   .hint { margin: 0; text-align: center; font-size: 11px; line-height: 1.4; color: var(--muted); }
 
-  /* ── 홈 화면에 추가 모달 ── */
-  .hidden { display: none !important; }
-  .install-modal {
-    position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
-    padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
-    background: rgba(50, 36, 28, .45); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
-  }
-  .install-sheet {
-    width: 100%; max-width: 360px; max-height: 84vh; overflow-y: auto; background: var(--card);
-    border-radius: var(--radius); box-shadow: 0 10px 34px rgba(50, 36, 28, .22);
-    padding: 17px 18px 16px; animation: install-pop .16s ease-out;
-  }
-  @keyframes install-pop { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
-  .install-head { display: flex; align-items: flex-start; gap: 8px; }
-  .install-head h2 { flex: 1 1 auto; margin: 0; font-size: 18px; font-weight: 800; line-height: 1.35; color: var(--ink); word-break: keep-all; }
-  .install-close {
-    flex: none; width: 30px; height: 30px; margin: -3px -4px 0 0; padding: 0; border: 0; border-radius: 50%;
-    background: var(--row-bg); color: var(--ink-2); font-size: 14px; font-weight: 700; line-height: 1;
-  }
-  .install-lead { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
-  .install-lead b { color: var(--ink); }
-  .install-steps { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: ins; display: grid; gap: 8px; }
-  .install-steps li { counter-increment: ins; display: flex; gap: 9px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--ink); word-break: keep-all; }
-  .install-steps li b { color: var(--accent-d); }
-  .install-steps li::before {
-    content: counter(ins); flex: none; width: 19px; height: 19px; margin-top: 1px; border-radius: 50%;
-    background: var(--accent-t); color: var(--accent-d); font-size: 11.5px; font-weight: 900;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .install-actions { margin-top: 14px; display: flex; gap: 8px; }
-  .install-copy {
-    flex: 1 1 auto; padding: 9px 12px; border: 1.5px solid var(--accent); border-radius: 999px;
-    background: #fff; color: var(--accent-d); font-size: 12.5px; font-weight: 700;
-  }
-  .install-copy.ok { border-color: #4E9A63; color: #4E9A63; background: #EAF6ED; }
-  .install-note { margin: 12px 0 0; font-size: 11px; font-weight: 700; line-height: 1.55; color: var(--muted); word-break: keep-all; }
-  .install-toast {
-    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 95;
-    transform: translate(-50%, 8px); max-width: calc(100vw - 32px); padding: 9px 14px; border-radius: 999px;
-    background: #3B2F2A; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.4; text-align: center;
-    opacity: 0; pointer-events: none; transition: opacity .16s ease, transform .16s ease;
-  }
-  .install-toast.show { opacity: 1; transform: translate(-50%, 0); }
-
   @media (prefers-reduced-motion: reduce) {
     .day.just-done .circle, .check.tick, .task.shake, .spark { animation: none; }
   }
@@ -250,19 +223,19 @@
 <main id="app">
   <header class="top">
     <div class="brand">
-      <span class="brand-ico" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF7DC" stroke="#F2DC96" stroke-width="2.5"/><g fill="#FFD65C" stroke="#E2A62B" stroke-width="2.4" stroke-linejoin="round">
+      <span class="brand-ico" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF3C2" stroke="#EBBE45" stroke-width="2.5"/><g fill="#FFD65C" stroke="#D6961C" stroke-width="2.9" stroke-linejoin="round">
   <path d="M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z"/>
   <path d="M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z"/>
   <path d="M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z"/>
 </g>
-<circle cx="60" cy="67" r="38" fill="#FFD75E" stroke="#E0A62C" stroke-width="2.6"/>
+<circle cx="60" cy="67" r="38" fill="#FFD352" stroke="#D6961C" stroke-width="3"/>
 <ellipse cx="45" cy="49" rx="11" ry="6" fill="#FFECA8" opacity=".75" transform="rotate(-28 45 49)"/>
 <ellipse cx="47" cy="64" rx="4.1" ry="5.2" fill="#463224"/><ellipse cx="73" cy="64" rx="4.1" ry="5.2" fill="#463224"/>
 <circle cx="48.4" cy="62.1" r="1.5" fill="#FFFFFF"/><circle cx="74.4" cy="62.1" r="1.5" fill="#FFFFFF"/>
-<circle cx="39" cy="78" r="5.4" fill="#FFA46B" opacity=".72"/><circle cx="81" cy="78" r="5.4" fill="#FFA46B" opacity=".72"/>
+<circle cx="39" cy="78" r="5.6" fill="#FF9860" opacity=".8"/><circle cx="81" cy="78" r="5.6" fill="#FF9860" opacity=".8"/>
 <path d="M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z" fill="#E8872B" stroke="#D4761F" stroke-width="1.7" stroke-linejoin="round"/>
 <path d="M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z" fill="#F99B3A" stroke="#DD7E24" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-      <h1><span class="who">채안's</span><span class="what">월~금 체크리스트</span></h1>
+      <h1>채안이의 완벽한 하루</h1>
     </div>
     <div class="top-actions">
       <button type="button" id="sound-btn" class="icon-btn" aria-label="소리 끄기" aria-pressed="true" title="소리">
@@ -276,7 +249,6 @@
           <path d="M16 9.5l5 5M21 9.5l-5 5"/>
         </svg>
       </button>
-      <button type="button" id="install-btn" class="install-btn">📲 홈 추가</button>
     </div>
   </header>
 
@@ -309,17 +281,6 @@
   <p class="hint">할 일은 매일 그대로 남아요 · 날짜 동그라미를 누르면 그날 기록을 볼 수 있어요</p>
 </main>
 
-<div id="install-modal" class="install-modal hidden" role="dialog" aria-modal="true" aria-labelledby="install-title">
-  <div class="install-sheet" role="document">
-    <div class="install-head">
-      <h2 id="install-title">📲 홈 화면에 추가</h2>
-      <button type="button" id="install-close" class="install-close" aria-label="닫기">✕</button>
-    </div>
-    <div id="install-body"></div>
-  </div>
-</div>
-<div id="install-toast" class="install-toast" role="status" aria-live="polite"></div>
-
 <script>
 (function () {
   'use strict';
@@ -327,7 +288,7 @@
   var STORAGE_KEY = 'chaean_check_v1';
   var TASK_COUNT = 8;
   var WD_KO = ['일', '월', '화', '수', '목', '금', '토'];
-  var STICKER_SVG = '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF7DC" stroke="#F2DC96" stroke-width="2.5"/><g fill="#FFD65C" stroke="#E2A62B" stroke-width="2.4" stroke-linejoin="round"> <path d="M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z"/> <path d="M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z"/> <path d="M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z"/> </g> <circle cx="60" cy="67" r="38" fill="#FFD75E" stroke="#E0A62C" stroke-width="2.6"/> <ellipse cx="45" cy="49" rx="11" ry="6" fill="#FFECA8" opacity=".75" transform="rotate(-28 45 49)"/> <ellipse cx="47" cy="64" rx="4.1" ry="5.2" fill="#463224"/><ellipse cx="73" cy="64" rx="4.1" ry="5.2" fill="#463224"/> <circle cx="48.4" cy="62.1" r="1.5" fill="#FFFFFF"/><circle cx="74.4" cy="62.1" r="1.5" fill="#FFFFFF"/> <circle cx="39" cy="78" r="5.4" fill="#FFA46B" opacity=".72"/><circle cx="81" cy="78" r="5.4" fill="#FFA46B" opacity=".72"/> <path d="M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z" fill="#E8872B" stroke="#D4761F" stroke-width="1.7" stroke-linejoin="round"/> <path d="M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z" fill="#F99B3A" stroke="#DD7E24" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  var STICKER_SVG = '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF3C2" stroke="#EBBE45" stroke-width="2.5"/><g fill="#FFD65C" stroke="#D6961C" stroke-width="2.9" stroke-linejoin="round"> <path d="M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z"/> <path d="M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z"/> <path d="M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z"/> </g> <circle cx="60" cy="67" r="38" fill="#FFD352" stroke="#D6961C" stroke-width="3"/> <ellipse cx="45" cy="49" rx="11" ry="6" fill="#FFECA8" opacity=".75" transform="rotate(-28 45 49)"/> <ellipse cx="47" cy="64" rx="4.1" ry="5.2" fill="#463224"/><ellipse cx="73" cy="64" rx="4.1" ry="5.2" fill="#463224"/> <circle cx="48.4" cy="62.1" r="1.5" fill="#FFFFFF"/><circle cx="74.4" cy="62.1" r="1.5" fill="#FFFFFF"/> <circle cx="39" cy="78" r="5.6" fill="#FF9860" opacity=".8"/><circle cx="81" cy="78" r="5.6" fill="#FF9860" opacity=".8"/> <path d="M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z" fill="#E8872B" stroke="#D4761F" stroke-width="1.7" stroke-linejoin="round"/> <path d="M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z" fill="#F99B3A" stroke="#DD7E24" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
@@ -652,177 +613,5 @@
 })();
 </script>
 
-<script>
-/* ===================== 홈 화면에 추가 ===================== */
-(function () {
-  var btn = document.getElementById('install-btn');
-  var modal = document.getElementById('install-modal');
-  var modalBody = document.getElementById('install-body');
-  var closeBtn = document.getElementById('install-close');
-  var toastEl = document.getElementById('install-toast');
-  var deferredPrompt = null;
-  var lastFocus = null;
-  var toastTimer = null;
-  var prevOverflow = '';
-
-  function ua() { return navigator.userAgent || ''; }
-  function standaloneNow() {
-    try {
-      if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches || window.matchMedia('(display-mode: fullscreen)').matches)) return true;
-    } catch (err) {}
-    return window.navigator.standalone === true;
-  }
-  function syncButton() {
-    if (!btn) return;
-    if (standaloneNow()) { btn.classList.add('hidden'); btn.setAttribute('aria-hidden', 'true'); }
-    else { btn.classList.remove('hidden'); btn.removeAttribute('aria-hidden'); }
-  }
-  function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
-  }
-  function stepsHtml(steps) {
-    return '<ol class="install-steps">' + steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>';
-  }
-  function copyBtnHtml() {
-    return '<div class="install-actions"><button type="button" class="install-copy">📋 주소 복사</button></div>';
-  }
-  function guideHtml() {
-    var u = ua();
-    var ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
-    var android = /Android/.test(u);
-    var inApp = /KAKAOTALK|NAVER\(inapp|DaumApps|Instagram|FBAN|FBAV|FB_IAB|Line\/|Twitter|Threads|everytime|WhatsApp|Snapchat|Pinterest|TikTok|Musical_ly/i.test(u)
-      || (android && /;\s*wv\)/.test(u))
-      || (ios && !/Safari|CriOS|FxiOS|EdgiOS/.test(u));
-    if (inApp) {
-      return '<p class="install-lead">카카오톡 같은 앱 안에서는 홈 화면에 추가가 안 돼요.<br>먼저 <b>다른 브라우저(Safari·Chrome)</b>로 열어 주세요.</p>'
-        + stepsHtml([
-          '오른쪽 위 <b>⋮</b> (또는 <b>···</b>) 누르기',
-          '‘다른 브라우저로 열기’ → <b>Safari</b>나 <b>Chrome</b> 고르기',
-          '열린 화면에서 다시 <b>📲 홈 추가</b> 누르기'
-        ])
-        + copyBtnHtml()
-        + '<p class="install-note">주소를 복사해 Safari·Chrome 주소창에 붙여 넣어도 돼요.</p>';
-    }
-    if (ios) {
-      return '<p class="install-lead">아이폰·아이패드는 <b>Safari</b>에서 추가하는 게 가장 확실해요.</p>'
-        + stepsHtml([
-          '화면 아래 가운데 <b>공유 버튼(□↑)</b> 누르기',
-          '목록을 내려 <b>‘홈 화면에 추가’</b> 누르기',
-          '오른쪽 위 <b>‘추가’</b> 누르기'
-        ])
-        + copyBtnHtml()
-        + '<p class="install-note">Safari가 아니라면 주소를 복사해 Safari에서 열어 주세요.</p>';
-    }
-    if (android) {
-      return '<p class="install-lead">안드로이드 크롬에서는 메뉴에서 바로 추가할 수 있어요.</p>'
-        + stepsHtml([
-          '오른쪽 위 <b>⋮</b> 메뉴 누르기',
-          '<b>‘홈 화면에 추가’</b> 또는 <b>‘앱 설치’</b> 누르기',
-          '<b>‘추가’</b> 누르기'
-        ])
-        + copyBtnHtml()
-        + '<p class="install-note">메뉴에 항목이 없으면 주소를 복사해 크롬에서 열어 주세요.</p>';
-    }
-    return '<p class="install-lead">PC에서는 설치 아이콘이나 북마크로 바로가기를 만들 수 있어요.</p>'
-      + stepsHtml([
-          '주소창 오른쪽의 <b>설치 아이콘</b> 누르기 (없으면 <b>⭐ 북마크</b>)',
-          '<b>‘설치’</b> 또는 <b>‘완료’</b> 누르기'
-        ])
-      + '<p class="install-note">휴대폰으로 보신다면 Safari·크롬에서 열면 홈 화면에 추가할 수 있어요.</p>';
-  }
-  function copyAddress(el) {
-    var url = location.href;
-    function report(yes) {
-      if (yes) {
-        showToast('주소를 복사했어요');
-        if (el) { el.classList.add('ok'); el.textContent = '✓ 복사했어요'; }
-      } else {
-        showToast('주소를 복사하지 못했어요. 주소창을 길게 눌러 복사해 주세요');
-      }
-    }
-    function legacy() {
-      var done = false;
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = url;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
-        ta.style.width = '1px'; ta.style.height = '1px'; ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus(); ta.select();
-        try { ta.setSelectionRange(0, url.length); } catch (err) {}
-        done = document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch (err) { done = false; }
-      report(done);
-    }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { report(true); }, legacy);
-        return;
-      }
-    } catch (err) {}
-    legacy();
-  }
-  function openGuide() {
-    if (!modal || !modalBody) return;
-    modalBody.innerHTML = guideHtml();
-    var copyBtn = modalBody.querySelector('.install-copy');
-    if (copyBtn) copyBtn.addEventListener('click', function () { copyAddress(copyBtn); });
-    lastFocus = document.activeElement;
-    prevOverflow = document.body.style.overflow;
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-    if (closeBtn) { try { closeBtn.focus(); } catch (err) {} }
-  }
-  function closeGuide() {
-    if (!modal) return;
-    modal.classList.add('hidden');
-    document.body.style.overflow = prevOverflow || '';
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (err) {} }
-  }
-  if (btn) {
-    btn.addEventListener('click', function () {
-      if (deferredPrompt) {
-        var ev = deferredPrompt;
-        deferredPrompt = null;
-        try {
-          ev.prompt();
-          if (ev.userChoice && ev.userChoice.then) ev.userChoice.then(function () {}, function () {});
-          return;
-        } catch (err) {}
-      }
-      openGuide();
-    });
-  }
-  if (closeBtn) closeBtn.addEventListener('click', closeGuide);
-  if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeGuide(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeGuide();
-  });
-  window.addEventListener('beforeinstallprompt', function (e) {
-    if (e && e.preventDefault) e.preventDefault();
-    deferredPrompt = e;
-    syncButton();
-  });
-  window.addEventListener('appinstalled', function () {
-    deferredPrompt = null;
-    syncButton();
-    showToast('홈 화면에 추가됐어요');
-  });
-  if (window.matchMedia) {
-    try {
-      var mq = window.matchMedia('(display-mode: standalone)');
-      if (mq.addEventListener) mq.addEventListener('change', syncButton);
-      else if (mq.addListener) mq.addListener(syncButton);
-    } catch (err) {}
-  }
-  syncButton();
-})();
-</script>
 </body>
 </html>

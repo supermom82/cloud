@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>채안's 월~금 체크리스트</title>
+<meta name="description" content="채안의 월~금 체크리스트 — 할 일을 체크하면 달력에 병아리 얼굴 스티커가 찍혀요" />
+<meta name="theme-color" content="#FFF9EA" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="채안 체크" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="manifest" href="manifest.webmanifest?v=20261228a" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261228a" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261228a" />
+<style>
+  :root {
+    --bg: #FFF9EA;
+    --glow: #FFF0C2;
+    --card: #FFFFFF;
+    --line: #F3E6C3;
+    --ink: #3D3120;
+    --ink-2: #5C4B2E;
+    --muted: #A3906C;
+    --accent: #F2AC2C;
+    --accent-d: #C98410;
+    --accent-t: #FFF4D4;
+    --accent-m: #F7DF9E;
+    --row-bg: #FFFBF0;
+    --placeholder: #D3C39E;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(60, 40, 30, .04), 0 4px 14px rgba(60, 40, 30, .05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image: radial-gradient(130% 46% at 50% 0%, var(--glow) 0%, rgba(255, 255, 255, 0) 72%);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.4;
+    word-break: keep-all;
+    touch-action: manipulation;
+    overflow-x: hidden;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; touch-action: manipulation; }
+
+  #app {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  /* ── 상단 헤더 ── */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brand-ico { flex: none; width: 34px; height: 34px; display: block; }
+  .brand-ico svg { display: block; width: 100%; height: 100%; }
+  h1 { margin: 0; display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  h1 .who { font-size: 12.5px; font-weight: 800; letter-spacing: .01em; color: var(--accent-d); }
+  h1 .what { font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+  .icon-btn {
+    width: 32px; height: 32px; padding: 0; border-radius: 50%;
+    border: 1.5px solid var(--accent-m); background: var(--card); color: var(--accent-d);
+    display: flex; align-items: center; justify-content: center;
+    -webkit-appearance: none; appearance: none;
+    transition: background .15s, transform .1s;
+  }
+  .icon-btn:active { transform: scale(.92); }
+  .icon-btn .ico-off { display: none; }
+  .icon-btn.off { background: var(--accent-t); color: var(--muted); border-color: var(--line); }
+  .icon-btn.off .ico-on { display: none; }
+  .icon-btn.off .ico-off { display: block; }
+  .install-btn {
+    white-space: nowrap; font-size: 11.5px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em;
+    padding: 6px 10px; border: 1.5px solid var(--accent-m); border-radius: 999px;
+    background: var(--card); color: var(--accent-d);
+    -webkit-appearance: none; appearance: none;
+    transition: background .15s, transform .1s;
+  }
+  .install-btn:active { background: var(--accent-t); transform: scale(.96); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  /* ── 달력 ── */
+  .cal-card { padding: 9px 12px 7px; }
+  .cal-head { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 3px; }
+  .nav-btn {
+    width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
+    background: var(--accent-t); color: var(--accent-d);
+    display: flex; align-items: center; justify-content: center;
+    -webkit-appearance: none; appearance: none;
+    transition: background .15s, transform .1s;
+  }
+  .nav-btn:active { transform: scale(.9); }
+  #month-label { margin: 0; min-width: 112px; text-align: center; font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .cal-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .wd { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 1px 0 3px; letter-spacing: .04em; }
+  .day-slot, .day { height: 43px; }
+  .day {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    border: 0; padding: 0; background: transparent; -webkit-appearance: none; appearance: none;
+  }
+  .day .circle {
+    position: relative; width: 37px; height: 37px; border-radius: 50%; padding: 2.5px;
+    background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), var(--accent-m) 0);
+    display: flex; transition: box-shadow .15s, transform .1s;
+  }
+  .day .disc {
+    flex: 1 1 auto; width: 100%; height: 100%; border-radius: 50%; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+  }
+  .day.partial .disc { color: var(--accent-d); }
+  .day:active .circle { transform: scale(.92); }
+  .day.selected .circle { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
+  .day.today::after {
+    content: ""; position: absolute; left: 50%; bottom: -1px; width: 4px; height: 4px; margin-left: -2px;
+    border-radius: 50%; background: var(--accent-d);
+  }
+  .day.done .circle { padding: 0; background: transparent; }
+  .day.done .stk { display: block; width: 100%; height: 100%; transform: rotate(var(--tilt, 0deg)); }
+  .day.done .stk svg { display: block; width: 100%; height: 100%; }
+  .day.just-done .circle { animation: stickerPop .52s cubic-bezier(.2, 1.45, .45, 1) both; }
+  @keyframes stickerPop {
+    0% { transform: scale(.2) rotate(-24deg); opacity: 0; }
+    55% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .spark {
+    position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+    border-radius: 50%; pointer-events: none;
+    animation: sparkFly .66s ease-out forwards;
+  }
+  @keyframes sparkFly {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; }
+  }
+
+  /* ── 선택한 날짜 구분선 ── */
+  .day-bar { display: flex; align-items: center; gap: 9px; padding: 1px 6px 0; min-height: 26px; }
+  .day-title { display: flex; align-items: center; gap: 6px; flex: none; }
+  #day-label { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .today-chip {
+    font-size: 10.5px; font-weight: 800; line-height: 1.3; color: #fff; background: var(--accent);
+    border-radius: 999px; padding: 2px 7px; letter-spacing: 0;
+  }
+  .day-rule {
+    flex: 1 1 auto; min-width: 14px; height: 3px;
+    background-image: radial-gradient(circle, var(--accent-m) 1.2px, transparent 1.4px);
+    background-size: 7px 3px; background-repeat: repeat-x; background-position: left center;
+  }
+  .progress { flex: none; font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .progress.done { color: var(--accent-d); }
+
+  /* ── 체크리스트 ── */
+  .list-card { padding: 9px 9px 9px; }
+  .tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .task {
+    display: flex; align-items: center; gap: 9px; height: 35px; padding: 0 10px 0 7px;
+    border-radius: 12px; background: var(--row-bg); border: 1.5px solid transparent;
+    transition: background .15s, border-color .15s;
+  }
+  .task:focus-within { background: #fff; border-color: var(--accent-m); }
+  .check {
+    flex: none; width: 24px; height: 24px; padding: 0; border-radius: 50%;
+    border: 2px solid var(--accent-m); background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-appearance: none; appearance: none;
+    transition: background .12s, border-color .12s, transform .1s;
+  }
+  .check svg {
+    width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round;
+    opacity: 0; transform: scale(.4); transition: opacity .12s, transform .16s cubic-bezier(.2, 1.5, .4, 1);
+  }
+  .task.done .check { background: var(--accent); border-color: var(--accent); }
+  .task.done .check svg { opacity: 1; transform: scale(1); }
+  .check.tick { animation: tickPop .3s ease; }
+  @keyframes tickPop { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
+  .task.done input { color: #B9A99F; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .task input {
+    flex: 1 1 auto; min-width: 0; height: 32px; padding: 0; border: 0; outline: none; background: transparent;
+    font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.2;
+  }
+  .task input::placeholder { color: var(--placeholder); font-weight: 500; }
+  .task.shake { animation: shake .32s ease; }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+  .hint { margin: 0; text-align: center; font-size: 11px; line-height: 1.4; color: var(--muted); }
+
+  /* ── 홈 화면에 추가 모달 ── */
+  .hidden { display: none !important; }
+  .install-modal {
+    position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+    background: rgba(50, 36, 28, .45); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  }
+  .install-sheet {
+    width: 100%; max-width: 360px; max-height: 84vh; overflow-y: auto; background: var(--card);
+    border-radius: var(--radius); box-shadow: 0 10px 34px rgba(50, 36, 28, .22);
+    padding: 17px 18px 16px; animation: install-pop .16s ease-out;
+  }
+  @keyframes install-pop { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+  .install-head { display: flex; align-items: flex-start; gap: 8px; }
+  .install-head h2 { flex: 1 1 auto; margin: 0; font-size: 18px; font-weight: 800; line-height: 1.35; color: var(--ink); word-break: keep-all; }
+  .install-close {
+    flex: none; width: 30px; height: 30px; margin: -3px -4px 0 0; padding: 0; border: 0; border-radius: 50%;
+    background: var(--row-bg); color: var(--ink-2); font-size: 14px; font-weight: 700; line-height: 1;
+  }
+  .install-lead { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+  .install-lead b { color: var(--ink); }
+  .install-steps { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: ins; display: grid; gap: 8px; }
+  .install-steps li { counter-increment: ins; display: flex; gap: 9px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+  .install-steps li b { color: var(--accent-d); }
+  .install-steps li::before {
+    content: counter(ins); flex: none; width: 19px; height: 19px; margin-top: 1px; border-radius: 50%;
+    background: var(--accent-t); color: var(--accent-d); font-size: 11.5px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .install-actions { margin-top: 14px; display: flex; gap: 8px; }
+  .install-copy {
+    flex: 1 1 auto; padding: 9px 12px; border: 1.5px solid var(--accent); border-radius: 999px;
+    background: #fff; color: var(--accent-d); font-size: 12.5px; font-weight: 700;
+  }
+  .install-copy.ok { border-color: #4E9A63; color: #4E9A63; background: #EAF6ED; }
+  .install-note { margin: 12px 0 0; font-size: 11px; font-weight: 700; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+  .install-toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 95;
+    transform: translate(-50%, 8px); max-width: calc(100vw - 32px); padding: 9px 14px; border-radius: 999px;
+    background: #3B2F2A; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.4; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .16s ease, transform .16s ease;
+  }
+  .install-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .day.just-done .circle, .check.tick, .task.shake, .spark { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main id="app">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-ico" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF7DC" stroke="#F2DC96" stroke-width="2.5"/><g fill="#FFD65C" stroke="#E2A62B" stroke-width="2.4" stroke-linejoin="round">
+  <path d="M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z"/>
+  <path d="M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z"/>
+  <path d="M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z"/>
+</g>
+<circle cx="60" cy="67" r="38" fill="#FFD75E" stroke="#E0A62C" stroke-width="2.6"/>
+<ellipse cx="45" cy="49" rx="11" ry="6" fill="#FFECA8" opacity=".75" transform="rotate(-28 45 49)"/>
+<ellipse cx="47" cy="64" rx="4.1" ry="5.2" fill="#463224"/><ellipse cx="73" cy="64" rx="4.1" ry="5.2" fill="#463224"/>
+<circle cx="48.4" cy="62.1" r="1.5" fill="#FFFFFF"/><circle cx="74.4" cy="62.1" r="1.5" fill="#FFFFFF"/>
+<circle cx="39" cy="78" r="5.4" fill="#FFA46B" opacity=".72"/><circle cx="81" cy="78" r="5.4" fill="#FFA46B" opacity=".72"/>
+<path d="M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z" fill="#E8872B" stroke="#D4761F" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z" fill="#F99B3A" stroke="#DD7E24" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+      <h1><span class="who">채안's</span><span class="what">월~금 체크리스트</span></h1>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="sound-btn" class="icon-btn" aria-label="소리 끄기" aria-pressed="true" title="소리">
+        <svg class="ico-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/>
+          <path d="M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/>
+          <path d="M18.2 6a8.5 8.5 0 0 1 0 12"/>
+        </svg>
+        <svg class="ico-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/>
+          <path d="M16 9.5l5 5M21 9.5l-5 5"/>
+        </svg>
+      </button>
+      <button type="button" id="install-btn" class="install-btn">📲 홈 추가</button>
+    </div>
+  </header>
+
+  <section class="card cal-card" aria-label="월~금 달력">
+    <div class="cal-head">
+      <button type="button" id="prev-month" class="nav-btn" aria-label="이전 달">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </button>
+      <h2 id="month-label">2026년 12월</h2>
+      <button type="button" id="next-month" class="nav-btn" aria-label="다음 달">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+      </button>
+    </div>
+    <div id="cal-grid" class="cal-grid"></div>
+  </section>
+
+  <div class="day-bar" aria-label="선택한 날짜와 진행 현황">
+    <div class="day-title">
+      <h2 id="day-label">12월 28일 (월)</h2>
+      <span id="today-chip" class="today-chip hidden">오늘</span>
+    </div>
+    <span class="day-rule" aria-hidden="true"></span>
+    <span id="progress" class="progress">할 일 0개</span>
+  </div>
+
+  <section class="card list-card" aria-label="체크리스트">
+    <ol id="tasks" class="tasks"></ol>
+  </section>
+
+  <p class="hint">할 일은 매일 그대로 남아요 · 날짜 동그라미를 누르면 그날 기록을 볼 수 있어요</p>
+</main>
+
+<div id="install-modal" class="install-modal hidden" role="dialog" aria-modal="true" aria-labelledby="install-title">
+  <div class="install-sheet" role="document">
+    <div class="install-head">
+      <h2 id="install-title">📲 홈 화면에 추가</h2>
+      <button type="button" id="install-close" class="install-close" aria-label="닫기">✕</button>
+    </div>
+    <div id="install-body"></div>
+  </div>
+</div>
+<div id="install-toast" class="install-toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'chaean_check_v1';
+  var TASK_COUNT = 8;
+  var WD_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  var STICKER_SVG = '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF7DC" stroke="#F2DC96" stroke-width="2.5"/><g fill="#FFD65C" stroke="#E2A62B" stroke-width="2.4" stroke-linejoin="round"> <path d="M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z"/> <path d="M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z"/> <path d="M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z"/> </g> <circle cx="60" cy="67" r="38" fill="#FFD75E" stroke="#E0A62C" stroke-width="2.6"/> <ellipse cx="45" cy="49" rx="11" ry="6" fill="#FFECA8" opacity=".75" transform="rotate(-28 45 49)"/> <ellipse cx="47" cy="64" rx="4.1" ry="5.2" fill="#463224"/><ellipse cx="73" cy="64" rx="4.1" ry="5.2" fill="#463224"/> <circle cx="48.4" cy="62.1" r="1.5" fill="#FFFFFF"/><circle cx="74.4" cy="62.1" r="1.5" fill="#FFFFFF"/> <circle cx="39" cy="78" r="5.4" fill="#FFA46B" opacity=".72"/><circle cx="81" cy="78" r="5.4" fill="#FFA46B" opacity=".72"/> <path d="M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z" fill="#E8872B" stroke="#D4761F" stroke-width="1.7" stroke-linejoin="round"/> <path d="M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z" fill="#F99B3A" stroke="#DD7E24" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseYmd(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function todayDate() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function weekdayDate(t) {
+    var dow = t.getDay();
+    if (dow >= 1 && dow <= 5) return t;
+    return new Date(t.getFullYear(), t.getMonth(), t.getDate() - (dow === 6 ? 1 : 2));
+  }
+
+  function defaultState() { return { tasks: ['', '', '', '', '', '', '', ''], checks: {}, sound: true }; }
+  function loadState() {
+    var s = defaultState();
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return s;
+      var d = JSON.parse(raw);
+      if (d && typeof d === 'object') {
+        if (Array.isArray(d.tasks)) {
+          for (var i = 0; i < TASK_COUNT; i++) s.tasks[i] = typeof d.tasks[i] === 'string' ? d.tasks[i] : '';
+        }
+        if (d.checks && typeof d.checks === 'object' && !Array.isArray(d.checks)) s.checks = d.checks;
+        if (typeof d.sound === 'boolean') s.sound = d.sound;
+      }
+    } catch (e) {}
+    return s;
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  var state = loadState();
+
+  function checksFor(key) {
+    var a = state.checks[key];
+    if (!Array.isArray(a)) { a = []; state.checks[key] = a; }
+    for (var i = 0; i < TASK_COUNT; i++) if (typeof a[i] !== 'boolean') a[i] = false;
+    if (a.length > TASK_COUNT) a.length = TASK_COUNT;
+    return a;
+  }
+  function dayStats(key) {
+    var a = state.checks[key];
+    var total = 0, done = 0;
+    for (var i = 0; i < TASK_COUNT; i++) {
+      if (state.tasks[i].trim() !== '') {
+        total++;
+        if (Array.isArray(a) && a[i] === true) done++;
+      }
+    }
+    return { total: total, done: done, complete: total > 0 && done === total };
+  }
+
+  var initDate = weekdayDate(todayDate());
+  var selectedDate = ymd(initDate);
+  var viewYear = initDate.getFullYear();
+  var viewMonth = initDate.getMonth();
+
+  var calGrid = document.getElementById('cal-grid');
+  var monthLabel = document.getElementById('month-label');
+  var dayLabel = document.getElementById('day-label');
+  var todayChip = document.getElementById('today-chip');
+  var progressEl = document.getElementById('progress');
+  var tasksEl = document.getElementById('tasks');
+  var soundBtn = document.getElementById('sound-btn');
+  var rows = [];
+  var inputs = [];
+
+  /* ── 소리 (Web Audio) ── */
+  var audioCtx = null;
+  function getAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function tone(ctx, f1, f2, delay, dur, vol, type) {
+    var t0 = ctx.currentTime + delay;
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.type = type || 'triangle';
+    osc.frequency.setValueAtTime(f1, t0);
+    if (f2 && f2 !== f1) osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur * 0.55);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.03);
+  }
+  function playPop() {
+    if (!state.sound) return;
+    var ctx = getAudio();
+    if (!ctx) return;
+    tone(ctx, 420, 880, 0, 0.22, 0.3, 'triangle');
+    tone(ctx, 840, 1320, 0.01, 0.1, 0.06, 'sine');
+  }
+  function playFanfare() {
+    if (!state.sound) return;
+    var ctx = getAudio();
+    if (!ctx) return;
+    tone(ctx, 660, 990, 0.1, 0.16, 0.2, 'triangle');
+    tone(ctx, 880, 1320, 0.2, 0.24, 0.2, 'triangle');
+  }
+  function syncSound() {
+    soundBtn.classList.toggle('off', !state.sound);
+    soundBtn.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', state.sound ? '소리 끄기' : '소리 켜기');
+  }
+
+  /* ── 달력 ── */
+  function tiltFor(key) {
+    var h = 0;
+    for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    return (h % 9) - 4;
+  }
+  function burst(btn) {
+    var colors = ['#F7C948', '#FFE7A0', '#FFD75E'];
+    for (var i = 0; i < 8; i++) {
+      var s = document.createElement('span');
+      s.className = 'spark';
+      var ang = (i / 8) * Math.PI * 2 + 0.35;
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * 30) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * 26 - 5) + 'px');
+      s.style.background = colors[i % colors.length];
+      s.style.animationDelay = (i % 3) * 20 + 'ms';
+      btn.appendChild(s);
+    }
+    setTimeout(function () {
+      var list = btn.querySelectorAll('.spark');
+      for (var j = 0; j < list.length; j++) list[j].remove();
+    }, 820);
+  }
+  function renderCalendar(popKey) {
+    monthLabel.textContent = viewYear + '년 ' + (viewMonth + 1) + '월';
+    var todayKey = ymd(todayDate());
+    var first = new Date(viewYear, viewMonth, 1);
+    var last = new Date(viewYear, viewMonth + 1, 0);
+    var offset = (first.getDay() + 6) % 7;
+    var base = new Date(viewYear, viewMonth, 1 - offset);
+    var wds = ['월', '화', '수', '목', '금'];
+    var html = '';
+    for (var w = 0; w < 5; w++) html += '<div class="wd" aria-hidden="true">' + wds[w] + '</div>';
+    while (base <= last) {
+      var rowHtml = '';
+      var inMonth = 0;
+      for (var c = 0; c < 5; c++) {
+        var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + c);
+        if (d.getMonth() !== viewMonth || d.getFullYear() !== viewYear) {
+          rowHtml += '<div class="day-slot empty" aria-hidden="true"></div>';
+          continue;
+        }
+        inMonth++;
+        var key = ymd(d);
+        var st = dayStats(key);
+        var cls = 'day';
+        if (st.complete) cls += ' done';
+        else if (st.done > 0) cls += ' partial';
+        if (key === todayKey) cls += ' today';
+        if (key === selectedDate) cls += ' selected';
+        if (popKey && key === popKey) cls += ' just-done';
+        var label = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WD_KO[d.getDay()] + '요일';
+        if (st.complete) label += ', 완료';
+        else if (st.total > 0) label += ', ' + st.total + '개 중 ' + st.done + '개 완료';
+        else label += ', 할 일 없음';
+        if (key === todayKey && !st.complete) label += ', 오늘';
+        var pressed = key === selectedDate ? 'true' : 'false';
+        if (st.complete) {
+          rowHtml += '<button type="button" class="' + cls + '" data-date="' + key + '" aria-label="' + label + '" aria-pressed="' + pressed + '">'
+            + '<span class="circle"><span class="disc stk" style="--tilt:' + tiltFor(key) + 'deg">' + STICKER_SVG + '</span></span></button>';
+        } else {
+          var p = st.total > 0 ? (st.done / st.total).toFixed(3) : '0';
+          rowHtml += '<button type="button" class="' + cls + '" data-date="' + key + '" aria-label="' + label + '" aria-pressed="' + pressed + '">'
+            + '<span class="circle" style="--p:' + p + '"><span class="disc">' + d.getDate() + '</span></span></button>';
+        }
+      }
+      if (inMonth > 0) html += rowHtml;
+      base.setDate(base.getDate() + 7);
+    }
+    calGrid.innerHTML = html;
+  }
+
+  /* ── 체크리스트 ── */
+  function buildTasks() {
+    var html = '';
+    for (var i = 0; i < TASK_COUNT; i++) {
+      var n = i + 1;
+      html += '<li class="task" data-i="' + i + '">'
+        + '<button type="button" class="check" role="checkbox" aria-checked="false" aria-label="할 일 ' + n + ' 체크">'
+        + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button>'
+        + '<input type="text" placeholder="할 일 ' + n + '" aria-label="할 일 ' + n + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" />'
+        + '</li>';
+    }
+    tasksEl.innerHTML = html;
+    rows = Array.prototype.slice.call(tasksEl.querySelectorAll('.task'));
+    inputs = rows.map(function (li) { return li.querySelector('input'); });
+  }
+  function setRow(i, on) {
+    rows[i].classList.toggle('done', !!on);
+    var btn = rows[i].querySelector('.check');
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+  function syncChecks() {
+    var arr = checksFor(selectedDate);
+    for (var i = 0; i < TASK_COUNT; i++) {
+      setRow(i, arr[i] === true && state.tasks[i].trim() !== '');
+    }
+    syncDayHeader();
+  }
+  function syncDayHeader() {
+    var d = parseYmd(selectedDate);
+    var isToday = selectedDate === ymd(todayDate());
+    dayLabel.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD_KO[d.getDay()] + ')';
+    todayChip.classList.toggle('hidden', !isToday);
+    var st = dayStats(selectedDate);
+    if (st.complete) { progressEl.textContent = '모두 완료!'; progressEl.className = 'progress done'; }
+    else if (st.total === 0) { progressEl.textContent = '할 일 0개'; progressEl.className = 'progress'; }
+    else { progressEl.textContent = st.done + ' / ' + st.total; progressEl.className = 'progress'; }
+  }
+  function syncTasks() {
+    var arr = checksFor(selectedDate);
+    for (var i = 0; i < TASK_COUNT; i++) {
+      inputs[i].value = state.tasks[i];
+      setRow(i, arr[i] === true && state.tasks[i].trim() !== '');
+    }
+    syncDayHeader();
+  }
+
+  calGrid.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.day') : null;
+    if (!btn || !btn.getAttribute('data-date')) return;
+    var key = btn.getAttribute('data-date');
+    if (key === selectedDate) return;
+    selectedDate = key;
+    syncTasks();
+    renderCalendar();
+  });
+  document.getElementById('prev-month').addEventListener('click', function () {
+    viewMonth -= 1;
+    if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+    renderCalendar();
+  });
+  document.getElementById('next-month').addEventListener('click', function () {
+    viewMonth += 1;
+    if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+    renderCalendar();
+  });
+
+  tasksEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.check') : null;
+    if (!btn) return;
+    var li = btn.closest('.task');
+    var i = +li.getAttribute('data-i');
+    if (state.tasks[i].trim() === '') {
+      li.classList.remove('shake');
+      void li.offsetWidth;
+      li.classList.add('shake');
+      setTimeout(function () { li.classList.remove('shake'); }, 360);
+      inputs[i].focus();
+      return;
+    }
+    var before = dayStats(selectedDate).complete;
+    var arr = checksFor(selectedDate);
+    arr[i] = !arr[i];
+    saveState();
+    var after = dayStats(selectedDate).complete;
+    if (arr[i]) {
+      playPop();
+      btn.classList.remove('tick');
+      void btn.offsetWidth;
+      btn.classList.add('tick');
+      if (after && !before) playFanfare();
+    }
+    syncChecks();
+    renderCalendar(after && !before ? selectedDate : null);
+    if (after && !before) {
+      var dayBtn = calGrid.querySelector('.day[data-date="' + selectedDate + '"]');
+      if (dayBtn) burst(dayBtn);
+    }
+  });
+
+  tasksEl.addEventListener('input', function (e) {
+    var inp = e.target;
+    if (!inp || inp.tagName !== 'INPUT') return;
+    var li = inp.closest('.task');
+    var i = +li.getAttribute('data-i');
+    state.tasks[i] = inp.value;
+    if (inp.value.trim() === '') {
+      var arr = checksFor(selectedDate);
+      if (arr[i]) arr[i] = false;
+      Object.keys(state.checks).forEach(function (k) {
+        var a = state.checks[k];
+        if (Array.isArray(a) && a[i]) a[i] = false;
+      });
+    }
+    saveState();
+    syncChecks();
+    renderCalendar();
+  });
+  tasksEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') {
+      e.preventDefault();
+      e.target.blur();
+    }
+  });
+
+  soundBtn.addEventListener('click', function () {
+    state.sound = !state.sound;
+    saveState();
+    syncSound();
+    if (state.sound) playPop();
+  });
+
+  buildTasks();
+  syncSound();
+  syncTasks();
+  renderCalendar();
+})();
+</script>
+
+<script>
+/* ===================== 홈 화면에 추가 ===================== */
+(function () {
+  var btn = document.getElementById('install-btn');
+  var modal = document.getElementById('install-modal');
+  var modalBody = document.getElementById('install-body');
+  var closeBtn = document.getElementById('install-close');
+  var toastEl = document.getElementById('install-toast');
+  var deferredPrompt = null;
+  var lastFocus = null;
+  var toastTimer = null;
+  var prevOverflow = '';
+
+  function ua() { return navigator.userAgent || ''; }
+  function standaloneNow() {
+    try {
+      if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches || window.matchMedia('(display-mode: fullscreen)').matches)) return true;
+    } catch (err) {}
+    return window.navigator.standalone === true;
+  }
+  function syncButton() {
+    if (!btn) return;
+    if (standaloneNow()) { btn.classList.add('hidden'); btn.setAttribute('aria-hidden', 'true'); }
+    else { btn.classList.remove('hidden'); btn.removeAttribute('aria-hidden'); }
+  }
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+  function stepsHtml(steps) {
+    return '<ol class="install-steps">' + steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>';
+  }
+  function copyBtnHtml() {
+    return '<div class="install-actions"><button type="button" class="install-copy">📋 주소 복사</button></div>';
+  }
+  function guideHtml() {
+    var u = ua();
+    var ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(u);
+    var inApp = /KAKAOTALK|NAVER\(inapp|DaumApps|Instagram|FBAN|FBAV|FB_IAB|Line\/|Twitter|Threads|everytime|WhatsApp|Snapchat|Pinterest|TikTok|Musical_ly/i.test(u)
+      || (android && /;\s*wv\)/.test(u))
+      || (ios && !/Safari|CriOS|FxiOS|EdgiOS/.test(u));
+    if (inApp) {
+      return '<p class="install-lead">카카오톡 같은 앱 안에서는 홈 화면에 추가가 안 돼요.<br>먼저 <b>다른 브라우저(Safari·Chrome)</b>로 열어 주세요.</p>'
+        + stepsHtml([
+          '오른쪽 위 <b>⋮</b> (또는 <b>···</b>) 누르기',
+          '‘다른 브라우저로 열기’ → <b>Safari</b>나 <b>Chrome</b> 고르기',
+          '열린 화면에서 다시 <b>📲 홈 추가</b> 누르기'
+        ])
+        + copyBtnHtml()
+        + '<p class="install-note">주소를 복사해 Safari·Chrome 주소창에 붙여 넣어도 돼요.</p>';
+    }
+    if (ios) {
+      return '<p class="install-lead">아이폰·아이패드는 <b>Safari</b>에서 추가하는 게 가장 확실해요.</p>'
+        + stepsHtml([
+          '화면 아래 가운데 <b>공유 버튼(□↑)</b> 누르기',
+          '목록을 내려 <b>‘홈 화면에 추가’</b> 누르기',
+          '오른쪽 위 <b>‘추가’</b> 누르기'
+        ])
+        + copyBtnHtml()
+        + '<p class="install-note">Safari가 아니라면 주소를 복사해 Safari에서 열어 주세요.</p>';
+    }
+    if (android) {
+      return '<p class="install-lead">안드로이드 크롬에서는 메뉴에서 바로 추가할 수 있어요.</p>'
+        + stepsHtml([
+          '오른쪽 위 <b>⋮</b> 메뉴 누르기',
+          '<b>‘홈 화면에 추가’</b> 또는 <b>‘앱 설치’</b> 누르기',
+          '<b>‘추가’</b> 누르기'
+        ])
+        + copyBtnHtml()
+        + '<p class="install-note">메뉴에 항목이 없으면 주소를 복사해 크롬에서 열어 주세요.</p>';
+    }
+    return '<p class="install-lead">PC에서는 설치 아이콘이나 북마크로 바로가기를 만들 수 있어요.</p>'
+      + stepsHtml([
+          '주소창 오른쪽의 <b>설치 아이콘</b> 누르기 (없으면 <b>⭐ 북마크</b>)',
+          '<b>‘설치’</b> 또는 <b>‘완료’</b> 누르기'
+        ])
+      + '<p class="install-note">휴대폰으로 보신다면 Safari·크롬에서 열면 홈 화면에 추가할 수 있어요.</p>';
+  }
+  function copyAddress(el) {
+    var url = location.href;
+    function report(yes) {
+      if (yes) {
+        showToast('주소를 복사했어요');
+        if (el) { el.classList.add('ok'); el.textContent = '✓ 복사했어요'; }
+      } else {
+        showToast('주소를 복사하지 못했어요. 주소창을 길게 눌러 복사해 주세요');
+      }
+    }
+    function legacy() {
+      var done = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+        ta.style.width = '1px'; ta.style.height = '1px'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        try { ta.setSelectionRange(0, url.length); } catch (err) {}
+        done = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (err) { done = false; }
+      report(done);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { report(true); }, legacy);
+        return;
+      }
+    } catch (err) {}
+    legacy();
+  }
+  function openGuide() {
+    if (!modal || !modalBody) return;
+    modalBody.innerHTML = guideHtml();
+    var copyBtn = modalBody.querySelector('.install-copy');
+    if (copyBtn) copyBtn.addEventListener('click', function () { copyAddress(copyBtn); });
+    lastFocus = document.activeElement;
+    prevOverflow = document.body.style.overflow;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) { try { closeBtn.focus(); } catch (err) {} }
+  }
+  function closeGuide() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    document.body.style.overflow = prevOverflow || '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (err) {} }
+  }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      if (deferredPrompt) {
+        var ev = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          ev.prompt();
+          if (ev.userChoice && ev.userChoice.then) ev.userChoice.then(function () {}, function () {});
+          return;
+        } catch (err) {}
+      }
+      openGuide();
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeGuide);
+  if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeGuide(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeGuide();
+  });
+  window.addEventListener('beforeinstallprompt', function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    deferredPrompt = e;
+    syncButton();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    syncButton();
+    showToast('홈 화면에 추가됐어요');
+  });
+  if (window.matchMedia) {
+    try {
+      var mq = window.matchMedia('(display-mode: standalone)');
+      if (mq.addEventListener) mq.addEventListener('change', syncButton);
+      else if (mq.addListener) mq.addListener(syncButton);
+    } catch (err) {}
+  }
+  syncButton();
+})();
+</script>
+</body>
+</html>

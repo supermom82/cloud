@@ -97,6 +97,8 @@
   .chip.done { background: var(--orange-t); border-color: var(--orange-line); color: var(--orange-d); }
   .chip.done:hover { border-color: var(--orange); }
   .chip.done.active { background: var(--orange); border-color: var(--orange-d); color: #fff; box-shadow: 0 0 0 3px rgba(31, 35, 40, .14); }
+  /* 회차가 7의 배수+1일 때 마지막 줄에 혼자 남는 칩은 가운데 정렬 */
+  .round-nav .chip:nth-child(7n+1):last-child { grid-column: 4; }
 
   /* ── 회차 메타 / 이동 ── */
   .roundbar {

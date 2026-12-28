@@ -74,7 +74,10 @@
     display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 #CFE3F5;
   }
   .sound-btn:active { transform: translateY(2px); box-shadow: none; }
-  .sound-btn.off { opacity: .55; filter: grayscale(.6); }
+  .sound-btn svg { width: 20px; height: 20px; display: block; }
+  .sound-btn .snd-x { display: none; }
+  .sound-btn.off .snd-wave { display: none; }
+  .sound-btn.off .snd-x { display: block; }
 
   /* ── 탭 ── */
   .tabs {
@@ -282,7 +285,15 @@
 <body>
 
 <header class="hero">
-  <button id="sound-btn" class="sound-btn" type="button" aria-label="소리 끄기" aria-pressed="true">🔊</button>
+  <button id="sound-btn" class="sound-btn" type="button" aria-label="소리 끄기" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2D6BA6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9.5 H8 L13 5.5 V18.5 L8 14.5 H4 Z" fill="#BFE0F8"/>
+      <path class="snd-wave" d="M16.3 9.2 A4.4 4.4 0 0 1 16.3 14.8"/>
+      <path class="snd-wave" d="M18.7 6.8 A7.5 7.5 0 0 1 18.7 17.2"/>
+      <line class="snd-x" x1="16" y1="9" x2="21" y2="15"/>
+      <line class="snd-x" x1="21" y1="9" x2="16" y2="15"/>
+    </svg>
+  </button>
   <div class="hero-chip">초등 3학년 · 그림 단위 변환</div>
   <h1>채안이의 <span>그림 단위 놀이터</span></h1>
   <p class="tagline">그림으로 쏙! 들이 · 무게 · 길이를 눈으로 보고 만져 봐요</p>
@@ -643,7 +654,6 @@
   }
   var soundBtn = document.getElementById('sound-btn');
   function syncSound() {
-    soundBtn.textContent = soundOn ? '🔊' : '🔇';
     soundBtn.classList.toggle('off', !soundOn);
     soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
     soundBtn.setAttribute('aria-label', soundOn ? '소리 끄기' : '소리 켜기');

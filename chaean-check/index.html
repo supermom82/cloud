@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="채안이의 완벽한 하루" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="manifest" href="manifest.webmanifest?v=20261228d" />
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261228d" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261228d" />
+<link rel="manifest" href="manifest.webmanifest?v=20261228e" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261228e" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261228e" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -34,6 +34,7 @@
     --done-line: #F4DB93;
     --done-ink: #A37F3F;
     --placeholder: #D3C39E;
+    --hint: #8E5E12;
     --radius: 18px;
     --jua: 'Jua', 'Noto Sans KR', sans-serif;
     --shadow: 0 1px 2px rgba(60, 40, 30, .04), 0 4px 14px rgba(60, 40, 30, .05);
@@ -222,7 +223,15 @@
   .task.shake { animation: shake .32s ease; }
   @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
-  .hint { margin: 0; text-align: center; font-size: 11px; line-height: 1.4; color: var(--muted); }
+  .hint {
+    margin: 2px 0 4px; padding: 0 4px;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    text-align: center; font-family: var(--jua); font-weight: 400; font-size: 14px; line-height: 1.4;
+    letter-spacing: .01em; color: var(--hint); white-space: nowrap;
+  }
+  .hint::before, .hint::after { content: ""; flex: 0 1 20px; min-width: 8px; height: 2px; border-radius: 2px; }
+  .hint::before { background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--accent-m)); }
+  .hint::after { background: linear-gradient(90deg, var(--accent-m), rgba(255, 255, 255, 0)); }
 
   @media (prefers-reduced-motion: reduce) {
     .day.just-done .circle, .check.tick, .task.shake, .spark { animation: none; }
@@ -288,7 +297,7 @@
     <ol id="tasks" class="tasks"></ol>
   </section>
 
-  <p class="hint">날짜마다 할 일을 따로 적어요 · 날짜를 누르면 그날 할 일이 보여요</p>
+  <p class="hint">너는 매일 사랑받고 있단다</p>
 </main>
 
 <div class="confetti" id="confetti" aria-hidden="true"></div>

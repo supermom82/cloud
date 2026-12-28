@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""경제신문 낱말퍼즐 14회차 데이터 검증.
+"""경제신문 낱말퍼즐 15회차 데이터 검증.
 
 - 격자: 검은칸(#) / 흰칸(번호 또는 .)
 - 모든 가로·세로 단어가 '최대 연속 흰칸' 구간과 정확히 일치하는지
@@ -27,7 +27,7 @@ def verify(verbose=True):
     rounds = data["rounds"]
     errors = []
     summary = []
-    assert len(rounds) == 14, f"round count {len(rounds)}"
+    assert len(rounds) == 15, f"round count {len(rounds)}"
 
     for rd in rounds:
         rid = rd["id"]
@@ -150,7 +150,7 @@ def verify(verbose=True):
         print("\nERRORS:")
         for e in errors: print(" -", e)
         return 1, summary
-    print("\n✅ 14개 회차 전부 교차 글자 100% 일치 · 빈칸 길이 = 정답 글자 수 · 번호/구간 검증 통과")
+    print("\n✅ 15개 회차 전부 교차 글자 100% 일치 · 빈칸 길이 = 정답 글자 수 · 번호/구간 검증 통과")
     return 0, summary
 
 

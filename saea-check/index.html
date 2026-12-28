@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="새아의 완벽한 하루!" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="manifest" href="manifest.webmanifest?v=20261228c" />
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261228c" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261228c" />
+<link rel="manifest" href="manifest.webmanifest?v=20261228d" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261228d" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261228d" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -140,11 +140,11 @@
   .day.done .circle { width: 43px; height: 43px; padding: 0; background: transparent; box-shadow: none; }
   .day.done .stk { display: block; width: 100%; height: 100%; transform: rotate(var(--tilt, 0deg)); filter: drop-shadow(0 2px 2px rgba(120, 80, 50, .2)); }
   .day.done .stk svg { display: block; width: 100%; height: 100%; }
-  .day.just-done .circle { animation: stickerPop .52s cubic-bezier(.2, 1.45, .45, 1) both; }
-  @keyframes stickerPop {
-    0% { transform: scale(.2) rotate(-24deg); opacity: 0; }
-    55% { transform: scale(1.12) rotate(4deg); opacity: 1; }
-    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  .day.just-done .circle { animation: stampPop .34s cubic-bezier(.22, 1.6, .36, 1) both; }
+  @keyframes stampPop {
+    0% { transform: scale(0.55) rotate(-14deg); }
+    65% { transform: scale(1.16) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
   }
   .spark {
     position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
@@ -155,22 +155,17 @@
     0% { transform: translate(0, 0) scale(1); opacity: 1; }
     100% { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; }
   }
+  /* ── 색종이 터짐 (6색 10조각) ── */
+  .confetti { position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; overflow: hidden; z-index: 99; }
+  .conf-piece {
+    position: absolute; width: 10px; height: 10px; border-radius: 3px;
+    animation: fall 1.1s ease-out forwards;
+  }
+  @keyframes fall {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(0.7); opacity: 0; }
+  }
   .day.just-done { z-index: 5; }
-  .heart {
-    position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px;
-    pointer-events: none; z-index: 6; opacity: 0;
-    animation: heartFly .95s cubic-bezier(.2, .85, .32, 1) var(--delay, 0ms) both;
-    filter: drop-shadow(0 1px 1.5px rgba(180, 70, 95, .22));
-    will-change: transform, opacity;
-  }
-  .heart svg { display: block; width: 100%; height: 100%; }
-  @keyframes heartFly {
-    0% { opacity: 0; transform: translate(0, 5px) scale(.2) rotate(0deg); }
-    18% { opacity: 1; transform: translate(calc(var(--dx) * .34), calc(var(--dy) * .42)) scale(var(--sc)) rotate(calc(var(--rot) * .3)); }
-    55% { opacity: 1; transform: translate(calc(var(--dx) * 1.08), calc(var(--dy) * 1.08 - 2px)) scale(calc(var(--sc) * 1.08)) rotate(var(--rot)); }
-    78% { opacity: .95; }
-    100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) - 8px)) scale(calc(var(--sc) * .74)) rotate(var(--rot)); }
-  }
 
   /* ── 선택한 날짜 구분선 ── */
   .day-bar { display: flex; align-items: center; gap: 9px; padding: 1px 6px 0; min-height: 26px; }
@@ -214,8 +209,7 @@
   .task.done { background: var(--done-bg); border-color: var(--done-line); }
   .task.done .check { background: var(--accent); border-color: var(--accent); }
   .task.done .check svg { opacity: 1; transform: scale(1); }
-  .check.tick { animation: tickPop .3s ease; }
-  @keyframes tickPop { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
+  .check.tick { animation: stampPop .34s cubic-bezier(.22, 1.6, .36, 1); }
   .task.done input {
     color: var(--done-ink); text-decoration: line-through; text-decoration-thickness: 1.6px;
     text-decoration-color: var(--accent);
@@ -231,7 +225,7 @@
   .hint { margin: 0; text-align: center; font-size: 11px; line-height: 1.4; color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) {
-    .day.just-done .circle, .check.tick, .task.shake, .spark, .heart { animation: none; }
+    .day.just-done .circle, .check.tick, .task.shake, .spark { animation: none; }
   }
 </style>
 </head>
@@ -299,8 +293,10 @@
     <ol id="tasks" class="tasks"></ol>
   </section>
 
-  <p class="hint">할 일은 매일 그대로 남아요 · 날짜 동그라미를 누르면 그날 기록을 볼 수 있어요</p>
+  <p class="hint">날짜마다 할 일을 따로 적어요 · 날짜를 누르면 그날 할 일이 보여요</p>
 </main>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
 
 <script>
 (function () {
@@ -310,7 +306,7 @@
   var TASK_COUNT = 8;
   var WD_KO = ['일', '월', '화', '수', '목', '금', '토'];
   var STICKER_SVG = '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF0E2" stroke="#ECA98E" stroke-width="2.5"/><g fill="#FFFDF8" stroke="#DCA98F" stroke-width="3" stroke-linejoin="round"> <circle cx="60" cy="27" r="13"/><circle cx="79.9" cy="34.3" r="13"/><circle cx="90.5" cy="52.6" r="13"/> <circle cx="86.8" cy="73.5" r="13"/><circle cx="70.6" cy="87.1" r="13"/><circle cx="49.4" cy="87.1" r="13"/> <circle cx="33.2" cy="73.5" r="13"/><circle cx="29.5" cy="52.6" r="13"/><circle cx="40.1" cy="34.3" r="13"/> <circle cx="60" cy="58" r="29" stroke="none"/> </g> <g transform="rotate(-28 23 63)"><ellipse cx="23" cy="63" rx="10.5" ry="6.5" fill="#F7B7A0" stroke="#D9967E" stroke-width="2.2"/><ellipse cx="21.5" cy="63" rx="5" ry="2.8" fill="#F28B84"/></g> <g transform="rotate(28 97 63)"><ellipse cx="97" cy="63" rx="10.5" ry="6.5" fill="#F7B7A0" stroke="#D9967E" stroke-width="2.2"/><ellipse cx="98.5" cy="63" rx="5" ry="2.8" fill="#F28B84"/></g> <ellipse cx="60" cy="65" rx="22.5" ry="20.5" fill="#FFDEC8" stroke="#DDA88E" stroke-width="2.6"/> <g fill="#FFFDF8" stroke="#DCA98F" stroke-width="2.6"> <circle cx="51.5" cy="45" r="6.2"/><circle cx="68.5" cy="45" r="6.2"/><circle cx="60" cy="41.5" r="7.5"/> </g> <ellipse cx="50.5" cy="64" rx="3.7" ry="4.6" fill="#4A322A"/><ellipse cx="69.5" cy="64" rx="3.7" ry="4.6" fill="#4A322A"/> <circle cx="51.8" cy="62.2" r="1.35" fill="#FFFFFF"/><circle cx="70.8" cy="62.2" r="1.35" fill="#FFFFFF"/> <circle cx="43" cy="74.5" r="5" fill="#F78E8E" opacity=".72"/><circle cx="77" cy="74.5" r="5" fill="#F78E8E" opacity=".72"/> <path d="M56.4 69.4 Q60 66.2 63.6 69.4 Q61.8 72.4 60 72.6 Q58.2 72.4 56.4 69.4 Z" fill="#D47F7F"/> <path d="M60 72.6 V74.8 M60 74.8 Q56.4 78.8 52.8 76.2 M60 74.8 Q63.6 78.8 67.2 76.2" fill="none" stroke="#8C5A4C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4 C11.3 19.9 4.2 15.2 4.2 9.7 C4.2 6.7 6.5 4.4 9.3 4.4 C10.7 4.4 11.7 5.1 12 6.4 C12.3 5.1 13.3 4.4 14.7 4.4 C17.5 4.4 19.8 6.7 19.8 9.7 C19.8 15.2 12.7 19.9 12 20.4 Z" fill="{c}"/><ellipse cx="8.4" cy="8.4" rx="1.6" ry="1.1" fill="#FFFFFF" opacity=".72" transform="rotate(-38 8.4 8.4)"/></svg>';
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
@@ -322,43 +318,93 @@
     return new Date(t.getFullYear(), t.getMonth(), t.getDate() - (dow === 6 ? 1 : 2));
   }
 
-  function defaultState() { return { tasks: ['', '', '', '', '', '', '', ''], checks: {}, sound: true }; }
+  /* 날짜별 저장: days['YYYY-MM-DD'] = { tasks: [8], checks: [8] } — 날짜마다 할 일과 체크가 따로다 */
+  function emptyTasks() { return ['', '', '', '', '', '', '', '']; }
+  function emptyChecks() { return [false, false, false, false, false, false, false, false]; }
+  function makeDay() { return { tasks: emptyTasks(), checks: emptyChecks() }; }
+  function normTasks(a) {
+    var out = emptyTasks();
+    if (Array.isArray(a)) for (var i = 0; i < TASK_COUNT; i++) out[i] = typeof a[i] === 'string' ? a[i] : '';
+    return out;
+  }
+  function normChecks(a) {
+    var out = emptyChecks();
+    if (Array.isArray(a)) for (var i = 0; i < TASK_COUNT; i++) out[i] = a[i] === true;
+    return out;
+  }
+  function defaultState() { return { days: {}, sound: true }; }
   function loadState() {
     var s = defaultState();
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return s;
       var d = JSON.parse(raw);
-      if (d && typeof d === 'object') {
-        if (Array.isArray(d.tasks)) {
-          for (var i = 0; i < TASK_COUNT; i++) s.tasks[i] = typeof d.tasks[i] === 'string' ? d.tasks[i] : '';
+      if (!d || typeof d !== 'object') return s;
+      if (d.days && typeof d.days === 'object' && !Array.isArray(d.days)) {
+        Object.keys(d.days).forEach(function (k) {
+          if (!DATE_RE.test(k)) return;
+          var v = d.days[k];
+          if (!v || typeof v !== 'object') return;
+          s.days[k] = { tasks: normTasks(v.tasks), checks: normChecks(v.checks) };
+        });
+      } else if (Array.isArray(d.tasks)) {
+        /* 예전(모든 날 공용 할 일) 저장본 → 날짜별로 안전 마이그레이션.
+           체크한 적이 있는 날짜와 오늘(평일 기준)에만 그 내용을 옮겨 담고 나머지 날은 빈 상태로 둔다. */
+        var oldTasks = normTasks(d.tasks);
+        var hasText = oldTasks.some(function (t) { return t.trim() !== ''; });
+        var oldChecks = (d.checks && typeof d.checks === 'object' && !Array.isArray(d.checks)) ? d.checks : {};
+        if (hasText) {
+          var targets = {};
+          Object.keys(oldChecks).forEach(function (k) {
+            var a = oldChecks[k];
+            if (DATE_RE.test(k) && Array.isArray(a) && a.some(function (c) { return c === true; })) targets[k] = true;
+          });
+          targets[ymd(weekdayDate(todayDate()))] = true;
+          Object.keys(targets).forEach(function (k) {
+            s.days[k] = { tasks: oldTasks.slice(), checks: normChecks(oldChecks[k]) };
+          });
         }
-        if (d.checks && typeof d.checks === 'object' && !Array.isArray(d.checks)) s.checks = d.checks;
-        if (typeof d.sound === 'boolean') s.sound = d.sound;
       }
+      if (typeof d.sound === 'boolean') s.sound = d.sound;
     } catch (e) {}
     return s;
   }
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    try {
+      Object.keys(state.days).forEach(function (k) {
+        var d = state.days[k];
+        var noText = !d || !Array.isArray(d.tasks) || !d.tasks.some(function (t) { return t.trim() !== ''; });
+        var noCheck = !d || !Array.isArray(d.checks) || !d.checks.some(function (c) { return c === true; });
+        if (noText && noCheck) delete state.days[k];
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
   }
 
   var state = loadState();
+  var EMPTY_TASKS = emptyTasks();
+  var EMPTY_CHECKS = emptyChecks();
 
-  function checksFor(key) {
-    var a = state.checks[key];
-    if (!Array.isArray(a)) { a = []; state.checks[key] = a; }
-    for (var i = 0; i < TASK_COUNT; i++) if (typeof a[i] !== 'boolean') a[i] = false;
-    if (a.length > TASK_COUNT) a.length = TASK_COUNT;
-    return a;
+  function dayOf(key) {
+    var d = state.days[key];
+    return (d && typeof d === 'object') ? d : null;
   }
+  function ensureDay(key) {
+    var d = dayOf(key);
+    if (!d) { d = makeDay(); state.days[key] = d; }
+    return d;
+  }
+  function tasksOf(key) { var d = dayOf(key); return d ? d.tasks : EMPTY_TASKS; }
+  function checksOf(key) { var d = dayOf(key); return d ? d.checks : EMPTY_CHECKS; }
   function dayStats(key) {
-    var a = state.checks[key];
+    var d = dayOf(key);
     var total = 0, done = 0;
-    for (var i = 0; i < TASK_COUNT; i++) {
-      if (state.tasks[i].trim() !== '') {
-        total++;
-        if (Array.isArray(a) && a[i] === true) done++;
+    if (d) {
+      for (var i = 0; i < TASK_COUNT; i++) {
+        if (d.tasks[i].trim() !== '') {
+          total++;
+          if (d.checks[i] === true) done++;
+        }
       }
     }
     return { total: total, done: done, complete: total > 0 && done === total };
@@ -409,15 +455,15 @@
     if (!state.sound) return;
     var ctx = getAudio();
     if (!ctx) return;
-    tone(ctx, 420, 880, 0, 0.22, 0.3, 'triangle');
-    tone(ctx, 840, 1320, 0.01, 0.1, 0.06, 'sine');
+    tone(ctx, 660, 990, 0, 0.2, 0.14, 'sine');
+    tone(ctx, 990, 1320, 0.02, 0.1, 0.045, 'sine');
   }
   function playFanfare() {
     if (!state.sound) return;
     var ctx = getAudio();
     if (!ctx) return;
-    tone(ctx, 660, 990, 0.1, 0.16, 0.2, 'triangle');
-    tone(ctx, 880, 1320, 0.2, 0.24, 0.2, 'triangle');
+    tone(ctx, 660, 990, 0.12, 0.2, 0.14, 'sine');
+    tone(ctx, 880, 1320, 0.22, 0.24, 0.13, 'sine');
   }
   function syncSound() {
     soundBtn.classList.toggle('off', !state.sound);
@@ -431,7 +477,7 @@
     for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
     return (h % 9) - 4;
   }
-  function burst(btn) {
+  function sparkBurst(btn) {
     var colors = ['#F7A98E', '#FFD9B8', '#FFD75E'];
     for (var i = 0; i < 8; i++) {
       var s = document.createElement('span');
@@ -448,36 +494,28 @@
       for (var j = 0; j < list.length; j++) list[j].remove();
     }, 820);
   }
-  function heartBurst(btn) {
+  /* 색종이 10조각이 element 중심에서 탁 터짐 (6색) */
+  function burst(el) {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var colors = ['#FF7A9A', '#FF9A7E', '#FFC65C', '#FFB3C6'];
-    var spots = [
-      [-166, 30, .78, -24, 0],
-      [-136, 38, .98, -15, 40],
-      [-109, 44, 1.12, -8, 80],
-      [-90, 41, 1.22, 0, 0],
-      [-71, 44, 1.12, 8, 70],
-      [-44, 38, .98, 15, 30],
-      [-14, 30, .78, 24, 60]
-    ];
-    for (var i = 0; i < spots.length; i++) {
-      var sp = spots[i];
-      var rad = sp[0] * Math.PI / 180;
-      var h = document.createElement('span');
-      h.className = 'heart';
-      h.setAttribute('aria-hidden', 'true');
-      h.style.setProperty('--dx', Math.round(Math.cos(rad) * sp[1]) + 'px');
-      h.style.setProperty('--dy', Math.round(Math.sin(rad) * sp[1] - 5) + 'px');
-      h.style.setProperty('--sc', sp[2]);
-      h.style.setProperty('--rot', sp[3] + 'deg');
-      h.style.setProperty('--delay', sp[4] + 'ms');
-      h.innerHTML = HEART_SVG.replace('{c}', colors[i % colors.length]);
-      btn.appendChild(h);
+    var layer = document.getElementById('confetti');
+    if (!layer || !el) return;
+    var rect = el.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var colors = ['#FFCA28', '#FF7E6B', '#62CBA8', '#79B4EC', '#B49AE6', '#FF9EC4'];
+    for (var i = 0; i < 10; i++) {
+      var p = document.createElement('span');
+      p.className = 'conf-piece';
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      p.style.background = colors[i % colors.length];
+      var ang = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.4;
+      var dist = 36 + Math.random() * 44;
+      p.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      p.style.setProperty('--dy', Math.round(Math.sin(ang) * dist - 14) + 'px');
+      layer.appendChild(p);
+      setTimeout((function (node) { return function () { node.remove(); }; })(p), 1100);
     }
-    setTimeout(function () {
-      var list = btn.querySelectorAll('.heart');
-      for (var j = 0; j < list.length; j++) list[j].remove();
-    }, 1250);
   }
   function renderCalendar(popKey) {
     monthLabel.textContent = viewYear + '년 ' + (viewMonth + 1) + '월';
@@ -549,9 +587,9 @@
     btn.setAttribute('aria-checked', on ? 'true' : 'false');
   }
   function syncChecks() {
-    var arr = checksFor(selectedDate);
+    var t = tasksOf(selectedDate), c = checksOf(selectedDate);
     for (var i = 0; i < TASK_COUNT; i++) {
-      setRow(i, arr[i] === true && state.tasks[i].trim() !== '');
+      setRow(i, c[i] === true && t[i].trim() !== '');
     }
     syncDayHeader();
   }
@@ -566,10 +604,10 @@
     else { progressEl.textContent = st.done + ' / ' + st.total; progressEl.className = 'progress'; }
   }
   function syncTasks() {
-    var arr = checksFor(selectedDate);
+    var t = tasksOf(selectedDate), c = checksOf(selectedDate);
     for (var i = 0; i < TASK_COUNT; i++) {
-      inputs[i].value = state.tasks[i];
-      setRow(i, arr[i] === true && state.tasks[i].trim() !== '');
+      inputs[i].value = t[i];
+      setRow(i, c[i] === true && t[i].trim() !== '');
     }
     syncDayHeader();
   }
@@ -599,7 +637,7 @@
     if (!btn) return;
     var li = btn.closest('.task');
     var i = +li.getAttribute('data-i');
-    if (state.tasks[i].trim() === '') {
+    if (tasksOf(selectedDate)[i].trim() === '') {
       li.classList.remove('shake');
       void li.offsetWidth;
       li.classList.add('shake');
@@ -608,22 +646,23 @@
       return;
     }
     var before = dayStats(selectedDate).complete;
-    var arr = checksFor(selectedDate);
-    arr[i] = !arr[i];
+    var day = ensureDay(selectedDate);
+    day.checks[i] = !day.checks[i];
     saveState();
     var after = dayStats(selectedDate).complete;
-    if (arr[i]) {
+    if (day.checks[i]) {
       playPop();
       btn.classList.remove('tick');
       void btn.offsetWidth;
       btn.classList.add('tick');
       if (after && !before) playFanfare();
+      burst(btn);
     }
     syncChecks();
     renderCalendar(after && !before ? selectedDate : null);
     if (after && !before) {
       var dayBtn = calGrid.querySelector('.day[data-date="' + selectedDate + '"]');
-      if (dayBtn) { burst(dayBtn); heartBurst(dayBtn); }
+      if (dayBtn) { sparkBurst(dayBtn); burst(dayBtn); }
     }
   });
 
@@ -632,15 +671,9 @@
     if (!inp || inp.tagName !== 'INPUT') return;
     var li = inp.closest('.task');
     var i = +li.getAttribute('data-i');
-    state.tasks[i] = inp.value;
-    if (inp.value.trim() === '') {
-      var arr = checksFor(selectedDate);
-      if (arr[i]) arr[i] = false;
-      Object.keys(state.checks).forEach(function (k) {
-        var a = state.checks[k];
-        if (Array.isArray(a) && a[i]) a[i] = false;
-      });
-    }
+    var day = ensureDay(selectedDate);
+    day.tasks[i] = inp.value;
+    if (inp.value.trim() === '') day.checks[i] = false;
     saveState();
     syncChecks();
     renderCalendar();

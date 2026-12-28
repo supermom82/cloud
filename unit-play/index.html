@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>채안이의 그림 단위 놀이터</title>
+<meta name="description" content="채안이의 그림 단위 놀이터 — 물병·양팔저울·돋보기 자·그림 퀴즈로 들이(L·mL), 무게(kg·g·t), 길이(mm·cm·m·km)를 눈으로 보고 익히는 초3 단위 변환 놀이" />
+<meta name="theme-color" content="#EDF7FF" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="그림 단위 놀이터" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="manifest" href="manifest.webmanifest?v=20261228a" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261228a" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261228a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap');
+  :root {
+    --bg: #EDF7FF;
+    --card: #FFFFFF;
+    --line: #D6E8F8;
+    --ink: #24425E;
+    --ink-2: #3D5A78;
+    --muted: #6E8AA4;
+    --blue: #3D9BEF;
+    --blue-d: #2678C2;
+    --blue-t: #EAF4FE;
+    --teal: #2BB3A8;
+    --teal-d: #1C8C83;
+    --coral: #FF6B6B;
+    --coral-d: #D94B4B;
+    --green: #4CC38A;
+    --green-d: #2F9E6A;
+    --jua: 'Jua', 'Noto Sans KR', sans-serif;
+    --shadow: 0 2px 0 rgba(110, 165, 215, .10), 0 8px 20px rgba(90, 150, 210, .10);
+  }
+  .hidden { display: none !important; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image: radial-gradient(120% 42% at 50% 0%, #D9EDFF 0%, rgba(255, 255, 255, 0) 72%);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.45;
+    word-break: keep-all;
+    touch-action: manipulation;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; touch-action: manipulation; }
+
+  /* ── 상단 타이틀 ── */
+  .hero { position: relative; padding: 20px 16px 10px; text-align: center; }
+  .hero-chip {
+    display: inline-block; font-family: var(--jua); font-size: 12.5px; color: #1D84D6;
+    background: #FFFFFF; border: 1.5px solid #BFE0F8; border-radius: 999px; padding: 3px 11px;
+    box-shadow: 0 2px 0 rgba(110, 165, 215, .14);
+  }
+  .hero h1 {
+    margin: 8px 0 4px; font-family: var(--jua); font-weight: 400; font-size: 27px; line-height: 1.25;
+    color: #1E3F5C; letter-spacing: -0.01em;
+  }
+  .hero h1 span { color: #2E8FE8; }
+  .tagline { margin: 0; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .sound-btn {
+    position: absolute; top: 14px; right: 12px; width: 38px; height: 38px; border-radius: 50%;
+    border: 1.5px solid #BFE0F8; background: #FFFFFF; font-size: 18px; line-height: 1;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 #CFE3F5;
+  }
+  .sound-btn:active { transform: translateY(2px); box-shadow: none; }
+  .sound-btn.off { opacity: .55; filter: grayscale(.6); }
+
+  /* ── 탭 ── */
+  .tabs {
+    position: sticky; top: 0; z-index: 30;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+    padding: 8px 10px; margin-top: 6px;
+    background: rgba(237, 247, 255, .93);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid #D6E8F8;
+  }
+  .tab {
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    padding: 6px 2px 7px; border-radius: 15px; border: 2px solid transparent;
+    background: #FFFFFF; color: #557896; font-family: var(--jua); font-size: 14.5px; line-height: 1.15;
+    box-shadow: 0 2px 0 #D9E8F5; transition: transform .1s, background .15s, color .15s;
+  }
+  .tab .tab-emoji { font-size: 17px; line-height: 1.1; }
+  .tab small { font-family: "Noto Sans KR", sans-serif; font-size: 9.5px; font-weight: 800; color: #86A2BC; letter-spacing: -0.01em; white-space: nowrap; }
+  .tab.active { background: var(--blue); color: #FFFFFF; box-shadow: 0 3px 0 var(--blue-d); }
+  .tab.active small { color: #DCEFFF; }
+  .tab:active { transform: translateY(1px); }
+
+  /* ── 본문 · 카드 ── */
+  main { max-width: 430px; margin: 0 auto; padding: 12px 12px 40px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: panelIn .22s ease-out; }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .card {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 22px;
+    padding: 16px 14px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 6px; font-family: var(--jua); font-weight: 400; font-size: 19px; line-height: 1.3;
+    color: #23445F; display: flex; align-items: center; gap: 6px;
+  }
+  .hint { margin: 0 0 8px; font-size: 13.5px; color: #587692; line-height: 1.55; font-weight: 500; }
+  .hint b { color: #1D84D6; font-weight: 800; }
+  .stage { position: relative; }
+  .stage svg { display: block; width: 100%; height: auto; max-width: 100%; }
+
+  .readout { text-align: center; margin-top: 2px; }
+  .readout .now { font-family: var(--jua); font-size: 25px; line-height: 1.2; color: #1D84D6; }
+  .readout .sub { font-size: 12.5px; font-weight: 700; color: #7E9AB4; margin-top: 2px; }
+  .readout.teal .now { color: #17938A; }
+  .readout.teal .sub { color: #6FA6A1; }
+
+  .pills { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .pill {
+    background: #F1F8FF; border: 1.5px solid #D3E7F9; border-radius: 999px;
+    padding: 5px 11px; font-size: 12.5px; font-weight: 700; color: #557896; white-space: nowrap;
+  }
+  .pill b { color: #E8553A; font-family: var(--jua); font-weight: 400; font-size: 15px; }
+
+  .badge {
+    display: none; margin-top: 10px; text-align: center; position: relative;
+    background: linear-gradient(180deg, #FFF6CE 0%, #FFE27E 100%);
+    border: 2px dashed #EFA82F; border-radius: 18px; padding: 10px 8px;
+    font-family: var(--jua); font-size: 17.5px; color: #8A5800; line-height: 1.3;
+    box-shadow: 0 3px 0 #F1CD6C;
+  }
+  .badge.show { display: block; animation: badgePop .5s cubic-bezier(.2, 1.5, .4, 1); }
+  @keyframes badgePop {
+    0% { transform: scale(.55) rotate(-4deg); opacity: 0; }
+    70% { transform: scale(1.06) rotate(1.5deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .spark {
+    position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%; pointer-events: none; z-index: 2;
+    animation: sparkFly .7s ease-out forwards;
+  }
+  @keyframes sparkFly {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; }
+  }
+
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+  .btn {
+    border: 0; border-radius: 16px; padding: 11px 12px; font-family: var(--jua); font-size: 16px;
+    color: #FFFFFF; background: var(--blue); box-shadow: 0 4px 0 var(--blue-d);
+    transition: transform .08s, box-shadow .08s, opacity .15s; line-height: 1.2;
+  }
+  .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--blue-d); }
+  .btn:disabled { opacity: .42; box-shadow: 0 4px 0 #B9CBDB; background: #A9BFD3; }
+  .btn.big { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 9px 4px 10px; font-size: 15px; }
+  .btn.big .b-emoji { font-size: 17px; line-height: 1.1; }
+  .btn.big small { font-family: "Noto Sans KR", sans-serif; font-size: 11px; font-weight: 800; opacity: .92; }
+  .btn.blue { background: #3D9BEF; box-shadow: 0 4px 0 #2678C2; }
+  .btn.azure { background: #22A7E0; box-shadow: 0 4px 0 #1685B5; }
+  .btn.red { background: #FF7A6B; box-shadow: 0 4px 0 #D9564A; }
+  .btn.green { background: #46C28A; box-shadow: 0 4px 0 #2C9A69; }
+  .btn.teal { background: #2BB3A8; box-shadow: 0 4px 0 #1C8C83; }
+  .btn.teal:active:not(:disabled) { box-shadow: 0 1px 0 #1C8C83; }
+  .btn.ghost { background: #EAF2FA; color: #4E6A85; box-shadow: 0 4px 0 #CDDFEE; }
+  .btn.ghost:active:not(:disabled) { box-shadow: 0 1px 0 #CDDFEE; }
+  .btn.sm { padding: 10px 10px; font-size: 15px; min-width: 64px; }
+  .btn.wide { width: 100%; }
+
+  .formula { text-align: center; font-family: var(--jua); font-weight: 400; font-size: 16.5px; color: var(--ink-2); margin: 8px 0 0; line-height: 1.4; }
+  .formula b { color: #E8553A; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+  .chips span {
+    background: #EDF9F1; color: #2B8460; border: 1.5px solid #C8E8D5; border-radius: 999px;
+    padding: 4px 10px; font-size: 12.5px; font-weight: 800;
+  }
+
+  /* ── 물병 ── */
+  .bottle-stage { max-width: 330px; margin: 0 auto; }
+  #bubbles { transition: opacity .3s; }
+  #bubbles circle { animation: bubbleUp 2.4s linear infinite; }
+  #bubbles circle:nth-child(2) { animation-delay: .8s; }
+  #bubbles circle:nth-child(3) { animation-delay: 1.6s; }
+  @keyframes bubbleUp {
+    0% { transform: translateY(0); opacity: 0; }
+    18% { opacity: .8; }
+    100% { transform: translateY(-92px); opacity: 0; }
+  }
+  .float-tag {
+    position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+    font-family: var(--jua); font-size: 19px; color: #1D84D6; white-space: nowrap; pointer-events: none; z-index: 3;
+    text-shadow: 0 1px 0 #FFFFFF, 0 0 6px #FFFFFF;
+    animation: floatUp .85s ease-out forwards;
+  }
+  .float-tag.coral { color: #E8553A; }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, 10px) scale(.8); }
+    25% { opacity: 1; transform: translate(-50%, 0) scale(1.08); }
+    100% { opacity: 0; transform: translate(-50%, -28px) scale(1); }
+  }
+
+  /* ── 길이 ── */
+  .lens-controls { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .lens-controls input[type=range] {
+    flex: 1 1 auto; min-width: 0; height: 34px; accent-color: #2BB3A8; cursor: pointer;
+  }
+  .lens-controls input[type=range]::-webkit-slider-runnable-track {
+    height: 12px; border-radius: 999px; background: #C8EBE7;
+  }
+  .lens-controls input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 30px; height: 30px; margin-top: -9px;
+    border-radius: 50%; background: #2BB3A8; border: 3.5px solid #FFFFFF; box-shadow: 0 2px 6px rgba(28, 140, 131, .4);
+  }
+
+  /* ── 퀴즈 ── */
+  .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .quiz-count {
+    font-family: var(--jua); font-size: 14.5px; color: #1D84D6; background: #EAF4FE;
+    border: 1.5px solid #CBE3F8; border-radius: 999px; padding: 3px 11px;
+  }
+  .quiz-score { font-family: var(--jua); font-size: 14.5px; color: #D98400; background: #FFF6D9; border: 1.5px solid #F6DE9C; border-radius: 999px; padding: 3px 11px; }
+  .quiz-art {
+    background: #F1F8FF; border: 1.5px solid #D5E8FA; border-radius: 16px;
+    padding: 10px 6px; min-height: 122px; display: flex; align-items: center; justify-content: center;
+  }
+  .art-row { display: flex; align-items: flex-end; justify-content: center; gap: 3px; flex-wrap: nowrap; max-width: 100%; }
+  .art-svg { height: 106px; width: auto; max-width: 100%; display: block; }
+  .art-svg.wide { height: 118px; }
+  .op { font-family: var(--jua); font-size: 21px; color: #6C8AA6; align-self: center; padding: 0 1px; white-space: nowrap; }
+  .quiz-q { margin: 12px 2px 0; font-family: var(--jua); font-weight: 400; font-size: 18.5px; line-height: 1.4; color: #23445F; text-align: center; }
+  .quiz-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 12px; }
+  .choice {
+    font-family: var(--jua); font-size: 19px; padding: 12px 10px; border-radius: 16px;
+    border: 2px solid #CFE3F5; background: #FFFFFF; color: #2D4A66;
+    box-shadow: 0 3px 0 #D9E8F5; transition: transform .08s, background .12s, border-color .12s, box-shadow .08s;
+  }
+  .choice:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #D9E8F5; }
+  .choice:disabled { cursor: default; }
+  .choice.correct {
+    background: #DFF7E8; border-color: #3FBE7A; color: #1E7B4B; box-shadow: 0 3px 0 #9CDBB9;
+    animation: choicePop .34s cubic-bezier(.2, 1.6, .4, 1);
+  }
+  @keyframes choicePop { 0% { transform: scale(.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+  .choice.wrong { background: #FFECEC; border-color: #F3B4B4; color: #C46A6A; box-shadow: none; opacity: .72; animation: shake .32s; }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+  .quiz-feedback { margin-top: 10px; min-height: 20px; text-align: center; font-size: 14px; font-weight: 800; line-height: 1.5; color: #3D6A4F; }
+  .quiz-feedback.bad { color: #C96A6A; }
+  .quiz-feedback .ex {
+    display: block; margin-top: 6px; text-align: left; background: #F1FAF4; border: 1.5px solid #CDEBD9;
+    border-radius: 14px; padding: 9px 11px; color: #2F6A4C; font-weight: 700; font-size: 13.5px;
+  }
+  #quiz-next { margin-top: 10px; }
+
+  .quiz-result { text-align: center; padding: 24px 16px 22px; }
+  .res-emoji { font-size: 56px; line-height: 1; animation: badgePop .5s cubic-bezier(.2, 1.5, .4, 1); }
+  .quiz-result h2 { justify-content: center; font-size: 23px; margin: 8px 0 2px; }
+  .res-score { font-family: var(--jua); font-size: 40px; line-height: 1.2; color: #1D84D6; margin: 4px 0; }
+  .res-msg { margin: 0 0 16px; font-size: 14px; font-weight: 700; color: #6E8AA4; line-height: 1.55; }
+
+  /* ── 색종이 터짐 (6색) ── */
+  .confetti { position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; overflow: hidden; z-index: 99; }
+  .conf-piece {
+    position: absolute; width: 10px; height: 10px; border-radius: 3px;
+    animation: confFall 1.1s ease-out forwards;
+  }
+  @keyframes confFall {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(.7); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .conf-piece, #bubbles circle { animation: none; display: none; }
+    .panel.active { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <button id="sound-btn" class="sound-btn" type="button" aria-label="소리 끄기" aria-pressed="true">🔊</button>
+  <div class="hero-chip">초등 3학년 · 그림 단위 변환</div>
+  <h1>채안이의 <span>그림 단위 놀이터</span></h1>
+  <p class="tagline">그림으로 쏙! 들이 · 무게 · 길이를 눈으로 보고 만져 봐요</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="단위 놀이 탭">
+  <button class="tab active" type="button" role="tab" id="tab-vol" data-tab="vol" aria-selected="true" aria-controls="panel-vol">
+    <span class="tab-emoji" aria-hidden="true">💧</span>들이<small>L · mL</small>
+  </button>
+  <button class="tab" type="button" role="tab" id="tab-weight" data-tab="weight" aria-selected="false" aria-controls="panel-weight">
+    <span class="tab-emoji" aria-hidden="true">⚖️</span>무게<small>kg · g · t</small>
+  </button>
+  <button class="tab" type="button" role="tab" id="tab-len" data-tab="len" aria-selected="false" aria-controls="panel-len">
+    <span class="tab-emoji" aria-hidden="true">📏</span>길이<small>mm · cm · m · km</small>
+  </button>
+  <button class="tab" type="button" role="tab" id="tab-quiz" data-tab="quiz" aria-selected="false" aria-controls="panel-quiz">
+    <span class="tab-emoji" aria-hidden="true">🎯</span>그림 퀴즈<small>색종이 팡!</small>
+  </button>
+</nav>
+
+<main>
+
+  <!-- ══════════ ① 들이 ══════════ -->
+  <section id="panel-vol" class="panel active" role="tabpanel" aria-labelledby="tab-vol">
+    <div class="card">
+      <h2>💧 물병을 1L까지 채워 볼까요?</h2>
+      <p class="hint">작은 컵 1개는 <b>100mL</b>예요. 물병에 물이 얼마나 차는지 눈금으로 봐요. <b>10번</b> 부으면 가득!</p>
+      <div class="stage bottle-stage" id="bottle-stage">
+        <svg id="bottle-svg" viewBox="0 0 330 330" role="img" aria-label="1리터 유리 물병 그림">
+          <defs>
+            <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#93D5FF" />
+              <stop offset="1" stop-color="#2F9BF0" />
+            </linearGradient>
+            <clipPath id="bottleInner">
+              <rect x="90" y="68" width="126" height="220" rx="22" />
+            </clipPath>
+          </defs>
+
+          <!-- 바닥 그림자 -->
+          <ellipse cx="153" cy="306" rx="86" ry="10" fill="#D5E7F6" />
+          <!-- 유리 몸통 -->
+          <path d="M 134 26 L 172 26 L 172 46 Q 224 56 224 92 L 224 270 Q 224 296 198 296 L 108 296 Q 82 296 82 270 L 82 92 Q 82 56 134 46 Z"
+                fill="#F4FBFF" stroke="#7FB8DD" stroke-width="3.5" stroke-linejoin="round" />
+          <!-- 물 -->
+          <g clip-path="url(#bottleInner)">
+            <rect id="water-rect" x="90" y="288" width="126" height="0" fill="url(#waterGrad)" />
+            <ellipse id="water-surface" cx="153" cy="288" rx="62" ry="4.5" fill="#C9EAFF" opacity=".9" />
+            <g id="bubbles" opacity="0">
+              <circle cx="112" cy="280" r="4" fill="#FFFFFF" opacity=".55" />
+              <circle cx="150" cy="272" r="3" fill="#FFFFFF" opacity=".5" />
+              <circle cx="190" cy="282" r="5" fill="#FFFFFF" opacity=".45" />
+            </g>
+          </g>
+          <!-- 유리 테두리 다시 -->
+          <path d="M 134 26 L 172 26 L 172 46 Q 224 56 224 92 L 224 270 Q 224 296 198 296 L 108 296 Q 82 296 82 270 L 82 92 Q 82 56 134 46 Z"
+                fill="none" stroke="#7FB8DD" stroke-width="3.5" stroke-linejoin="round" />
+          <!-- 반짝 하이라이트 -->
+          <rect x="96" y="92" width="13" height="112" rx="6.5" fill="#FFFFFF" opacity=".6" />
+          <!-- 눈금 -->
+          <g id="bottle-ticks"></g>
+          <!-- 입구 -->
+          <ellipse cx="153" cy="26" rx="21" ry="5" fill="#D7EEFF" stroke="#7FB8DD" stroke-width="3" />
+        </svg>
+      </div>
+      <div class="readout">
+        <div class="now" id="vol-now">0mL</div>
+        <div class="sub" id="vol-sub">아직 비어 있어요. +100mL를 눌러 보세요!</div>
+      </div>
+      <div class="badge" id="vol-badge">✨ 1,000mL = 1L 꽉 찼어요! ✨</div>
+      <div class="btn-row">
+        <button id="vol-100" class="btn blue big" type="button"><span class="b-emoji" aria-hidden="true">💧</span>+100mL<small>작은 컵 1개</small></button>
+        <button id="vol-500" class="btn azure big" type="button"><span class="b-emoji" aria-hidden="true">🪣</span>+500mL<small>500mL 병</small></button>
+        <button id="vol-reset" class="btn ghost big" type="button"><span class="b-emoji" aria-hidden="true">🔄</span>비우기<small>다시 처음</small></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🥛 작은 우유 5개 = 큰 우유 1개</h2>
+      <svg viewBox="0 0 330 152" role="img" aria-label="작은 우유 200mL 다섯 개가 큰 우유 1L와 같다는 그림">
+        <!-- 작은 우유 5개 -->
+        <g id="milk-small"></g>
+        <text x="254" y="72" text-anchor="middle" font-size="30" font-family="Jua, sans-serif" fill="#3D5A78">=</text>
+        <!-- 큰 우유 -->
+        <path d="M 274 40 L 300 18 L 326 40 L 326 114 Q 326 122 318 122 L 282 122 Q 274 122 274 114 Z"
+              fill="#FFFFFF" stroke="#7FB8DD" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M 274 40 L 300 18 L 326 40 Z" fill="#DCEEFB" stroke="#7FB8DD" stroke-width="2.5" stroke-linejoin="round" />
+        <rect x="276" y="54" width="48" height="42" rx="4" fill="#3D9BEF" />
+        <text x="300" y="82" text-anchor="middle" font-size="19" font-family="Jua, sans-serif" fill="#FFFFFF">1L</text>
+        <text x="300" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#557896">1,000mL</text>
+      </svg>
+      <p class="formula">200mL × 5개 = 1,000mL = <b>1L</b></p>
+    </div>
+  </section>
+
+  <!-- ══════════ ② 무게 ══════════ -->
+  <section id="panel-weight" class="panel" role="tabpanel" aria-labelledby="tab-weight">
+    <div class="card">
+      <h2>⚖️ 양팔저울을 균형 맞춰요</h2>
+      <p class="hint">왼쪽 접시에는 <b>1kg</b> 추가 올라가 있어요. 오른쪽 접시에 사과(<b>100g</b>)와 수박 반통(<b>500g</b>)을 올려 <b>1,000g</b>을 만들어 봐요!</p>
+      <div class="stage" id="scale-stage">
+        <svg id="scale-svg" viewBox="0 0 340 292" role="img" aria-label="기울어지는 양팔저울 그림">
+          <defs>
+            <g id="appleIcon">
+              <circle cx="0" cy="0" r="11" fill="#FF5D5D" stroke="#DC3E3E" stroke-width="1.6" />
+              <ellipse cx="-3.5" cy="-4" rx="3" ry="2" fill="#FF9B9B" opacity=".8" />
+              <path d="M 0 -10 Q 1 -15 4 -16" fill="none" stroke="#8B5A2B" stroke-width="2" stroke-linecap="round" />
+              <path d="M 2 -13 Q 8 -18 10 -12 Q 5 -10 2 -13 Z" fill="#67C46B" />
+            </g>
+            <g id="melonIcon">
+              <path d="M -21 0 A 21 22 0 0 0 21 0 Z" fill="#4CB964" stroke="#2F9A4E" stroke-width="2" />
+              <path d="M -16.5 0 A 16.5 17.5 0 0 0 16.5 0 Z" fill="#FFE1E1" />
+              <path d="M -13.5 0 A 13.5 14.5 0 0 0 13.5 0 Z" fill="#FF7B7B" />
+              <ellipse cx="-5" cy="5" rx="1.4" ry="2.2" fill="#3E2A2A" />
+              <ellipse cx="4" cy="4" rx="1.4" ry="2.2" fill="#3E2A2A" />
+              <ellipse cx="0" cy="10" rx="1.4" ry="2.2" fill="#3E2A2A" />
+            </g>
+          </defs>
+
+          <ellipse cx="170" cy="272" rx="118" ry="10" fill="#DCE9F5" />
+          <!-- 기둥 · 받침 -->
+          <rect x="164" y="126" width="12" height="120" rx="6" fill="#9FB6D0" stroke="#7E99B8" stroke-width="2" />
+          <path d="M 122 270 L 218 270 L 206 244 L 134 244 Z" fill="#7E99B8" stroke="#6B86A5" stroke-width="2" stroke-linejoin="round" />
+
+          <!-- 왼쪽 접시 (1kg) -->
+          <g id="panL" transform="translate(68.1 142.4)">
+            <path d="M -40 35 L 0 3 L 40 35" fill="none" stroke="#9FB3C9" stroke-width="2" stroke-linejoin="round" />
+            <path d="M -48 34 Q -43 58 0 62 Q 43 58 48 34 Z" fill="#B9C9DB" stroke="#8FA4BC" stroke-width="2" />
+            <ellipse cx="0" cy="34" rx="48" ry="6.5" fill="#DCE7F2" stroke="#8FA4BC" stroke-width="2" />
+            <path d="M -10 -8 Q 0 -24 10 -8" fill="none" stroke="#4F76A3" stroke-width="5" stroke-linecap="round" />
+            <rect x="-25" y="-12" width="50" height="46" rx="9" fill="#5E86B5" stroke="#446A97" stroke-width="2" />
+            <rect x="-19" y="-7" width="38" height="9" rx="4.5" fill="#86AAD3" opacity=".7" />
+            <text x="0" y="22" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">1kg</text>
+          </g>
+
+          <!-- 오른쪽 접시 -->
+          <g id="panR" transform="translate(271.9 91.6)">
+            <path d="M -40 35 L 0 3 L 40 35" fill="none" stroke="#9FB3C9" stroke-width="2" stroke-linejoin="round" />
+            <path d="M -48 34 Q -43 58 0 62 Q 43 58 48 34 Z" fill="#B9C9DB" stroke="#8FA4BC" stroke-width="2" />
+            <ellipse cx="0" cy="34" rx="48" ry="6.5" fill="#DCE7F2" stroke="#8FA4BC" stroke-width="2" />
+            <g id="panR-items"></g>
+          </g>
+
+          <!-- 막대 -->
+          <g id="beam" transform="rotate(-14 170 117)">
+            <rect x="62" y="112" width="216" height="10" rx="5" fill="#FFB648" stroke="#E09422" stroke-width="2" />
+            <circle cx="65" cy="117" r="5" fill="#FFD166" stroke="#E09422" stroke-width="2" />
+            <circle cx="275" cy="117" r="5" fill="#FFD166" stroke="#E09422" stroke-width="2" />
+          </g>
+          <g>
+            <circle cx="170" cy="117" r="14" fill="#FFD166" stroke="#E09422" stroke-width="2.5" />
+            <circle cx="165" cy="114" r="2.2" fill="#6B4A10" />
+            <circle cx="175" cy="114" r="2.2" fill="#6B4A10" />
+            <path d="M 164.5 121 Q 170 126 175.5 121" fill="none" stroke="#6B4A10" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+      <div class="pills">
+        <div class="pill">왼쪽 접시 <b>1kg</b></div>
+        <div class="pill" id="scale-now">오른쪽 접시 <b>0g</b></div>
+      </div>
+      <div class="badge" id="scale-badge">🎉 1kg = 1,000g 균형 성공! 🎉</div>
+      <div class="btn-row">
+        <button id="add-apple" class="btn red big" type="button"><span class="b-emoji" aria-hidden="true">🍎</span>사과<small>+100g</small></button>
+        <button id="add-melon" class="btn green big" type="button"><span class="b-emoji" aria-hidden="true">🍉</span>수박 반통<small>+500g</small></button>
+        <button id="scale-reset" class="btn ghost big" type="button"><span class="b-emoji" aria-hidden="true">🔄</span>비우기<small>다시 처음</small></button>
+      </div>
+      <p class="hint" id="scale-msg" aria-live="polite" style="margin:10px 0 0; text-align:center; font-weight:700; color:#6E8AA4;">오른쪽 접시가 비어 있어요. 사과(100g)나 수박(500g)을 올려 보세요!</p>
+    </div>
+
+    <div class="card">
+      <h2>🐘 1t = 1,000kg</h2>
+      <svg viewBox="0 0 330 156" role="img" aria-label="코끼리 1톤은 1킬로그램 생수 1천 개와 같다는 그림">
+        <rect x="0" y="0" width="330" height="156" rx="20" fill="#EFF9F1" />
+        <ellipse cx="62" cy="114" rx="46" ry="7" fill="#CFE6D4" />
+        <g>
+          <rect x="28" y="86" width="16" height="28" rx="7" fill="#9DB4CC" />
+          <rect x="50" y="86" width="16" height="28" rx="7" fill="#9DB4CC" />
+          <rect x="72" y="86" width="16" height="28" rx="7" fill="#9DB4CC" />
+          <ellipse cx="58" cy="74" rx="38" ry="28" fill="#B3C7DC" />
+          <circle cx="94" cy="64" r="22" fill="#B3C7DC" />
+          <ellipse cx="78" cy="60" rx="12" ry="16" fill="#9DB4CC" />
+          <path d="M 108 74 Q 114 96 100 108 Q 94 112 94 104" fill="none" stroke="#B3C7DC" stroke-width="10" stroke-linecap="round" />
+          <circle cx="101" cy="58" r="2.6" fill="#3D4F63" />
+          <path d="M 86 88 Q 94 92 100 90" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+        <text x="64" y="148" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3D6A4F">코끼리 약 1t</text>
+        <text x="142" y="82" text-anchor="middle" font-size="26" font-family="Jua, sans-serif" fill="#3D5A78">=</text>
+        <g id="ton-bottles"></g>
+        <text x="232" y="116" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3D6A4F">1kg 생수 1,000개</text>
+        <text x="232" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5E8A6E">(100개씩 10묶음)</text>
+      </svg>
+      <p class="formula">1t = <b>1,000kg</b> · 1kg = <b>1,000g</b></p>
+    </div>
+  </section>
+
+  <!-- ══════════ ③ 길이 ══════════ -->
+  <section id="panel-len" class="panel" role="tabpanel" aria-labelledby="tab-len">
+    <div class="card">
+      <h2>🔍 돋보기로 본 1cm 자</h2>
+      <p class="hint">작은 눈금 한 칸은 <b>1mm</b>예요. 막대를 늘려 <b>10칸 = 1cm</b>가 되는 순간을 찾아봐요!</p>
+      <div class="stage">
+        <svg id="ruler-svg" viewBox="0 0 340 238" role="img" aria-label="돋보기로 확대한 1센티미터 자와 늘어나는 막대 그림">
+          <!-- 손잡이 -->
+          <rect x="282" y="170" width="26" height="64" rx="13" fill="#2BB3A8" transform="rotate(-40 295 175)" />
+          <!-- 렌즈 -->
+          <rect x="14" y="8" width="312" height="174" rx="56" fill="#F3FBFF" stroke="#2FB5AD" stroke-width="9" />
+          <rect x="24" y="17" width="292" height="156" rx="48" fill="none" stroke="#C9EEEA" stroke-width="2" />
+          <!-- 자 -->
+          <rect x="44" y="104" width="276" height="44" rx="8" fill="#FFF3C9" stroke="#DFB84C" stroke-width="2.5" />
+          <g id="lens-ticks"></g>
+          <!-- 0 기준선 -->
+          <line x1="64" y1="46" x2="64" y2="104" stroke="#FFB8A6" stroke-width="2" stroke-dasharray="4 4" />
+          <!-- 막대 -->
+          <g id="lens-bar" transform="translate(64 0)" opacity="0">
+            <rect id="lens-bar-rect" x="0" y="52" width="0" height="20" rx="10" fill="#FF7A59" />
+            <circle id="lens-bar-knob" cx="0" cy="62" r="10" fill="#FF7A59" stroke="#FFFFFF" stroke-width="2.5" />
+          </g>
+          <text id="len-flag" x="64" y="42" text-anchor="middle" font-size="14.5" font-family="Jua, sans-serif" fill="#E8553A"></text>
+        </svg>
+      </div>
+      <div class="readout teal">
+        <div class="now" id="len-now">0mm</div>
+        <div class="sub" id="len-note">10칸 더 늘리면 1cm!</div>
+      </div>
+      <div class="lens-controls">
+        <button id="len-minus" class="btn ghost sm" type="button" aria-label="1mm 줄이기">−1mm</button>
+        <input id="len-slider" type="range" min="0" max="10" step="1" value="0" aria-label="막대 길이 밀리미터" />
+        <button id="len-plus" class="btn teal sm" type="button" aria-label="1mm 늘리기">+1mm</button>
+      </div>
+      <div class="badge" id="len-badge">🎉 10mm = 1cm! 딱 맞았어요! 🎉</div>
+    </div>
+
+    <div class="card">
+      <h2>📏 1m = 100cm · 10cm 자 10개</h2>
+      <svg viewBox="0 0 340 122" role="img" aria-label="10센티미터 자 열 개가 1미터가 되는 그림">
+        <text x="170" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="#8A6A1E">10cm 자가 10개 모이면 1m!</text>
+        <g id="meter-strip"></g>
+        <text x="14" y="112" text-anchor="start" font-size="11" font-weight="800" fill="#6C7E90">0</text>
+        <text x="170" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#6C7E90">50cm</text>
+        <text x="326" y="112" text-anchor="end" font-size="11" font-weight="800" fill="#6C7E90">100cm</text>
+      </svg>
+      <p class="formula">10cm × 10개 = 100cm = <b>1m</b></p>
+    </div>
+
+    <div class="card">
+      <h2>🗺️ 집에서 학교까지 1km</h2>
+      <svg viewBox="0 0 340 170" role="img" aria-label="집에서 학교까지 1킬로미터 산책길 지도 그림">
+        <rect x="0" y="0" width="340" height="170" rx="20" fill="#E9F7E5" />
+        <circle cx="36" cy="30" r="13" fill="#FFF2A8" />
+        <path d="M 0 150 Q 90 122 180 148 T 340 142 L 340 170 L 0 170 Z" fill="#D5EFC9" />
+        <!-- 길 -->
+        <path d="M 92 112 C 130 78 160 132 200 100 S 246 92 252 108" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" />
+        <path d="M 92 112 C 130 78 160 132 200 100 S 246 92 252 108" fill="none" stroke="#FFB84D" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round" />
+        <!-- 집 -->
+        <g>
+          <rect x="56" y="90" width="42" height="30" rx="4" fill="#FFF4D8" stroke="#C99A4C" stroke-width="2" />
+          <path d="M 50 92 L 77 68 L 104 92 Z" fill="#F28B66" stroke="#D06A45" stroke-width="2" stroke-linejoin="round" />
+          <rect x="71" y="102" width="12" height="18" rx="2" fill="#B97A45" />
+          <rect x="59" y="96" width="9" height="9" rx="2" fill="#9ED8FF" stroke="#6FAEDD" />
+        </g>
+        <!-- 학교 -->
+        <g>
+          <rect x="240" y="78" width="58" height="40" rx="4" fill="#FFEAD4" stroke="#C38B58" stroke-width="2" />
+          <path d="M 234 80 L 269 58 L 304 80 Z" fill="#7FB9E8" stroke="#5E97C6" stroke-width="2" stroke-linejoin="round" />
+          <rect x="264" y="98" width="12" height="20" rx="2" fill="#B97A45" />
+          <rect x="246" y="86" width="10" height="10" rx="2" fill="#FFF7C9" stroke="#D9B65A" />
+          <rect x="282" y="86" width="10" height="10" rx="2" fill="#FFF7C9" stroke="#D9B65A" />
+          <line x1="269" y1="58" x2="269" y2="36" stroke="#8A9BB0" stroke-width="2.5" />
+          <path d="M 269 36 L 288 41 L 269 48 Z" fill="#FF6B6B" />
+        </g>
+        <!-- 거리 표지 -->
+        <rect x="96" y="14" width="148" height="28" rx="14" fill="#FFFFFF" stroke="#BFE3C2" stroke-width="2" />
+        <text x="170" y="33" text-anchor="middle" font-size="13.5" font-weight="900" fill="#2F7A52">1km = 1,000m</text>
+        <!-- 이름표 -->
+        <rect x="42" y="126" width="42" height="22" rx="11" fill="#FFFFFF" stroke="#F0C4A8" stroke-width="1.5" />
+        <text x="63" y="142" text-anchor="middle" font-size="12" font-weight="900" fill="#B0613A">집</text>
+        <rect x="248" y="126" width="46" height="22" rx="11" fill="#FFFFFF" stroke="#A9D3EE" stroke-width="1.5" />
+        <text x="271" y="142" text-anchor="middle" font-size="12" font-weight="900" fill="#2E6FA3">학교</text>
+        <text x="170" y="160" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4F7A5F">100m를 10번 걸으면 1km!</text>
+      </svg>
+      <p class="formula">100m × 10번 = 1,000m = <b>1km</b></p>
+      <div class="chips"><span>1cm = 10mm</span><span>1m = 100cm</span><span>1km = 1,000m</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════ ④ 그림 퀴즈 ══════════ -->
+  <section id="panel-quiz" class="panel" role="tabpanel" aria-labelledby="tab-quiz">
+    <div class="card" id="quiz-card">
+      <div class="quiz-top">
+        <span class="quiz-count" id="quiz-count">1 / 8</span>
+        <span class="quiz-score" id="quiz-score">⭐ 0</span>
+      </div>
+      <div class="quiz-art" id="quiz-art"></div>
+      <h2 class="quiz-q" id="quiz-q"></h2>
+      <div class="quiz-choices" id="quiz-choices"></div>
+      <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+      <button id="quiz-next" class="btn teal wide hidden" type="button">다음 문제 →</button>
+    </div>
+
+    <div class="card quiz-result hidden" id="quiz-result">
+      <div class="res-emoji" id="res-emoji">🏆</div>
+      <h2 id="res-title">완벽해요!</h2>
+      <p class="res-score" id="res-score">8 / 8</p>
+      <p class="res-msg" id="res-msg"></p>
+      <button id="quiz-retry" class="btn teal wide" type="button">다시 놀기 🔄</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ══════════ 소리 (Web Audio) ══════════ */
+  var soundOn = true;
+  var audioCtx = null;
+  function getAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function tone(ctx, f1, f2, delay, dur, vol, type) {
+    var t0 = ctx.currentTime + delay;
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(f1, t0);
+    if (f2 && f2 !== f1) osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur * 0.55);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.03);
+  }
+  function sfxTap() { if (!soundOn) return; var c = getAudio(); if (c) tone(c, 620, 700, 0, 0.07, 0.05, 'sine'); }
+  function sfxTick() { if (!soundOn) return; var c = getAudio(); if (c) tone(c, 740, 880, 0, 0.07, 0.05, 'triangle'); }
+  function sfxPour() { if (!soundOn) return; var c = getAudio(); if (c) { tone(c, 330, 520, 0, 0.16, 0.09, 'sine'); tone(c, 520, 660, 0.08, 0.1, 0.03, 'sine'); } }
+  function sfxPop() { if (!soundOn) return; var c = getAudio(); if (c) tone(c, 560, 760, 0, 0.1, 0.07, 'sine'); }
+  function sfxWrong() { if (!soundOn) return; var c = getAudio(); if (c) tone(c, 230, 180, 0, 0.18, 0.06, 'sine'); }
+  function sfxSuccess() {
+    if (!soundOn) return;
+    var c = getAudio(); if (!c) return;
+    tone(c, 523, 523, 0.00, 0.14, 0.10, 'triangle');
+    tone(c, 659, 659, 0.09, 0.14, 0.10, 'triangle');
+    tone(c, 784, 784, 0.18, 0.14, 0.10, 'triangle');
+    tone(c, 1047, 1047, 0.27, 0.26, 0.12, 'triangle');
+    tone(c, 1319, 1568, 0.30, 0.28, 0.05, 'sine');
+  }
+  var soundBtn = document.getElementById('sound-btn');
+  function syncSound() {
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    soundBtn.classList.toggle('off', !soundOn);
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', soundOn ? '소리 끄기' : '소리 켜기');
+  }
+  soundBtn.addEventListener('click', function () {
+    soundOn = !soundOn;
+    syncSound();
+    if (soundOn) sfxTap();
+  });
+
+  /* ══════════ 색종이 · 반짝이 ══════════ */
+  var CONF_COLORS = ['#FFCA28', '#FF7E6B', '#62CBA8', '#79B4EC', '#B49AE6', '#FF9EC4'];
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function burst(el) {
+    if (reducedMotion()) return;
+    var layer = document.getElementById('confetti');
+    if (!layer || !el) return;
+    var rect = el.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    if (!rect.width && !rect.height) { cx = window.innerWidth / 2; cy = window.innerHeight / 2; }
+    for (var i = 0; i < 14; i++) {
+      var p = document.createElement('span');
+      p.className = 'conf-piece';
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      p.style.background = CONF_COLORS[i % CONF_COLORS.length];
+      var ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.4;
+      var dist = 42 + Math.random() * 58;
+      p.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      p.style.setProperty('--dy', Math.round(Math.sin(ang) * dist - 18) + 'px');
+      layer.appendChild(p);
+      setTimeout((function (node) { return function () { node.remove(); }; })(p), 1150);
+    }
+  }
+  function sparkBurst(host) {
+    if (reducedMotion() || !host) return;
+    for (var i = 0; i < 8; i++) {
+      var s = document.createElement('span');
+      s.className = 'spark';
+      var ang = (i / 8) * Math.PI * 2 + 0.3;
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * 70) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * 34) + 'px');
+      s.style.background = CONF_COLORS[i % CONF_COLORS.length];
+      s.style.animationDelay = (i % 3) * 20 + 'ms';
+      host.appendChild(s);
+    }
+    setTimeout(function () {
+      var list = host.querySelectorAll('.spark');
+      for (var j = 0; j < list.length; j++) list[j].remove();
+    }, 860);
+  }
+  function floatTag(host, text, cls) {
+    if (!host) return;
+    var span = document.createElement('span');
+    span.className = 'float-tag' + (cls ? ' ' + cls : '');
+    span.textContent = text;
+    host.appendChild(span);
+    setTimeout(function () { span.remove(); }, 900);
+  }
+
+  /* ══════════ 탭 전환 ══════════ */
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.panel');
+  function switchTab(name) {
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === name;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].classList.toggle('active', panels[j].id === 'panel-' + name);
+    }
+    window.scrollTo(0, 0);
+  }
+  for (var ti = 0; ti < tabs.length; ti++) {
+    tabs[ti].addEventListener('click', function () {
+      sfxTap();
+      switchTab(this.getAttribute('data-tab'));
+    });
+  }
+
+  /* ══════════ ① 들이 — 물병 ══════════ */
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var volML = 0;
+  var BOTTLE_BOTTOM = 288, BOTTLE_INNER_H = 220;
+  var waterRect = document.getElementById('water-rect');
+  var waterSurface = document.getElementById('water-surface');
+  var bubbles = document.getElementById('bubbles');
+  var volBadge = document.getElementById('vol-badge');
+  var volNow = document.getElementById('vol-now');
+  var volSub = document.getElementById('vol-sub');
+  var vol100 = document.getElementById('vol-100');
+  var vol500 = document.getElementById('vol-500');
+  var volReset = document.getElementById('vol-reset');
+  var bottleStage = document.getElementById('bottle-stage');
+  var bottleSvg = document.getElementById('bottle-svg');
+
+  // 눈금(100~1000mL) 그리기
+  (function buildBottleTicks() {
+    var g = document.getElementById('bottle-ticks');
+    var html = '';
+    for (var v = 100; v <= 1000; v += 100) {
+      var y = BOTTLE_BOTTOM - (BOTTLE_INNER_H * v) / 1000;
+      var major = (v === 500 || v === 1000);
+      html += '<line x1="' + (major ? 178 : 186) + '" y1="' + y.toFixed(1) + '" x2="216" y2="' + y.toFixed(1) + '" stroke="' + (major ? '#3D7FBF' : '#8FBEE6') + '" stroke-width="' + (major ? 2.6 : 1.8) + '" stroke-linecap="round"/>';
+      html += '<text x="228" y="' + (y + 3.6).toFixed(1) + '" font-size="11" font-weight="' + (major ? 800 : 700) + '" fill="' + (major ? '#2D6BA6' : '#6E96BB') + '">' + v.toLocaleString('en-US') + 'mL</text>';
+    }
+    g.innerHTML = html;
+  })();
+
+  function renderVol() {
+    var h = (BOTTLE_INNER_H * volML) / 1000;
+    waterRect.setAttribute('y', (BOTTLE_BOTTOM - h).toFixed(2));
+    waterRect.setAttribute('height', h.toFixed(2));
+    waterSurface.setAttribute('cy', (BOTTLE_BOTTOM - h).toFixed(2));
+    waterSurface.setAttribute('opacity', volML > 0 ? '.9' : '0');
+    bubbles.setAttribute('opacity', volML > 0 ? '1' : '0');
+    var full = volML >= 1000;
+    volNow.textContent = full ? '1,000mL = 1L' : volML + 'mL';
+    if (volML === 0) volSub.textContent = '아직 비어 있어요. +100mL를 눌러 보세요!';
+    else if (full) volSub.textContent = '물병이 꽉 찼어요! 1L = 1,000mL';
+    else volSub.textContent = '100mL 컵 ' + (volML / 100) + '개 부었어요 · ' + (10 - volML / 100) + '컵 더 부으면 1L!';
+    volBadge.classList.toggle('show', full);
+    vol100.disabled = full;
+    vol500.disabled = full;
+    volReset.disabled = volML === 0;
+  }
+  function addVol(add) {
+    if (volML >= 1000) return;
+    var prev = volML;
+    var next = Math.min(1000, volML + add);
+    volML = next;
+    renderVol();
+    floatTag(bottleStage, '+' + (next - prev) + 'mL' + (next === 1000 ? ' 가득!' : ''));
+    if (next === 1000 && prev < 1000) {
+      sfxSuccess();
+      spreadConfetti(bottleSvg, 18);
+      sparkBurst(volBadge);
+    } else {
+      sfxPour();
+    }
+  }
+  function spreadConfetti(el, n) {
+    if (reducedMotion()) return;
+    var layer = document.getElementById('confetti');
+    if (!layer || !el) return;
+    var rect = el.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height * 0.55;
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement('span');
+      p.className = 'conf-piece';
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      p.style.background = CONF_COLORS[i % CONF_COLORS.length];
+      var ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.7;
+      var dist = 70 + Math.random() * 110;
+      p.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      p.style.setProperty('--dy', Math.round(Math.sin(ang) * dist - 30) + 'px');
+      layer.appendChild(p);
+      setTimeout((function (node) { return function () { node.remove(); }; })(p), 1150);
+    }
+  }
+  vol100.addEventListener('click', function () { addVol(100); });
+  vol500.addEventListener('click', function () { addVol(500); });
+  volReset.addEventListener('click', function () {
+    if (volML === 0) return;
+    volML = 0;
+    renderVol();
+    sfxTap();
+  });
+
+  // 작은 우유 5개 그림
+  (function buildMilk() {
+    var g = document.getElementById('milk-small');
+    var html = '';
+    for (var i = 0; i < 5; i++) {
+      var x = 4 + i * 46;
+      html += '<g transform="translate(' + x + ' 0)">';
+      html += '<path d="M 2 48 L 20 30 L 38 48 L 38 108 Q 38 114 32 114 L 8 114 Q 2 114 2 108 Z" fill="#FFFFFF" stroke="#7FB8DD" stroke-width="2.2" stroke-linejoin="round"/>';
+      html += '<path d="M 2 48 L 20 30 L 38 48 Z" fill="#DCEEFB" stroke="#7FB8DD" stroke-width="2.2" stroke-linejoin="round"/>';
+      html += '<rect x="3.5" y="60" width="33" height="30" rx="3" fill="#3D9BEF"/>';
+      html += '<text x="20" y="79" text-anchor="middle" font-size="8.6" font-weight="900" fill="#FFFFFF">200mL</text>';
+      html += '<text x="20" y="134" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6E8AA4">' + (i + 1) + '개</text>';
+      html += '</g>';
+    }
+    g.innerHTML = html;
+  })();
+
+  /* ══════════ ② 무게 — 양팔저울 ══════════ */
+  var wApples = 0, wMelons = 0;
+  var scaleSVG = document.getElementById('scale-svg');
+  var panL = document.getElementById('panL');
+  var panR = document.getElementById('panR');
+  var panRItems = document.getElementById('panR-items');
+  var beam = document.getElementById('beam');
+  var scaleBadge = document.getElementById('scale-badge');
+  var scaleNow = document.getElementById('scale-now');
+  var scaleMsg = document.getElementById('scale-msg');
+  var scaleStage = document.getElementById('scale-stage');
+  var addApple = document.getElementById('add-apple');
+  var addMelon = document.getElementById('add-melon');
+  var scaleReset = document.getElementById('scale-reset');
+  var curAngle = -14;
+  var scaleAnim = null;
+
+  function wRight() { return wApples * 100 + wMelons * 500; }
+  function targetAngle(g) {
+    return Math.max(-14, Math.min(14, ((g - 1000) / 1000) * 14));
+  }
+  function applyAngle(t) {
+    var rad = (t * Math.PI) / 180;
+    var dx = Math.cos(rad) * 105, dy = Math.sin(rad) * 105;
+    panL.setAttribute('transform', 'translate(' + (170 - dx).toFixed(2) + ' ' + (117 - dy).toFixed(2) + ')');
+    panR.setAttribute('transform', 'translate(' + (170 + dx).toFixed(2) + ' ' + (117 + dy).toFixed(2) + ')');
+    beam.setAttribute('transform', 'rotate(' + t.toFixed(2) + ' 170 117)');
+  }
+  function tweenScale(target) {
+    if (scaleAnim) cancelAnimationFrame(scaleAnim);
+    var start = curAngle, t0 = null, dur = 430;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      curAngle = start + (target - start) * e;
+      applyAngle(curAngle);
+      if (p < 1) scaleAnim = requestAnimationFrame(step);
+      else { curAngle = target; scaleAnim = null; }
+    }
+    if (reducedMotion()) { curAngle = target; applyAngle(curAngle); return; }
+    scaleAnim = requestAnimationFrame(step);
+  }
+  function renderPanItems() {
+    var y = 34, html = '', ml = wMelons, al = wApples, i, n, sx;
+    while (ml > 0) {
+      n = Math.min(2, ml); sx = -((n - 1) * 46) / 2;
+      for (i = 0; i < n; i++) {
+        html += '<use href="#melonIcon" transform="translate(' + (sx + i * 46) + ' ' + (y - 22) + ')"/>';
+      }
+      ml -= n; y -= 24;
+    }
+    while (al > 0) {
+      n = Math.min(3, al); sx = -((n - 1) * 28) / 2;
+      for (i = 0; i < n; i++) {
+        html += '<use href="#appleIcon" transform="translate(' + (sx + i * 28) + ' ' + (y - 11) + ')"/>';
+      }
+      al -= n; y -= 24;
+    }
+    panRItems.innerHTML = html;
+  }
+  function renderScale(animate) {
+    var g = wRight();
+    renderPanItems();
+    scaleNow.innerHTML = '오른쪽 접시 <b>' + g.toLocaleString('en-US') + 'g</b>' + (g === 1000 ? ' = 1kg!' : '');
+    if (g === 0) scaleMsg.textContent = '오른쪽 접시가 비어 있어요. 사과(100g)나 수박(500g)을 올려 보세요!';
+    else if (g < 1000) scaleMsg.textContent = (1000 - g) + 'g 더 올리면 저울이 수평이 돼요!';
+    else if (g === 1000) scaleMsg.textContent = '딱 맞았어요! 1kg = 1,000g';
+    else scaleMsg.textContent = '앗, 1kg보다 ' + (g - 1000) + 'g 더 무거워요! 비우고 다시 해 봐요.';
+    scaleBadge.classList.toggle('show', g === 1000);
+    addApple.disabled = g + 100 > 1500;
+    addMelon.disabled = g + 500 > 1500;
+    scaleReset.disabled = g === 0;
+    if (animate === false) { curAngle = targetAngle(g); applyAngle(curAngle); }
+    else tweenScale(targetAngle(g));
+  }
+  function addWeight(kind) {
+    var add = kind === 'apple' ? 100 : 500;
+    var prev = wRight();
+    if (prev + add > 1500) { sfxWrong(); return; }
+    if (kind === 'apple') wApples++; else wMelons++;
+    renderScale(true);
+    floatTag(scaleStage, '+' + add + 'g', 'coral');
+    if (wRight() === 1000 && prev !== 1000) {
+      sfxSuccess();
+      burst(scaleBadge);
+      sparkBurst(scaleBadge);
+    } else {
+      sfxPop();
+    }
+  }
+  addApple.addEventListener('click', function () { addWeight('apple'); });
+  addMelon.addEventListener('click', function () { addWeight('melon'); });
+  scaleReset.addEventListener('click', function () {
+    if (wRight() === 0) return;
+    wApples = 0; wMelons = 0;
+    renderScale(true);
+    sfxTap();
+  });
+  renderScale(false);
+
+  // 1t 그림 — 1kg 물병 10개(100개씩 10묶음)
+  (function buildTonBottles() {
+    var g = document.getElementById('ton-bottles');
+    var html = '';
+    var cx = [176, 206, 236, 266, 296];
+    var rows = [30, 74];
+    for (var r = 0; r < rows.length; r++) {
+      for (var c = 0; c < cx.length; c++) {
+        var x = cx[c], y = rows[r];
+        html += '<g transform="translate(' + x + ' ' + y + ')">';
+        html += '<rect x="-5" y="-28" width="10" height="5" rx="2" fill="#4FA7DD"/>';
+        html += '<path d="M -5 -23 L 5 -23 L 5 -18 L 9 -13 L 9 0 L -9 0 L -9 -13 L -5 -18 Z" fill="#E4F5FF" stroke="#5FAEE3" stroke-width="1.5" stroke-linejoin="round"/>';
+        html += '<rect x="-7" y="-12" width="14" height="10" rx="2" fill="#4FB3F6"/>';
+        html += '<text x="0" y="12" text-anchor="middle" font-size="8" font-weight="800" fill="#5E8A6E">100개</text>';
+        html += '</g>';
+      }
+    }
+    g.innerHTML = html;
+  })();
+
+  /* ══════════ ③ 길이 — 돋보기 자 ══════════ */
+  var lenMM = 0;
+  var lensBar = document.getElementById('lens-bar');
+  var lensBarRect = document.getElementById('lens-bar-rect');
+  var lensBarKnob = document.getElementById('lens-bar-knob');
+  var lenFlag = document.getElementById('len-flag');
+  var lenNow = document.getElementById('len-now');
+  var lenNote = document.getElementById('len-note');
+  var lenBadge = document.getElementById('len-badge');
+  var lenSlider = document.getElementById('len-slider');
+  var lenMinus = document.getElementById('len-minus');
+  var lenPlus = document.getElementById('len-plus');
+  var RULER_X0 = 64, MM_PX = 24;
+
+  (function buildLensTicks() {
+    var g = document.getElementById('lens-ticks');
+    var html = '';
+    for (var i = 0; i <= 10; i++) {
+      var x = RULER_X0 + i * MM_PX;
+      var major = (i === 0 || i === 10);
+      var y2 = major ? 128 : 122;
+      html += '<line x1="' + x + '" y1="104" x2="' + x + '" y2="' + y2 + '" stroke="' + (major ? '#8A6A1E' : '#C29A3A') + '" stroke-width="' + (major ? 3.5 : 2) + '" stroke-linecap="round"/>';
+      html += '<text x="' + x + '" y="141" text-anchor="middle" font-size="' + (major ? 12.5 : 10.5) + '" font-weight="' + (major ? 800 : 600) + '" fill="' + (major ? '#6E5416' : '#9A7A2E') + '">' + i + '</text>';
+    }
+    html += '<path d="M 64 155 H 304" stroke="#2AA8A0" stroke-width="2" stroke-dasharray="4 4"/>';
+    html += '<path d="M 64 150 V 160 M 304 150 V 160" stroke="#2AA8A0" stroke-width="2.5" stroke-linecap="round"/>';
+    html += '<text x="184" y="173" text-anchor="middle" font-size="13" font-family="Jua, sans-serif" fill="#1C7C76">1cm = 10칸</text>';
+    g.innerHTML = html;
+  })();
+
+  function renderLen() {
+    var barW = lenMM * MM_PX;
+    if (lenMM === 0) {
+      lensBar.setAttribute('opacity', '0');
+      lenFlag.textContent = '';
+    } else {
+      lensBar.setAttribute('opacity', '1');
+      lensBarRect.setAttribute('width', barW);
+      lensBarKnob.setAttribute('cx', barW);
+      lenFlag.setAttribute('x', lenMM >= 10 ? 313 : RULER_X0 + barW);
+      lenFlag.setAttribute('text-anchor', lenMM >= 10 ? 'end' : 'middle');
+      lenFlag.textContent = lenMM + 'mm';
+    }
+    lenNow.textContent = lenMM === 10 ? '10mm = 1cm' : lenMM + 'mm';
+    lenNote.textContent = lenMM === 10 ? '10칸 = 1cm! 딱 맞았어요 🎉' : (10 - lenMM) + '칸 더 늘리면 1cm!';
+    lenBadge.classList.toggle('show', lenMM === 10);
+    lenMinus.disabled = lenMM === 0;
+    lenPlus.disabled = lenMM === 10;
+  }
+  function setLen(n) {
+    var prev = lenMM;
+    lenMM = Math.max(0, Math.min(10, n));
+    lenSlider.value = lenMM;
+    renderLen();
+    if (lenMM === 10 && prev < 10) {
+      sfxSuccess();
+      burst(lenBadge);
+      sparkBurst(lenBadge);
+    } else if (lenMM !== prev) {
+      sfxTick();
+    }
+  }
+  lenSlider.addEventListener('input', function () { setLen(parseInt(this.value, 10)); });
+  lenMinus.addEventListener('click', function () { setLen(lenMM - 1); });
+  lenPlus.addEventListener('click', function () { setLen(lenMM + 1); });
+
+  // 1m = 10cm 자 10개
+  (function buildMeterStrip() {
+    var g = document.getElementById('meter-strip');
+    var html = '';
+    var x0 = 14, seg = 31.2, y = 40, h = 48;
+    for (var i = 0; i < 10; i++) {
+      var x = x0 + i * seg;
+      html += '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + seg.toFixed(1) + '" height="' + h + '" fill="' + (i % 2 === 0 ? '#FFD86B' : '#FFC94D') + '" stroke="#FFFFFF" stroke-width="1.6"/>';
+      html += '<text x="' + (x + seg / 2).toFixed(1) + '" y="68" text-anchor="middle" font-size="8.6" font-weight="800" fill="#7A5A12">10cm</text>';
+    }
+    g.innerHTML = html;
+  })();
+
+  /* ══════════ ④ 그림 퀴즈 ══════════ */
+  var uidCounter = 0;
+  function nextUid() { uidCounter++; return 'clip' + uidCounter; }
+
+  function artBottle(ml, cap) {
+    var frac = Math.max(0, Math.min(1, ml / 1000));
+    var id = nextUid();
+    var h = 70 * frac;
+    var body = 'M 35 12 L 51 12 L 51 24 Q 68 30 68 44 L 68 96 Q 68 110 54 110 L 32 110 Q 18 110 18 96 L 18 44 Q 18 30 35 24 Z';
+    return '<svg viewBox="0 0 86 130" class="art-svg" aria-hidden="true">' +
+      '<defs><clipPath id="' + id + '"><rect x="21" y="32" width="44" height="70" rx="10"/></clipPath></defs>' +
+      '<path d="' + body + '" fill="#F4FBFF" stroke="#7FB8DD" stroke-width="3" stroke-linejoin="round"/>' +
+      '<g clip-path="url(#' + id + ')"><rect x="20" y="' + (102 - h).toFixed(1) + '" width="46" height="' + h.toFixed(1) + '" fill="#4FB3F6"/><ellipse cx="43" cy="' + (102 - h).toFixed(1) + '" rx="20" ry="2.5" fill="#C9EAFF"/></g>' +
+      '<path d="' + body + '" fill="none" stroke="#7FB8DD" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="25" y="40" width="6" height="38" rx="3" fill="#FFFFFF" opacity=".65"/>' +
+      '<text x="43" y="126" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2C6A99">' + cap + '</text>' +
+      '</svg>';
+  }
+  function artCup(ml, cap) {
+    var frac = Math.max(0, Math.min(1, ml / 500));
+    var id = nextUid();
+    var h = 64 * frac;
+    var shape = 'M 8 18 L 56 18 L 49 84 Q 48 90 42 90 L 22 90 Q 16 90 15 84 Z';
+    return '<svg viewBox="0 0 64 122" class="art-svg" aria-hidden="true">' +
+      '<defs><clipPath id="' + id + '"><path d="M 12 22 L 52 22 L 46 84 Q 45.3 88 41 88 L 23 88 Q 18.7 88 18 84 Z"/></clipPath></defs>' +
+      '<path d="' + shape + '" fill="#F4FBFF" stroke="#7FB8DD" stroke-width="3" stroke-linejoin="round"/>' +
+      '<g clip-path="url(#' + id + ')"><rect x="8" y="' + (86 - h).toFixed(1) + '" width="50" height="' + h.toFixed(1) + '" fill="#4FB3F6"/></g>' +
+      '<line x1="13" y1="34" x2="51" y2="34" stroke="#B9DDF3" stroke-width="1.5"/>' +
+      '<line x1="16" y1="58" x2="48" y2="58" stroke="#B9DDF3" stroke-width="1.5"/>' +
+      '<path d="' + shape + '" fill="none" stroke="#7FB8DD" stroke-width="3" stroke-linejoin="round"/>' +
+      '<text x="32" y="112" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2C6A99">' + cap + '</text>' +
+      '</svg>';
+  }
+  function artWeight(label, sub) {
+    return '<svg viewBox="0 0 96 106" class="art-svg" aria-hidden="true">' +
+      '<path d="M 34 30 Q 48 10 62 30" fill="none" stroke="#4F76A3" stroke-width="6" stroke-linecap="round"/>' +
+      '<rect x="12" y="28" width="72" height="68" rx="14" fill="#6E95C2" stroke="#4E76A3" stroke-width="3"/>' +
+      '<rect x="19" y="34" width="58" height="13" rx="6.5" fill="#8FB3DB" opacity=".7"/>' +
+      '<text x="48" y="' + (sub ? 68 : 76) + '" text-anchor="middle" font-size="' + (String(label).length > 3 ? 18 : 22) + '" font-family="Jua, sans-serif" fill="#FFFFFF">' + label + '</text>' +
+      (sub ? '<text x="48" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#DCEBFA">' + sub + '</text>' : '') +
+      '</svg>';
+  }
+  function artApple(g) {
+    return '<svg viewBox="0 0 90 108" class="art-svg" aria-hidden="true">' +
+      '<circle cx="45" cy="46" r="26" fill="#FF5D5D" stroke="#DC3E3E" stroke-width="3"/>' +
+      '<ellipse cx="35" cy="36" rx="8" ry="5" fill="#FFA3A3" opacity=".8" transform="rotate(-28 35 36)"/>' +
+      '<path d="M 45 20 Q 47 10 54 8" fill="none" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M 49 15 Q 60 6 64 15 Q 56 20 49 15 Z" fill="#67C46B" stroke="#4BA552" stroke-width="1.5"/>' +
+      '<text x="45" y="98" text-anchor="middle" font-size="13" font-weight="800" fill="#2C6A99">' + g + 'g</text>' +
+      '</svg>';
+  }
+  function artCrate(label) {
+    return '<svg viewBox="0 0 90 108" class="art-svg" aria-hidden="true">' +
+      '<rect x="12" y="30" width="66" height="62" rx="10" fill="#F6D8A6" stroke="#C9964B" stroke-width="3"/>' +
+      '<line x1="14" y1="46" x2="76" y2="46" stroke="#D9AE6B" stroke-width="2.5"/>' +
+      '<rect x="30" y="22" width="30" height="12" rx="4" fill="#E3BE82" stroke="#C9964B" stroke-width="2.5"/>' +
+      '<text x="45" y="76" text-anchor="middle" font-size="19" font-family="Jua, sans-serif" fill="#7A4A12">' + label + '</text>' +
+      '</svg>';
+  }
+  function artRulerBar(totalMm, maxCm, gap) {
+    var x0 = 26, px = 5.6;
+    var w = x0 + maxCm * 56 + 26;
+    var s = '<svg viewBox="0 0 ' + w + ' 118" class="art-svg wide" aria-hidden="true">';
+    s += '<rect x="' + x0 + '" y="58" width="' + (maxCm * 56) + '" height="32" rx="6" fill="#FFF3C9" stroke="#DFB84C" stroke-width="2.5"/>';
+    for (var i = 0; i <= maxCm * 10; i++) {
+      var x = x0 + i * px;
+      var major = i % 10 === 0, mid = i % 5 === 0;
+      var y2 = major ? 78 : (mid ? 70 : 66);
+      s += '<line x1="' + x.toFixed(1) + '" y1="58" x2="' + x.toFixed(1) + '" y2="' + y2 + '" stroke="#B08A2E" stroke-width="' + (major ? 2.5 : 1.4) + '"/>';
+    }
+    for (var c = 0; c <= maxCm; c++) {
+      s += '<text x="' + (x0 + c * 56) + '" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8A6A1E">' + c + 'cm</text>';
+    }
+    var barW = totalMm * px;
+    s += '<rect x="' + x0 + '" y="34" width="' + barW.toFixed(1) + '" height="18" rx="9" fill="#FF7A59"/>';
+    s += '<line x1="' + (x0 + barW).toFixed(1) + '" y1="34" x2="' + (x0 + barW).toFixed(1) + '" y2="58" stroke="#E8553A" stroke-width="2" stroke-dasharray="3 3"/>';
+    if (gap) {
+      var xa = x0 + barW, xb = x0 + maxCm * 56;
+      s += '<path d="M ' + xa.toFixed(1) + ' 26 H ' + xb + '" stroke="#2AA8A0" stroke-width="2.5" stroke-dasharray="4 3"/>';
+      s += '<path d="M ' + xa.toFixed(1) + ' 20 V 32 M ' + xb + ' 20 V 32" stroke="#2AA8A0" stroke-width="2.5" stroke-linecap="round"/>';
+      s += '<text x="' + ((xa + xb) / 2).toFixed(1) + '" y="17" text-anchor="middle" font-size="14" font-weight="900" fill="#1C8C83">?</text>';
+    }
+    s += '</svg>';
+    return s;
+  }
+  function artMapMini() {
+    return '<svg viewBox="0 0 300 112" class="art-svg wide" aria-hidden="true">' +
+      '<rect x="0" y="0" width="300" height="112" rx="18" fill="#E9F7E5"/>' +
+      '<path d="M 74 78 C 112 50 150 94 186 68 S 222 58 230 72" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>' +
+      '<path d="M 74 78 C 112 50 150 94 186 68 S 222 58 230 72" fill="none" stroke="#FFB84D" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>' +
+      '<g><rect x="40" y="66" width="28" height="20" rx="3" fill="#FFF4D8" stroke="#C99A4C" stroke-width="2"/><path d="M 36 68 L 54 48 L 72 68 Z" fill="#F28B66" stroke="#D06A45" stroke-width="2" stroke-linejoin="round"/><rect x="51" y="74" width="8" height="12" rx="1.5" fill="#B97A45"/></g>' +
+      '<g><rect x="228" y="58" width="42" height="28" rx="3" fill="#FFEAD4" stroke="#C38B58" stroke-width="2"/><path d="M 223 60 L 249 40 L 275 60 Z" fill="#7FB9E8" stroke="#5E97C6" stroke-width="2" stroke-linejoin="round"/><rect x="245" y="72" width="9" height="14" rx="1.5" fill="#B97A45"/></g>' +
+      '<rect x="104" y="8" width="92" height="24" rx="12" fill="#FFFFFF" stroke="#BFE3C2" stroke-width="2"/>' +
+      '<text x="150" y="25" text-anchor="middle" font-size="14" font-weight="900" fill="#2F7A52">1km</text>' +
+      '<text x="54" y="102" text-anchor="middle" font-size="12" font-weight="900" fill="#B0613A">집</text>' +
+      '<text x="249" y="102" text-anchor="middle" font-size="12" font-weight="900" fill="#2E6FA3">학교</text>' +
+      '</svg>';
+  }
+  function artElephantMini() {
+    return '<svg viewBox="0 0 116 112" class="art-svg" aria-hidden="true">' +
+      '<ellipse cx="54" cy="98" rx="40" ry="6" fill="#CFE6D4"/>' +
+      '<rect x="24" y="72" width="14" height="26" rx="6" fill="#9DB4CC"/>' +
+      '<rect x="44" y="72" width="14" height="26" rx="6" fill="#9DB4CC"/>' +
+      '<rect x="64" y="72" width="14" height="26" rx="6" fill="#9DB4CC"/>' +
+      '<ellipse cx="54" cy="58" rx="34" ry="25" fill="#B3C7DC"/>' +
+      '<circle cx="86" cy="48" r="19" fill="#B3C7DC"/>' +
+      '<ellipse cx="72" cy="44" rx="10" ry="14" fill="#9DB4CC"/>' +
+      '<path d="M 98 58 Q 104 78 90 88 Q 85 91 85 84" fill="none" stroke="#B3C7DC" stroke-width="9" stroke-linecap="round"/>' +
+      '<circle cx="92" cy="43" r="2.3" fill="#3D4F63"/>' +
+      '<path d="M 79 68 Q 86 72 91 70" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>' +
+      '<text x="84" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#2C6A99">3t</text>' +
+      '</svg>';
+  }
+  function artMeterPlus() {
+    return '<svg viewBox="0 0 300 100" class="art-svg wide" aria-hidden="true">' +
+      '<rect x="14" y="14" width="230" height="28" rx="9" fill="#FFD86B" stroke="#DFB84C" stroke-width="2"/>' +
+      '<text x="129" y="34" text-anchor="middle" font-size="16" font-family="Jua, sans-serif" fill="#7A5A12">1m</text>' +
+      '<rect x="14" y="52" width="46" height="28" rx="9" fill="#FF9E7A" stroke="#E07A52" stroke-width="2"/>' +
+      '<text x="37" y="71" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">20cm</text>' +
+      '<text x="70" y="73" font-size="14" font-weight="800" fill="#3D5A78">1m 20cm = ? cm</text>' +
+      '</svg>';
+  }
+
+  var QUIZ_DATA = [
+    {
+      art: '<div class="art-row">' + artBottle(1000, '1L') + '<span class="op">+</span>' + artCup(200, '200mL') + '<span class="op">+</span>' + artCup(200, '200mL') + '</div>',
+      q: '물 1L 병과 200mL 컵 2개에 든 물을 모두 합하면 몇 mL일까요?',
+      choices: ['1,200mL', '1,400mL', '1,020mL'],
+      answer: '1,400mL',
+      explain: '1L = 1,000mL! 200mL × 2 = 400mL니까 1,000 + 400 = 1,400mL예요.'
+    },
+    {
+      art: '<div class="art-row">' + artWeight('2kg', '') + '<span class="op">+</span>' + artWeight('50g', '') + '</div>',
+      q: '양팔저울에 2kg 추와 50g 추를 올렸어요. 모두 몇 g일까요?',
+      choices: ['2,500g', '2,005g', '2,050g'],
+      answer: '2,050g',
+      explain: '2kg = 2,000g! 2,000g + 50g = 2,050g이에요.'
+    },
+    {
+      art: artRulerBar(34, 4),
+      q: '막대의 길이는 몇 mm일까요?',
+      choices: ['34mm', '304mm', '43mm'],
+      answer: '34mm',
+      explain: '1cm = 10mm! 3cm는 30mm, 30 + 4 = 34mm예요.'
+    },
+    {
+      art: '<div class="art-row">' + artBottle(1000, '1L') + '<span class="op">→</span>' + artCup(100, '100mL') + '<span class="op">× ?</span></div>',
+      q: '1L 물병을 100mL 컵으로 가득 채우면 몇 컵이 필요할까요?',
+      choices: ['100컵', '10컵', '5컵'],
+      answer: '10컵',
+      explain: '1L = 1,000mL! 1,000 ÷ 100 = 10컵이에요. 100mL 컵 10개면 딱 1L!'
+    },
+    {
+      art: artMapMini(),
+      q: '집에서 학교까지 1km예요. 몇 m일까요?',
+      choices: ['100m', '1,000m', '10,000m'],
+      answer: '1,000m',
+      explain: '1km = 1,000m! 100m를 10번 걸으면 1km예요.'
+    },
+    {
+      art: '<div class="art-row">' + artElephantMini() + '<span class="op">=</span>' + artWeight('3t', '') + '</div>',
+      q: '코끼리 한 마리의 무게는 약 3t이에요. 몇 kg일까요?',
+      choices: ['3,000kg', '300kg', '30,000kg'],
+      answer: '3,000kg',
+      explain: '1t = 1,000kg! 3t = 1,000 × 3 = 3,000kg이에요.'
+    },
+    {
+      art: '<div class="art-row">' + artCup(500, '500mL') + artCup(500, '500mL') + artCup(500, '500mL') + artCup(500, '500mL') + '</div>',
+      q: '500mL 컵 4개에 물을 가득 담았어요. 모두 몇 L일까요?',
+      choices: ['4L', '1L', '2L'],
+      answer: '2L',
+      explain: '500mL × 4 = 2,000mL! 1,000mL = 1L니까 2,000mL = 2L예요.'
+    },
+    {
+      art: artMeterPlus(),
+      q: '1m 20cm는 몇 cm일까요?',
+      choices: ['102cm', '120cm', '1,020cm'],
+      answer: '120cm',
+      explain: '1m = 100cm! 100 + 20 = 120cm예요.'
+    },
+    {
+      art: '<div class="art-row">' + artCrate('800g') + '<span class="op">+</span>' + artApple(300) + '</div>',
+      q: '800g짜리 상자와 300g 사과를 합하면 몇 g일까요?',
+      choices: ['1,000g', '1,100g', '500g'],
+      answer: '1,100g',
+      explain: '800 + 300 = 1,100g! 1kg(1,000g)보다 100g 더 무거워요.'
+    },
+    {
+      art: artRulerBar(6, 1, true),
+      q: '6mm 막대에 몇 mm를 더하면 1cm가 될까요?',
+      choices: ['6mm', '4mm', '14mm'],
+      answer: '4mm',
+      explain: '1cm = 10mm! 10 − 6 = 4mm를 더하면 1cm가 돼요.'
+    }
+  ];
+
+  var ROUND_SIZE = 8;
+  var quizRound = [];
+  var quizIdx = 0;
+  var quizScore = 0;
+  var quizSolved = false;
+  var quizWrongThis = false;
+
+  var quizCard = document.getElementById('quiz-card');
+  var quizResult = document.getElementById('quiz-result');
+  var quizCount = document.getElementById('quiz-count');
+  var quizScoreEl = document.getElementById('quiz-score');
+  var quizArt = document.getElementById('quiz-art');
+  var quizQ = document.getElementById('quiz-q');
+  var quizChoices = document.getElementById('quiz-choices');
+  var quizFeedback = document.getElementById('quiz-feedback');
+  var quizNext = document.getElementById('quiz-next');
+  var resEmoji = document.getElementById('res-emoji');
+  var resTitle = document.getElementById('res-title');
+  var resScore = document.getElementById('res-score');
+  var resMsg = document.getElementById('res-msg');
+  var quizRetry = document.getElementById('quiz-retry');
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function renderQuestion() {
+    var item = quizRound[quizIdx];
+    quizSolved = false;
+    quizWrongThis = false;
+    quizCount.textContent = (quizIdx + 1) + ' / ' + quizRound.length;
+    quizScoreEl.textContent = '⭐ ' + quizScore;
+    quizArt.innerHTML = item.art;
+    quizQ.textContent = item.q;
+    quizChoices.innerHTML = '';
+    var opts = shuffle(item.choices);
+    for (var i = 0; i < opts.length; i++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'choice';
+      btn.textContent = opts[i];
+      btn.addEventListener('click', onChoiceClick);
+      quizChoices.appendChild(btn);
+    }
+    quizFeedback.className = 'quiz-feedback';
+    quizFeedback.innerHTML = '';
+    quizNext.classList.add('hidden');
+    quizNext.textContent = (quizIdx + 1 === quizRound.length) ? '결과 보기 →' : '다음 문제 →';
+  }
+
+  function onChoiceClick() {
+    if (quizSolved) return;
+    var btn = this;
+    if (btn.disabled) return;
+    var item = quizRound[quizIdx];
+    if (btn.textContent === item.answer) {
+      quizSolved = true;
+      btn.classList.add('correct');
+      var all = quizChoices.querySelectorAll('.choice');
+      for (var i = 0; i < all.length; i++) all[i].disabled = true;
+      if (!quizWrongThis) quizScore++;
+      quizScoreEl.textContent = '⭐ ' + quizScore;
+      sfxSuccess();
+      burst(btn);
+      quizFeedback.className = 'quiz-feedback';
+      quizFeedback.innerHTML = '정답! 🎉<span class="ex">' + item.explain + '</span>';
+      quizNext.classList.remove('hidden');
+    } else {
+      quizWrongThis = true;
+      btn.classList.add('wrong');
+      btn.disabled = true;
+      sfxWrong();
+      quizFeedback.className = 'quiz-feedback bad';
+      quizFeedback.textContent = '아니에요! 그림을 다시 한번 살펴봐요 🙂';
+    }
+  }
+
+  function showResult() {
+    quizCard.classList.add('hidden');
+    quizResult.classList.remove('hidden');
+    var total = quizRound.length;
+    resScore.textContent = quizScore + ' / ' + total;
+    if (quizScore === total) {
+      resEmoji.textContent = '🏆';
+      resTitle.textContent = '완벽해요!';
+      resMsg.textContent = total + '문제를 모두 맞혔어요! 채안이는 단위 박사!';
+      burst(resEmoji);
+      spreadConfetti(resEmoji, 22);
+    } else if (quizScore >= total - 2) {
+      resEmoji.textContent = '🌟';
+      resTitle.textContent = '정말 잘했어요!';
+      resMsg.textContent = total + '문제 중 ' + quizScore + '문제를 한 번에 맞혔어요!';
+      burst(resEmoji);
+    } else if (quizScore >= total / 2) {
+      resEmoji.textContent = '💪';
+      resTitle.textContent = '좋아요!';
+      resMsg.textContent = total + '문제 중 ' + quizScore + '문제를 한 번에 맞혔어요. 한 번 더 하면 더 잘할 수 있어요!';
+    } else {
+      resEmoji.textContent = '🌱';
+      resTitle.textContent = '도전 잘했어요!';
+      resMsg.textContent = total + '문제 중 ' + quizScore + '문제를 맞혔어요. 그림을 보며 한 번 더 해 봐요!';
+    }
+    sfxSuccess();
+    window.scrollTo(0, 0);
+  }
+
+  function startQuiz() {
+    quizRound = shuffle(QUIZ_DATA).slice(0, ROUND_SIZE);
+    quizIdx = 0;
+    quizScore = 0;
+    quizResult.classList.add('hidden');
+    quizCard.classList.remove('hidden');
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+  quizNext.addEventListener('click', function () {
+    sfxTap();
+    quizIdx++;
+    if (quizIdx >= quizRound.length) showResult();
+    else renderQuestion();
+  });
+  quizRetry.addEventListener('click', function () {
+    sfxTap();
+    startQuiz();
+  });
+
+  /* ══════════ 초기화 ══════════ */
+  syncSound();
+  renderVol();
+  renderLen();
+  startQuiz();
+})();
+</script>
+</body>
+</html>

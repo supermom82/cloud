@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="새아의 완벽한 하루!" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="manifest" href="manifest.webmanifest?v=20261228b" />
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261228b" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261228b" />
+<link rel="manifest" href="manifest.webmanifest?v=20261228c" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261228c" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261228c" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -155,6 +155,22 @@
     0% { transform: translate(0, 0) scale(1); opacity: 1; }
     100% { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; }
   }
+  .day.just-done { z-index: 5; }
+  .heart {
+    position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px;
+    pointer-events: none; z-index: 6; opacity: 0;
+    animation: heartFly .95s cubic-bezier(.2, .85, .32, 1) var(--delay, 0ms) both;
+    filter: drop-shadow(0 1px 1.5px rgba(180, 70, 95, .22));
+    will-change: transform, opacity;
+  }
+  .heart svg { display: block; width: 100%; height: 100%; }
+  @keyframes heartFly {
+    0% { opacity: 0; transform: translate(0, 5px) scale(.2) rotate(0deg); }
+    18% { opacity: 1; transform: translate(calc(var(--dx) * .34), calc(var(--dy) * .42)) scale(var(--sc)) rotate(calc(var(--rot) * .3)); }
+    55% { opacity: 1; transform: translate(calc(var(--dx) * 1.08), calc(var(--dy) * 1.08 - 2px)) scale(calc(var(--sc) * 1.08)) rotate(var(--rot)); }
+    78% { opacity: .95; }
+    100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) - 8px)) scale(calc(var(--sc) * .74)) rotate(var(--rot)); }
+  }
 
   /* ── 선택한 날짜 구분선 ── */
   .day-bar { display: flex; align-items: center; gap: 9px; padding: 1px 6px 0; min-height: 26px; }
@@ -215,7 +231,7 @@
   .hint { margin: 0; text-align: center; font-size: 11px; line-height: 1.4; color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) {
-    .day.just-done .circle, .check.tick, .task.shake, .spark { animation: none; }
+    .day.just-done .circle, .check.tick, .task.shake, .spark, .heart { animation: none; }
   }
 </style>
 </head>
@@ -294,6 +310,7 @@
   var TASK_COUNT = 8;
   var WD_KO = ['일', '월', '화', '수', '목', '금', '토'];
   var STICKER_SVG = '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF0E2" stroke="#ECA98E" stroke-width="2.5"/><g fill="#FFFDF8" stroke="#DCA98F" stroke-width="3" stroke-linejoin="round"> <circle cx="60" cy="27" r="13"/><circle cx="79.9" cy="34.3" r="13"/><circle cx="90.5" cy="52.6" r="13"/> <circle cx="86.8" cy="73.5" r="13"/><circle cx="70.6" cy="87.1" r="13"/><circle cx="49.4" cy="87.1" r="13"/> <circle cx="33.2" cy="73.5" r="13"/><circle cx="29.5" cy="52.6" r="13"/><circle cx="40.1" cy="34.3" r="13"/> <circle cx="60" cy="58" r="29" stroke="none"/> </g> <g transform="rotate(-28 23 63)"><ellipse cx="23" cy="63" rx="10.5" ry="6.5" fill="#F7B7A0" stroke="#D9967E" stroke-width="2.2"/><ellipse cx="21.5" cy="63" rx="5" ry="2.8" fill="#F28B84"/></g> <g transform="rotate(28 97 63)"><ellipse cx="97" cy="63" rx="10.5" ry="6.5" fill="#F7B7A0" stroke="#D9967E" stroke-width="2.2"/><ellipse cx="98.5" cy="63" rx="5" ry="2.8" fill="#F28B84"/></g> <ellipse cx="60" cy="65" rx="22.5" ry="20.5" fill="#FFDEC8" stroke="#DDA88E" stroke-width="2.6"/> <g fill="#FFFDF8" stroke="#DCA98F" stroke-width="2.6"> <circle cx="51.5" cy="45" r="6.2"/><circle cx="68.5" cy="45" r="6.2"/><circle cx="60" cy="41.5" r="7.5"/> </g> <ellipse cx="50.5" cy="64" rx="3.7" ry="4.6" fill="#4A322A"/><ellipse cx="69.5" cy="64" rx="3.7" ry="4.6" fill="#4A322A"/> <circle cx="51.8" cy="62.2" r="1.35" fill="#FFFFFF"/><circle cx="70.8" cy="62.2" r="1.35" fill="#FFFFFF"/> <circle cx="43" cy="74.5" r="5" fill="#F78E8E" opacity=".72"/><circle cx="77" cy="74.5" r="5" fill="#F78E8E" opacity=".72"/> <path d="M56.4 69.4 Q60 66.2 63.6 69.4 Q61.8 72.4 60 72.6 Q58.2 72.4 56.4 69.4 Z" fill="#D47F7F"/> <path d="M60 72.6 V74.8 M60 74.8 Q56.4 78.8 52.8 76.2 M60 74.8 Q63.6 78.8 67.2 76.2" fill="none" stroke="#8C5A4C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4 C11.3 19.9 4.2 15.2 4.2 9.7 C4.2 6.7 6.5 4.4 9.3 4.4 C10.7 4.4 11.7 5.1 12 6.4 C12.3 5.1 13.3 4.4 14.7 4.4 C17.5 4.4 19.8 6.7 19.8 9.7 C19.8 15.2 12.7 19.9 12 20.4 Z" fill="{c}"/><ellipse cx="8.4" cy="8.4" rx="1.6" ry="1.1" fill="#FFFFFF" opacity=".72" transform="rotate(-38 8.4 8.4)"/></svg>';
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
@@ -430,6 +447,37 @@
       var list = btn.querySelectorAll('.spark');
       for (var j = 0; j < list.length; j++) list[j].remove();
     }, 820);
+  }
+  function heartBurst(btn) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var colors = ['#FF7A9A', '#FF9A7E', '#FFC65C', '#FFB3C6'];
+    var spots = [
+      [-166, 30, .78, -24, 0],
+      [-136, 38, .98, -15, 40],
+      [-109, 44, 1.12, -8, 80],
+      [-90, 41, 1.22, 0, 0],
+      [-71, 44, 1.12, 8, 70],
+      [-44, 38, .98, 15, 30],
+      [-14, 30, .78, 24, 60]
+    ];
+    for (var i = 0; i < spots.length; i++) {
+      var sp = spots[i];
+      var rad = sp[0] * Math.PI / 180;
+      var h = document.createElement('span');
+      h.className = 'heart';
+      h.setAttribute('aria-hidden', 'true');
+      h.style.setProperty('--dx', Math.round(Math.cos(rad) * sp[1]) + 'px');
+      h.style.setProperty('--dy', Math.round(Math.sin(rad) * sp[1] - 5) + 'px');
+      h.style.setProperty('--sc', sp[2]);
+      h.style.setProperty('--rot', sp[3] + 'deg');
+      h.style.setProperty('--delay', sp[4] + 'ms');
+      h.innerHTML = HEART_SVG.replace('{c}', colors[i % colors.length]);
+      btn.appendChild(h);
+    }
+    setTimeout(function () {
+      var list = btn.querySelectorAll('.heart');
+      for (var j = 0; j < list.length; j++) list[j].remove();
+    }, 1250);
   }
   function renderCalendar(popKey) {
     monthLabel.textContent = viewYear + '년 ' + (viewMonth + 1) + '월';
@@ -575,7 +623,7 @@
     renderCalendar(after && !before ? selectedDate : null);
     if (after && !before) {
       var dayBtn = calGrid.querySelector('.day[data-date="' + selectedDate + '"]');
-      if (dayBtn) burst(dayBtn);
+      if (dayBtn) { burst(dayBtn); heartBurst(dayBtn); }
     }
   });
 

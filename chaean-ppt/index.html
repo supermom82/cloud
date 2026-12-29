@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="ko" data-app="chaean-ppt" data-version="20261229a">
+<html lang="ko" data-app="chaean-ppt" data-version="20261229b">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>채안이의 꼬마 PPT 스튜디오</title>
-<meta name="description" content="채안이의 꼬마 PPT 스튜디오 — 슬라이드에 글자·스티커를 붙이고 슬라이드 쇼를 만들며 파워포인트를 놀이처럼 배우는 웹앱" />
+<meta name="description" content="채안이의 꼬마 PPT 스튜디오 — 진짜 PPT처럼 글자·도형·사진·표·애니메이션을 넣고 레벨 1~5 퀘스트를 깨며 구글 프레젠테이션을 배우는 웹앱" />
 <meta name="theme-color" content="#FFF8EC" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="꼬마 PPT" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="manifest" href="manifest.webmanifest?v=20261229a" />
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261229a" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261229a" />
+<link rel="manifest" href="manifest.webmanifest?v=20261229b" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261229b" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261229b" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@400;700;900&display=swap');
 
   :root {
     --bg: #FFF8EC;
@@ -58,9 +58,9 @@
     touch-action: manipulation;
   }
   body.showing { overflow: hidden; }
-  button, input { font-family: inherit; }
+  button, input, select { font-family: inherit; }
   button { cursor: pointer; touch-action: manipulation; }
-  button:focus-visible, input:focus-visible { outline: 3px solid #FFC94D; outline-offset: 2px; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #FFC94D; outline-offset: 2px; }
 
   .wrap {
     width: 100%;
@@ -70,35 +70,36 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    min-height: 100vh;
+    height: 100vh;
+    min-height: 640px;
   }
 
   /* ── 상단 ── */
-  .topbar { display: flex; align-items: center; gap: 12px; }
+  .topbar { display: flex; align-items: center; gap: 12px; flex: none; }
   .brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
-  .brand-icon { width: 44px; height: 44px; border-radius: 13px; flex: none; box-shadow: 0 3px 10px rgba(214, 140, 40, .25); }
+  .brand-icon { width: 42px; height: 42px; border-radius: 13px; flex: none; box-shadow: 0 3px 10px rgba(214, 140, 40, .25); }
   .brand-text { min-width: 0; }
-  .brand h1 { margin: 0; font-family: var(--jua); font-weight: 400; font-size: 26px; line-height: 1.15; color: #5A3718; letter-spacing: -.01em; white-space: nowrap; }
+  .brand h1 { margin: 0; font-family: var(--jua); font-weight: 400; font-size: 25px; line-height: 1.15; color: #5A3718; letter-spacing: -.01em; white-space: nowrap; }
   .brand p { margin: 1px 0 0; font-size: 12.5px; font-weight: 700; color: #A38764; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sound-btn {
-    flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #F1DDBA; background: #fff; color: #8A6A45;
+    flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #F1DDBA; background: #fff; color: #8A6A45;
     display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 #EDD9B6;
     transition: transform .08s, box-shadow .08s, color .1s;
   }
   .sound-btn:hover { background: #FFFBF2; }
   .sound-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #EDD9B6; }
-  .sound-btn svg { width: 23px; height: 23px; display: block; }
+  .sound-btn svg { width: 22px; height: 22px; display: block; }
   .sound-btn .snd-x { display: none; }
   .sound-btn.off { color: #C2B29A; background: #FFF7E8; }
   .sound-btn.off .snd-wave { display: none; }
   .sound-btn.off .snd-x { display: inline; }
 
   /* ── 탭 ── */
-  .tabs { display: flex; justify-content: center; gap: 8px; }
+  .tabs { display: flex; justify-content: center; gap: 8px; flex: none; }
   .tab {
-    flex: 0 1 270px; display: flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 7px 12px; border-radius: 999px; border: 2px solid #F3E0BC; background: #fff;
-    font-family: var(--jua); font-size: 18px; line-height: 1.25; color: #8A6B48; box-shadow: 0 3px 0 #EFDDBC;
+    flex: 0 1 360px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px; border: 2px solid #F3E0BC; background: #fff;
+    font-family: var(--jua); font-size: 17px; line-height: 1.25; color: #8A6B48; box-shadow: 0 3px 0 #EFDDBC;
     transition: transform .08s, box-shadow .08s, background .1s; white-space: nowrap;
   }
   .tab:hover { background: #FFFBF2; }
@@ -108,66 +109,89 @@
     box-shadow: 0 3px 0 #DD7A19; text-shadow: 0 1px 0 rgba(160, 70, 0, .25);
   }
 
-  .tab-panel { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .tab-panel { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; min-height: 0; }
+  .tab-panel.scroll { overflow-y: auto; overflow-x: hidden; padding: 2px 2px 6px; }
 
-  /* ── 미션 배너 ── */
-  .missions {
-    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
-    padding: 4px 12px; border-radius: 999px; background: #FFFEF9; border: 2px solid var(--line);
-    box-shadow: 0 2px 0 #F3E5CB; min-height: 36px;
-    transition: background .3s, border-color .3s;
+  /* ── 레벨 미션 바 ── */
+  .levelbar {
+    display: flex; align-items: center; gap: 8px; flex: none;
+    padding: 4px 10px; border-radius: 16px; background: #FFFEF9; border: 2px solid var(--line);
+    box-shadow: 0 2px 0 #F3E5CB; min-height: 42px; overflow: hidden;
   }
-  .missions.all-done { background: linear-gradient(90deg, #FFF3C4, #FFE1D6, #DDF7EC); border-color: #FFB35C; }
-  .missions-title { font-family: var(--jua); font-size: 15px; color: #C07A1E; white-space: nowrap; }
-  .mission-steps { display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
-  .mission {
-    display: flex; align-items: center; gap: 5px; padding: 2px 10px 2px 3px; border-radius: 999px;
-    background: #FFFDF7; border: 2px solid #F1DFBF; font-size: 13px; font-weight: 700; color: #93785A; white-space: nowrap;
+  .levelbar-title { font-family: var(--jua); font-size: 14px; color: #C07A1E; white-space: nowrap; flex: none; }
+  .lv-pills { display: flex; align-items: center; gap: 4px; flex: none; }
+  .lv-btn {
+    position: relative; height: 28px; padding: 0 9px; border-radius: 999px; border: 2px solid #F1DFBF; background: #FFFBF2;
+    font-family: var(--jua); font-size: 13px; color: #8A6B48; white-space: nowrap; box-shadow: 0 2px 0 #EBD9B8;
+    transition: background .1s, transform .07s;
+  }
+  .lv-btn:hover { background: #FFF3DA; }
+  .lv-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #EBD9B8; }
+  .lv-btn.active { background: linear-gradient(180deg, #FFB648, #FF9429); border-color: #F08A22; color: #fff; box-shadow: 0 2px 0 #DD7A19; }
+  .lv-btn .lv-tr { font-size: 11.5px; margin-left: 1px; }
+  .lv-btn.cleared:not(.active) { background: #FFF4C9; border-color: #F2CB6B; color: #9A6410; }
+  .lv-btn.pop { animation: mpop .6s ease; }
+  .lv-sep { width: 2px; height: 24px; border-radius: 2px; background: #F3E6CF; flex: none; }
+  .lv-checks { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; justify-content: flex-start; overflow: hidden; }
+  .lv-name { font-family: var(--jua); font-size: 13px; color: #A9742D; white-space: nowrap; flex: none; }
+  .lv-check {
+    display: flex; align-items: center; gap: 4px; padding: 2px 8px 2px 3px; border-radius: 999px; flex: none;
+    background: #FFFDF7; border: 2px solid #F1DFBF; font-size: 12px; font-weight: 700; color: #93785A; white-space: nowrap;
     transition: background .2s, border-color .2s, color .2s;
   }
-  .mission .m-ic {
-    width: 20px; height: 20px; border-radius: 50%; background: #F5E7CD; color: #AE8F64;
-    display: grid; place-items: center; font-size: 11.5px; font-weight: 800; line-height: 1;
+  .lv-check .c-ic {
+    width: 18px; height: 18px; border-radius: 50%; background: #F5E7CD; color: #AE8F64;
+    display: grid; place-items: center; font-size: 10.5px; font-weight: 800; line-height: 1;
   }
-  .mission.done { background: #E8F9F1; border-color: #8CD9B8; color: var(--mint-d); }
-  .mission.done .m-ic { background: var(--mint); color: #fff; font-size: 13px; }
-  .mission.pop { animation: mpop .6s ease; }
+  .lv-check.done { background: #E8F9F1; border-color: #8CD9B8; color: var(--mint-d); }
+  .lv-check.done .c-ic { background: var(--mint); color: #fff; font-size: 12px; }
+  .lv-check.pop { animation: mpop .6s ease; }
+  .lv-free-hint { font-size: 12.5px; font-weight: 700; color: #A98E6C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lv-count { flex: none; font-family: var(--jua); font-size: 13px; color: #B0803B; background: #FFF1D6; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .lv-count.all { color: #fff; background: var(--coral); }
   @keyframes mpop { 0% { transform: scale(1); } 30% { transform: scale(1.16) rotate(-2deg); } 60% { transform: scale(.97) rotate(1.5deg); } 100% { transform: scale(1); } }
-  .m-arrow { color: #CBB592; font-weight: 800; font-size: 14px; }
-  .mission-count { font-family: var(--jua); font-size: 14px; color: #B0803B; background: #FFF1D6; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
-  .missions.all-done .mission-count { color: #fff; background: var(--coral); }
 
   /* ── 리본 메뉴 ── */
   .ribbon {
-    display: flex; align-items: center; gap: 9px; padding: 6px 10px; border-radius: 18px;
-    background: #fff; border: 2px solid var(--line); box-shadow: 0 3px 0 #F0E1C6;
-    min-height: 70px; overflow-x: auto; scrollbar-width: none;
+    display: flex; flex-direction: column; gap: 3px; padding: 5px 10px; border-radius: 18px; flex: none;
+    background: #fff; border: 2px solid var(--line); box-shadow: 0 3px 0 #F0E1C6; min-width: 0;
   }
-  .ribbon::-webkit-scrollbar { display: none; }
-  .rb-group { display: flex; flex-direction: column; gap: 2px; flex: none; }
-  .rb-label { font-size: 11.5px; font-weight: 800; color: #A38764; line-height: 1.2; padding-left: 2px; white-space: nowrap; }
+  .rb-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .rb-group { display: flex; flex-direction: column; gap: 1px; flex: none; }
+  .rb-label { font-size: 10.5px; font-weight: 800; color: #A38764; line-height: 1.15; padding-left: 2px; white-space: nowrap; }
   .rb-row { display: flex; align-items: center; gap: 4px; }
-  .rb-sep { width: 2px; height: 44px; border-radius: 2px; background: #F3E6CF; flex: none; }
+  .rb-sep { width: 2px; height: 38px; border-radius: 2px; background: #F3E6CF; flex: none; align-self: flex-end; }
   .rb-spacer { flex: 1 1 4px; min-width: 2px; }
   .rb-btn {
-    height: 34px; min-width: 34px; padding: 0 9px; border-radius: 10px; border: 2px solid #F1DFBF; background: #FFFBF2;
-    color: #8A6B48; font-size: 13.5px; font-weight: 800; box-shadow: 0 2px 0 #EBD9B8; white-space: nowrap;
+    height: 30px; min-width: 30px; padding: 0 8px; border-radius: 9px; border: 2px solid #F1DFBF; background: #FFFBF2;
+    color: #8A6B48; font-size: 12.5px; font-weight: 800; box-shadow: 0 2px 0 #EBD9B8; white-space: nowrap;
     transition: transform .07s, box-shadow .07s, background .1s, border-color .1s; flex: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 2px;
   }
   .rb-btn:hover { background: #FFF3DA; }
   .rb-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #EBD9B8; }
-  .rb-btn.add-text { background: linear-gradient(180deg, #FFE48F, #FFD15C); border-color: #F2B336; color: #8A5410; box-shadow: 0 2px 0 #DE9F24; padding: 0 11px; }
+  .rb-btn:disabled { opacity: .42; cursor: default; }
+  .rb-btn.add-text { background: linear-gradient(180deg, #FFE48F, #FFD15C); border-color: #F2B336; color: #8A5410; box-shadow: 0 2px 0 #DE9F24; padding: 0 10px; }
   .rb-btn.add-text:hover { background: linear-gradient(180deg, #FFEA9F, #FFD86C); }
   .rb-btn.active { background: #FFE7A6; border-color: #F5B23C; color: #9A5A10; box-shadow: 0 2px 0 #EBA935; }
-  .rb-btn.bold-btn b { font-family: Arial, sans-serif; font-weight: 900; font-size: 16px; }
-  .swatches { display: flex; align-items: center; gap: 4px; }
-  .swatch {
-    width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; padding: 0; flex: none;
-    box-shadow: 0 0 0 2px #EBD9B8; transition: transform .08s, box-shadow .1s;
+  .rb-btn.fmt-btn b { font-family: Arial, sans-serif; font-weight: 900; font-size: 15px; line-height: 1; }
+  .rb-btn.fmt-btn i { font-family: Georgia, serif; font-weight: 700; font-style: italic; font-size: 15px; line-height: 1; }
+  .rb-btn.fmt-btn u { font-family: Arial, sans-serif; font-weight: 800; font-size: 14px; line-height: 1; }
+  .rb-btn.fmt-btn svg, .rb-btn.shape-btn svg { width: 17px; height: 17px; display: block; pointer-events: none; }
+  .rb-btn.photo-btn { padding: 0 9px; }
+  .rb-select {
+    height: 30px; border-radius: 9px; border: 2px solid #F1DFBF; background: #FFFBF2; color: #8A6B48;
+    font-size: 12px; font-weight: 800; padding: 0 4px; width: 104px; flex: none;
   }
+  .swatches { display: flex; align-items: center; gap: 3px; }
+  .swatch {
+    width: 23px; height: 23px; border-radius: 50%; border: 2px solid #fff; padding: 0; flex: none;
+    box-shadow: 0 0 0 2px #EBD9B8; transition: transform .08s, box-shadow .1s; position: relative;
+  }
+  .swatch.white { background: #FFFFFF !important; box-shadow: 0 0 0 2px #E3CFA9, inset 0 0 0 1px #EFE2CB; }
   .swatch:hover { transform: scale(1.1); }
   .swatch.active { box-shadow: 0 0 0 3px var(--coral); transform: scale(1.08); }
-  .dots { display: flex; align-items: center; gap: 3px; margin-left: 2px; }
+  .dots { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
   .color-dot {
     width: 21px; height: 21px; border-radius: 50%; border: 2px solid #fff; padding: 0; flex: none;
     box-shadow: 0 0 0 2px #EBD9B8; transition: transform .08s, box-shadow .1s;
@@ -177,87 +201,142 @@
   .color-dot.active { box-shadow: 0 0 0 2.5px var(--coral); transform: scale(1.1); }
   .stickers { gap: 3px; }
   .sticker-btn {
-    width: 40px; height: 36px; border-radius: 10px; border: 2px solid #F1DFBF; background: #FFFBF2; padding: 2px;
+    width: 34px; height: 30px; border-radius: 9px; border: 2px solid #F1DFBF; background: #FFFBF2; padding: 2px;
     box-shadow: 0 2px 0 #EBD9B8; display: grid; place-items: center; flex: none;
     transition: transform .08s, box-shadow .08s, background .1s;
   }
   .sticker-btn:hover { background: #FFF3DA; transform: translateY(-1px); }
   .sticker-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #EBD9B8; }
-  .sticker-btn svg { width: 30px; height: 30px; display: block; pointer-events: none; }
+  .sticker-btn svg { width: 24px; height: 24px; display: block; pointer-events: none; }
   .show-btn {
-    flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 13px;
-    border-radius: 13px; border: 2px solid #E25A3A; background: linear-gradient(180deg, #FF9068, #FF6E45);
-    color: #fff; font-family: var(--jua); font-size: 16px; letter-spacing: .01em; white-space: nowrap;
+    flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px;
+    border-radius: 12px; border: 2px solid #E25A3A; background: linear-gradient(180deg, #FF9068, #FF6E45);
+    color: #fff; font-family: var(--jua); font-size: 15px; letter-spacing: .01em; white-space: nowrap;
     box-shadow: 0 3px 0 #CE4E2D; text-shadow: 0 1px 0 rgba(150, 50, 10, .28);
     transition: transform .08s, box-shadow .08s;
   }
   .show-btn:hover { filter: brightness(1.04); }
   .show-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #CE4E2D; }
   .show-btn kbd {
-    font-family: 'Noto Sans KR', sans-serif; font-size: 10.5px; font-weight: 800; background: rgba(255, 255, 255, .26);
+    font-family: 'Noto Sans KR', sans-serif; font-size: 10px; font-weight: 800; background: rgba(255, 255, 255, .26);
     padding: 1px 5px; border-radius: 5px; text-shadow: none;
   }
+  .export-btn {
+    flex: none; display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px;
+    border-radius: 12px; border: 2px solid #3466C4; background: linear-gradient(180deg, #7EAEF7, #5B8DEF);
+    color: #fff; font-family: var(--jua); font-size: 15px; white-space: nowrap; box-shadow: 0 3px 0 #3466C4;
+    text-shadow: 0 1px 0 rgba(30, 60, 130, .3); transition: transform .08s, box-shadow .08s, filter .1s;
+  }
+  .export-btn:hover { filter: brightness(1.05); }
+  .export-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #3466C4; }
+  .export-btn[aria-busy="true"] { opacity: .7; }
 
   /* ── 작업 공간 ── */
-  .workspace { display: grid; grid-template-columns: 120px minmax(0, 1fr) 206px; gap: 10px; align-items: stretch; min-width: 0; }
+  .workspace { display: grid; grid-template-columns: 126px minmax(0, 1fr) 234px; gap: 10px; align-items: stretch; min-width: 0; flex: 1; min-height: 0; }
 
   .slide-list {
-    display: flex; flex-direction: column; gap: 5px; padding: 6px; min-height: 0; min-width: 0;
-    background: #fff; border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 3px 0 #F0E1C6;
+    display: flex; flex-direction: column; gap: 4px; padding: 5px; min-height: 0; min-width: 0;
+    background: #fff; border: 2px solid var(--line); border-radius: 16px; box-shadow: 0 3px 0 #F0E1C6;
   }
-  .slide-list-head { font-family: var(--jua); font-size: 13.5px; color: #A38764; text-align: center; line-height: 1.2; }
-  .thumbs { display: flex; flex-direction: column; gap: 5px; flex: 1; min-height: 0; overflow-y: auto; padding: 2px 2px 3px; scrollbar-width: thin; }
+  .slide-list-head { font-family: var(--jua); font-size: 13px; color: #A38764; text-align: center; line-height: 1.2; flex: none; }
+  .thumbs { display: flex; flex-direction: column; gap: 5px; flex: 1; min-height: 0; overflow-y: auto; padding: 2px 1px 3px; scrollbar-width: thin; }
+  .thumb-item { display: flex; flex-direction: column; gap: 2px; width: 100%; flex: none; }
   .thumb {
-    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px; border-radius: 12px;
-    border: 2px solid #F1DFBF; background: #FFFBF2; width: 100%; flex: none; transition: border-color .12s, background .12s, transform .08s;
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px; border-radius: 11px;
+    border: 2px solid #F1DFBF; background: #FFFBF2; width: 100%; transition: border-color .12s, background .12s, transform .08s;
   }
   .thumb:hover { background: #FFF3DA; }
   .thumb:active { transform: scale(.98); }
   .thumb.active { border-color: var(--coral); background: #FFF0EA; box-shadow: 0 0 0 2px rgba(255, 122, 89, .22); }
-  .thumb-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 7px; border: 1.5px solid #EAD8BA; background: #FFF9E8; pointer-events: none; }
+  .thumb-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; border: 1.5px solid #EAD8BA; background: #fff; pointer-events: none; }
   .thumb-inner { position: absolute; left: 0; top: 0; width: 960px; height: 540px; transform-origin: top left; pointer-events: none; overflow: hidden; }
-  .thumb-num { font-family: var(--jua); font-size: 12px; color: #93785A; line-height: 1.2; }
+  .thumb-num { font-family: var(--jua); font-size: 11px; color: #93785A; line-height: 1.15; }
   .thumb.active .thumb-num { color: var(--coral-d); }
+  .thumb-ctrls { display: flex; gap: 2px; justify-content: center; }
+  .thumb-ctrls button {
+    height: 20px; width: 24px; padding: 0; border-radius: 6px; border: 1.5px solid #EEDBBC; background: #FFFBF2;
+    font-size: 11px; line-height: 1; color: #8A6B48; display: grid; place-items: center;
+  }
+  .thumb-ctrls button:hover:not(:disabled) { background: #FFEFD2; }
+  .thumb-ctrls button:disabled { opacity: .35; cursor: default; }
   .add-slide {
-    flex: none; height: 32px; border-radius: 10px; border: 2px dashed #F0B356; background: #FFF8E9; color: #B0701B;
-    font-family: var(--jua); font-size: 13.5px; white-space: nowrap; transition: background .1s;
+    flex: none; height: 30px; border-radius: 10px; border: 2px dashed #F0B356; background: #FFF8E9; color: #B0701B;
+    font-family: var(--jua); font-size: 13px; white-space: nowrap; transition: background .1s;
   }
   .add-slide:hover { background: #FFEFCF; }
 
   .stage-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 0; }
-  .stage-wrap { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .stage-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; min-width: 0; }
   .canvas-viewport {
-    position: relative; width: 100%; max-width: calc((100vh - 316px) * 16 / 9); aspect-ratio: 16 / 9;
-    border-radius: 18px; border: 3px solid #EFD9B2; background: #FFFDF8; overflow: hidden;
+    position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 100%;
+    border-radius: 16px; border: 3px solid #EFD9B2; background: #FFFFFF; overflow: hidden;
     box-shadow: 0 6px 0 #E9D3B0, 0 16px 28px rgba(190, 130, 50, .14);
     touch-action: none; user-select: none; -webkit-user-select: none;
   }
-  .slide-inner { position: absolute; left: 0; top: 0; width: 960px; height: 540px; transform-origin: top left; overflow: hidden; }
+  .slide-inner { position: absolute; left: 0; top: 0; width: 960px; height: 540px; transform-origin: top left; overflow: hidden; background: #FFFFFF; }
   .elem { position: absolute; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
   .elem:active { cursor: grabbing; }
   .elem.text {
     font-family: var(--jua); font-weight: 400; line-height: 1.22; letter-spacing: 0; white-space: pre-wrap;
-    max-width: 860px; width: max-content; min-width: 1.2em; min-height: 1.15em; padding: 2px 6px; border-radius: 8px;
+    word-break: keep-all; overflow-wrap: break-word; padding: 2px 8px; border-radius: 8px;
   }
-  .elem.text.bold { font-weight: 700; -webkit-text-stroke: 1px currentColor; }
-  .elem.text:empty::before { content: '글자'; opacity: .3; }
-  .elem.text.editing { cursor: text; outline: 3px solid #57C9A0 !important; outline-offset: 4px; background: rgba(255, 255, 255, .6); }
+  .elem.text.font-jua { font-family: 'Jua', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; }
+  .elem.text.font-sans { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; font-weight: 500; }
+  .elem.text.font-serif { font-family: 'Noto Serif KR', 'Batang', Georgia, serif; font-weight: 400; }
+  .elem.text.is-bold { font-weight: 700; }
+  .elem.text.font-jua.is-bold { font-weight: 400; -webkit-text-stroke: 1px currentColor; }
+  .elem.text.font-sans.is-bold { font-weight: 800; }
+  .elem.text.font-serif.is-bold { font-weight: 900; }
+  .elem.text.is-italic { font-style: italic; }
+  .elem.text.is-underline { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .elem.text:empty::before { content: '글자를 써 보세요'; opacity: .3; }
+  .elem.text.editing { cursor: text; outline: 3px solid #57C9A0 !important; outline-offset: 4px; background: rgba(255, 255, 255, .6); user-select: text; -webkit-user-select: text; }
   .elem.sticker { line-height: 0; }
   .elem.sticker svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+  .elem.shape svg { width: 100%; height: 100%; display: block; pointer-events: none; overflow: visible; }
+  .elem.image img { width: 100%; height: 100%; display: block; pointer-events: none; border-radius: 8px; object-fit: fill; }
+  .elem.table { display: flex; flex-direction: column; }
+  .elem.table .tbl-grip {
+    height: 20px; flex: none; border-radius: 8px 8px 0 0; background: rgba(124, 107, 168, .88); color: #fff;
+    font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 4px;
+    cursor: grab; letter-spacing: .02em; opacity: .5; transition: opacity .15s;
+  }
+  .elem.table.selected .tbl-grip, .elem.table:hover .tbl-grip { opacity: 1; }
+  .elem.table .tbl {
+    flex: 1; min-height: 0; display: grid; border: 2px solid #BFA57C; border-radius: 0 0 8px 8px; overflow: hidden;
+    background: #FFFFFF;
+  }
+  .elem.table .tbl.no-grip { border-radius: 8px; }
+  .tcell {
+    border-right: 1px solid #D9C7A6; border-bottom: 1px solid #D9C7A6; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 2px 5px; font-family: 'Noto Sans KR', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.2;
+    color: #4A3320; overflow: hidden; word-break: keep-all; cursor: text; min-width: 0; min-height: 0; white-space: pre-wrap;
+  }
+  .tcell:nth-child(n) { border-right: 1px solid #D9C7A6; }
+  .tcell.last-col { border-right: none; }
+  .tcell.last-row { border-bottom: none; }
+  .tcell.editing { outline: 3px solid #57C9A0; outline-offset: -3px; background: #F2FFF9; cursor: text; user-select: text; -webkit-user-select: text; }
+  .resize-handle {
+    position: absolute; right: -9px; bottom: -9px; width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--coral); cursor: nwse-resize; box-shadow: 0 2px 5px rgba(0, 0, 0, .18);
+    touch-action: none; z-index: 5; display: none;
+  }
+  .elem.selected .resize-handle { display: block; }
   .elem.selected { outline: 3px dashed var(--coral); outline-offset: 4px; }
-  .elem.sticker.selected { outline: 3px dashed var(--coral); outline-offset: 2px; border-radius: 12px; }
+  .elem.sticker.selected, .elem.shape.selected, .elem.image.selected { outline-offset: 2px; border-radius: 10px; }
+  .elem.table.selected { outline-offset: 3px; }
   .empty-hint {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 26px;
-    border: 2.5px dashed #E9CFA4; border-radius: 18px; color: #B89A72; font-family: var(--jua); font-size: 25px;
-    white-space: nowrap; pointer-events: none; background: rgba(255, 255, 255, .45);
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 24px;
+    border: 2.5px dashed #E9CFA4; border-radius: 18px; color: #B89A72; font-family: var(--jua); font-size: 23px;
+    white-space: nowrap; pointer-events: none; background: rgba(255, 255, 255, .6);
   }
 
-  .stage-foot { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 2px; }
-  .slide-indicator { flex: none; font-family: var(--jua); font-size: 13px; color: #A9742D; background: #FFF1D6; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
-  .hint { flex: 1; min-width: 0; font-size: 12px; font-weight: 600; color: #B0946F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage-foot { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 2px; flex: none; height: 28px; }
+  .slide-indicator { flex: none; font-family: var(--jua); font-size: 12.5px; color: #A9742D; background: #FFF1D6; border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  .hint { flex: 1; min-width: 0; font-size: 11.5px; font-weight: 600; color: #B0946F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ghost-btn {
-    flex: none; height: 30px; padding: 0 10px; border-radius: 10px; border: 2px solid #F1DFBF; background: #FFFBF2;
-    color: #977753; font-size: 12.5px; font-weight: 800; box-shadow: 0 2px 0 #EBD9B8; white-space: nowrap; transition: background .1s, opacity .1s;
+    flex: none; height: 28px; padding: 0 10px; border-radius: 10px; border: 2px solid #F1DFBF; background: #FFFBF2;
+    color: #977753; font-size: 12px; font-weight: 800; box-shadow: 0 2px 0 #EBD9B8; white-space: nowrap; transition: background .1s, opacity .1s;
   }
   .ghost-btn:hover:not(:disabled) { background: #FFF3DA; }
   .ghost-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 #EBD9B8; }
@@ -265,48 +344,117 @@
 
   /* ── 선택한 것 패널 ── */
   .inspector {
-    display: flex; flex-direction: column; gap: 6px; padding: 9px 10px; min-width: 0; min-height: 0; overflow-y: auto;
-    background: #fff; border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 3px 0 #F0E1C6;
+    display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; min-width: 0; min-height: 0; overflow-y: auto;
+    background: #fff; border: 2px solid var(--line); border-radius: 16px; box-shadow: 0 3px 0 #F0E1C6;
   }
-  .insp-title { font-family: var(--jua); font-size: 15px; color: #A9742D; line-height: 1.2; }
+  .insp-title { font-family: var(--jua); font-size: 14.5px; color: #A9742D; line-height: 1.2; flex: none; }
   .insp-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 10px 2px; }
-  .insp-emoji { font-size: 30px; line-height: 1; animation: bob 1.8s ease-in-out infinite; }
+  .insp-emoji { font-size: 28px; line-height: 1; animation: bob 1.8s ease-in-out infinite; }
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-  .insp-empty p { margin: 0; font-size: 12.5px; font-weight: 600; color: #A98E6C; line-height: 1.55; }
+  .insp-empty p { margin: 0; font-size: 12px; font-weight: 600; color: #A98E6C; line-height: 1.55; }
   .insp-empty b { color: var(--coral-d); }
-  .insp-body { display: flex; flex-direction: column; gap: 7px; }
-  .insp-label { font-size: 11.5px; font-weight: 800; color: #A38764; }
-  .text-input {
-    width: 100%; height: 36px; padding: 0 9px; border-radius: 10px; border: 2px solid #F1DFBF; background: #FFFBF2;
-    color: var(--ink); font-size: 15px; font-weight: 700;
+  .insp-body { display: flex; flex-direction: column; gap: 6px; }
+  .insp-common { display: flex; flex-direction: column; gap: 3px; margin-top: auto; padding-top: 6px; border-top: 2px dashed #F3E6CF; }
+  .insp-label { font-size: 11px; font-weight: 800; color: #A38764; }
+  .insp-hint { font-size: 11.5px; font-weight: 600; color: #A98E6C; line-height: 1.45; }
+  .text-input, .insp-select {
+    width: 100%; height: 32px; padding: 0 8px; border-radius: 9px; border: 2px solid #F1DFBF; background: #FFFBF2;
+    color: var(--ink); font-size: 14px; font-weight: 700;
   }
-  .text-input:focus { border-color: #F5B23C; outline-color: #FFD76A; }
-  .insp-row { display: flex; flex-direction: column; gap: 4px; }
-  .mini-btns { display: flex; align-items: center; gap: 4px; }
+  .insp-select { font-size: 13px; padding: 0 4px; height: 32px; }
+  .text-input:focus, .insp-select:focus { border-color: #F5B23C; outline-color: #FFD76A; }
+  .insp-row { display: flex; flex-direction: column; gap: 3px; }
+  .mini-btns { display: flex; align-items: center; gap: 3px; }
   .mini-btns button {
-    flex: 1; height: 30px; border-radius: 9px; border: 2px solid #F1DFBF; background: #FFFBF2; color: #8A6B48;
-    font-size: 12.5px; font-weight: 800; box-shadow: 0 2px 0 #EBD9B8; transition: background .1s, transform .07s;
+    flex: 1; height: 28px; border-radius: 8px; border: 2px solid #F1DFBF; background: #FFFBF2; color: #8A6B48;
+    font-size: 12px; font-weight: 800; box-shadow: 0 2px 0 #EBD9B8; transition: background .1s, transform .07s; padding: 0 2px;
+    display: inline-flex; align-items: center; justify-content: center;
   }
   .mini-btns button:hover { background: #FFF3DA; }
   .mini-btns button:active { transform: translateY(1px); box-shadow: 0 1px 0 #EBD9B8; }
-  .size-val { width: 34px; text-align: center; font-family: var(--jua); font-size: 13px; color: #A9742D; }
+  .mini-btns button.active { background: #FFE7A6; border-color: #F5B23C; color: #9A5A10; }
+  .mini-btns button.fmt svg { width: 15px; height: 15px; display: block; pointer-events: none; }
+  .mini-btns button.fmt b { font-family: Arial, sans-serif; font-weight: 900; font-size: 14px; line-height: 1; }
+  .mini-btns button.fmt i { font-family: Georgia, serif; font-weight: 700; font-style: italic; font-size: 14px; line-height: 1; }
+  .mini-btns button.fmt u { font-family: Arial, sans-serif; font-weight: 800; font-size: 13px; line-height: 1; }
+  .size-val { width: 40px; text-align: center; font-family: var(--jua); font-size: 12.5px; color: #A9742D; flex: none; }
   .danger-btn {
-    width: 100%; height: 34px; border-radius: 10px; border: 2px solid #F5C4B6; background: #FFF0EA; color: #D05232;
-    font-size: 13.5px; font-weight: 800; box-shadow: 0 2px 0 #F0C5B8; transition: background .1s, transform .07s;
+    width: 100%; height: 32px; border-radius: 10px; border: 2px solid #F5C4B6; background: #FFF0EA; color: #D05232;
+    font-size: 13px; font-weight: 800; box-shadow: 0 2px 0 #F0C5B8; transition: background .1s, transform .07s; flex: none;
   }
   .danger-btn:hover { background: #FFE4DA; }
   .danger-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #F0C5B8; }
-  .sticker-preview { width: 92px; height: 92px; margin: 2px auto 0; border-radius: 16px; background: #FFF8E8; border: 2px dashed #F0D9AE; display: grid; place-items: center; }
-  .sticker-preview svg { width: 72px; height: 72px; display: block; }
-  .sticker-name { text-align: center; font-family: var(--jua); font-size: 16px; color: #8A5E22; }
+  .sticker-preview, .image-preview { width: 76px; height: 76px; margin: 0 auto; border-radius: 14px; background: #FFF8E8; border: 2px dashed #F0D9AE; display: grid; place-items: center; overflow: hidden; }
+  .sticker-preview svg { width: 60px; height: 60px; display: block; }
+  .image-preview img { max-width: 100%; max-height: 100%; display: block; }
+  .sticker-name { text-align: center; font-family: var(--jua); font-size: 15px; color: #8A5E22; }
+  .shape-head { display: flex; align-items: center; gap: 8px; justify-content: center; }
+  .shape-ico { width: 40px; height: 40px; display: block; flex: none; }
+  .shape-ico svg { width: 100%; height: 100%; display: block; }
+
+  /* ── 구글 프레젠테이션 실전 미션 ── */
+  .google-wrap { width: 100%; max-width: 1232px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+  .g-hero {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 16px;
+    background: linear-gradient(90deg, #FFFDF4, #EFF7FF); border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 3px 0 #F0E1C6;
+  }
+  .g-hero h2 { margin: 0; font-family: var(--jua); font-weight: 400; font-size: 22px; color: #3E5C8A; line-height: 1.2; }
+  .g-hero p { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: #7E8FA8; }
+  .g-hero p b { color: #3466C4; }
+  .slides-open-btn {
+    flex: none; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 14px;
+    border: 2px solid #3466C4; background: linear-gradient(180deg, #7EAEF7, #5B8DEF); color: #fff; text-decoration: none;
+    font-family: var(--jua); font-size: 17px; box-shadow: 0 3px 0 #3466C4; white-space: nowrap;
+  }
+  .slides-open-btn small { font-family: 'Noto Sans KR', sans-serif; font-size: 10.5px; font-weight: 700; opacity: .9; }
+  .slides-open-btn:hover { filter: brightness(1.05); }
+  .g-progress { display: flex; align-items: center; gap: 10px; padding: 0 4px; }
+  .g-progress-bar { flex: 1; height: 14px; border-radius: 999px; background: #F3E6CF; overflow: hidden; }
+  .g-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FFC53D, #FF8A5B, #57C9A0); transition: width .4s ease; }
+  .g-progress-label { flex: none; font-family: var(--jua); font-size: 14.5px; color: #A9742D; background: #FFF3D9; border: 2px solid #F5DDAE; border-radius: 999px; padding: 2px 12px; white-space: nowrap; }
+  .g-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .g-card {
+    position: relative; display: flex; flex-direction: column; gap: 4px; padding: 9px 11px 9px; min-width: 0;
+    background: #FFFEF9; border: 2px solid var(--line); border-radius: 16px; box-shadow: 0 3px 0 #F0E1C6;
+    transition: background .2s, border-color .2s;
+  }
+  .g-card.stamped { background: #F2FBF6; border-color: #9BDCC2; }
+  .g-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+  .g-step { font-family: var(--jua); font-size: 12px; color: #fff; background: #5B8DEF; border-radius: 999px; padding: 1px 8px; white-space: nowrap; flex: none; }
+  .g-card.stamped .g-step { background: var(--mint-d); }
+  .g-ill { width: 76px; height: 44px; flex: none; }
+  .g-ill svg { width: 100%; height: 100%; display: block; }
+  .g-title { margin: 0; font-family: var(--jua); font-weight: 400; font-size: 16px; line-height: 1.25; color: #4A3320; }
+  .g-path { display: flex; flex-wrap: wrap; gap: 3px; }
+  .g-path span { font-size: 10.5px; font-weight: 800; color: #3E5C8A; background: #E8F1FF; border: 1.5px solid #C4DAF8; border-radius: 7px; padding: 1px 6px; white-space: nowrap; }
+  .g-desc { margin: 0; font-size: 12px; font-weight: 600; color: #876C50; line-height: 1.45; flex: 1; }
+  .g-desc b { color: #C25A2B; }
+  .g-stamp-btn {
+    height: 30px; border-radius: 10px; border: 2px solid #F1DFBF; background: #FFFBF2; color: #8A6B48;
+    font-family: var(--jua); font-size: 13px; box-shadow: 0 2px 0 #EBD9B8; white-space: nowrap; transition: background .1s, transform .07s;
+  }
+  .g-stamp-btn:hover { background: #FFF3DA; }
+  .g-stamp-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #EBD9B8; }
+  .g-card.stamped .g-stamp-btn { background: #E8F9F1; border-color: #8CD9B8; color: #1E8F73; box-shadow: 0 2px 0 #A6E2CB; }
+  .g-stamp-mark {
+    position: absolute; right: 8px; top: 34px; width: 56px; height: 56px; border-radius: 50%;
+    border: 3.5px solid #E25A3A; color: #E25A3A; display: grid; place-items: center; text-align: center;
+    font-family: var(--jua); font-size: 15px; line-height: 1.05; background: rgba(255, 255, 255, .82);
+    transform: rotate(-14deg); animation: stampin .35s cubic-bezier(.2, 1.5, .5, 1) both; pointer-events: none;
+  }
+  @keyframes stampin { 0% { transform: rotate(-14deg) scale(2.2); opacity: 0; } 100% { transform: rotate(-14deg) scale(1); opacity: .92; } }
+  .g-done {
+    padding: 8px 12px; text-align: center; border-radius: 14px; background: linear-gradient(90deg, #FFF3C4, #FFE1D6, #DDF7EC);
+    border: 2px solid #FFB35C; font-family: var(--jua); font-size: 17px; color: #C25A2B;
+  }
 
   /* ── 퀴즈 ── */
   .quiz-wrap { width: 100%; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
   .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 0 4px; }
-  .quiz-progress { display: flex; align-items: center; gap: 5px; }
+  .quiz-progress { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   .qdot {
-    width: 26px; height: 26px; border-radius: 50%; border: 2px solid #F1DFBF; background: #FFFDF7; color: #B79C79;
-    display: grid; place-items: center; font-size: 12px; font-weight: 800; transition: background .2s, border-color .2s, color .2s, transform .2s;
+    width: 24px; height: 24px; border-radius: 50%; border: 2px solid #F1DFBF; background: #FFFDF7; color: #B79C79;
+    display: grid; place-items: center; font-size: 11px; font-weight: 800; transition: background .2s, border-color .2s, color .2s, transform .2s;
   }
   .qdot.now { border-color: var(--coral); color: var(--coral-d); transform: scale(1.12); box-shadow: 0 0 0 3px rgba(255, 122, 89, .16); }
   .qdot.done { background: var(--mint); border-color: #3FB58B; color: #fff; }
@@ -320,22 +468,22 @@
   .quiz-best:empty { display: none; }
   .quiz-card {
     background: #FFFEF9; border: 2px solid var(--line); border-radius: 24px; box-shadow: var(--soft-shadow);
-    padding: 14px 22px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+    padding: 12px 22px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0;
   }
   .quiz-card.shake { animation: qshake .4s ease; }
   @keyframes qshake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 45% { transform: translateX(7px); } 70% { transform: translateX(-4px); } 90% { transform: translateX(2px); } }
   .q-num { font-family: var(--jua); font-size: 14px; color: #C48A34; letter-spacing: .02em; }
-  .q-text { margin: 0; font-family: var(--jua); font-weight: 400; font-size: 25px; line-height: 1.3; color: #53351A; text-align: center; }
+  .q-text { margin: 0; font-family: var(--jua); font-weight: 400; font-size: 24px; line-height: 1.3; color: #53351A; text-align: center; }
   .q-text b { color: var(--coral-d); font-weight: 400; text-decoration: underline; text-decoration-color: #FFD08A; text-decoration-thickness: 4px; text-underline-offset: 3px; }
   .choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 4px 0 2px; }
   .choice {
-    position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1.25 / 1; max-height: 170px;
+    position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1.25 / 1; max-height: 160px;
     border-radius: 22px; border: 3px solid #F1DFBF; background: #fff; box-shadow: 0 4px 0 #EEDCBE;
-    padding: 10px; transition: transform .1s, box-shadow .1s, border-color .12s, background .12s, opacity .2s;
+    padding: 8px; transition: transform .1s, box-shadow .1s, border-color .12s, background .12s, opacity .2s;
   }
   .choice:hover:not(:disabled) { transform: translateY(-3px); border-color: #FFB867; box-shadow: 0 6px 0 #F0C88B; background: #FFFBF1; }
   .choice:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 2px 0 #EEDCBE; }
-  .choice svg { width: 88px; height: 88px; display: block; pointer-events: none; }
+  .choice svg { width: 84px; height: 84px; display: block; pointer-events: none; }
   .choice.correct { border-color: #4BC496; background: #E9FBF3; box-shadow: 0 4px 0 #A6E2CB, 0 0 0 4px rgba(87, 201, 160, .22); animation: cpop .4s ease; }
   .choice.wrong { border-color: #F29A85; background: #FFF1EC; box-shadow: 0 4px 0 #F3C8BC; animation: cshake .35s ease; }
   .choice.dim { opacity: .42; }
@@ -347,34 +495,34 @@
   }
   .choice-badge.ok { background: var(--mint); }
   .choice-badge.no { background: #F08A70; }
-  .q-feedback { min-height: 26px; text-align: center; font-size: 14.5px; font-weight: 700; color: #8B6C4A; opacity: 0; transition: opacity .2s; }
+  .q-feedback { min-height: 24px; text-align: center; font-size: 14px; font-weight: 700; color: #8B6C4A; opacity: 0; transition: opacity .2s; }
   .q-feedback.show { opacity: 1; }
   .q-feedback.ok { color: #1B8B6E; }
   .q-feedback.bad { color: #C4603F; }
   .q-feedback b { color: var(--coral-d); }
-  .q-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 42px; }
+  .q-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; }
   .q-praise { font-family: var(--jua); font-size: 19px; color: var(--coral-d); }
   .next-btn {
-    height: 40px; padding: 0 18px; border-radius: 13px; border: 2px solid #E25A3A; background: linear-gradient(180deg, #FF9068, #FF6E45);
-    color: #fff; font-family: var(--jua); font-size: 17px; box-shadow: 0 3px 0 #CE4E2D; white-space: nowrap;
+    height: 38px; padding: 0 18px; border-radius: 13px; border: 2px solid #E25A3A; background: linear-gradient(180deg, #FF9068, #FF6E45);
+    color: #fff; font-family: var(--jua); font-size: 16px; box-shadow: 0 3px 0 #CE4E2D; white-space: nowrap;
     transition: transform .08s, box-shadow .08s, filter .1s; margin-left: auto;
   }
   .next-btn:hover { filter: brightness(1.04); }
   .next-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #CE4E2D; }
   .quiz-result {
     background: #FFFEF9; border: 2px solid var(--line); border-radius: 24px; box-shadow: var(--soft-shadow);
-    padding: 22px 22px 20px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+    padding: 18px 22px 16px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center;
   }
-  .res-medal { font-size: 62px; line-height: 1.1; animation: bob 1.6s ease-in-out infinite; }
-  .res-title { font-family: var(--jua); font-size: 30px; color: #5A3718; }
-  .res-score { font-family: var(--jua); font-size: 22px; color: #A9742D; }
-  .res-score b { font-size: 34px; color: var(--coral-d); }
-  .res-stars { font-size: 22px; letter-spacing: 2px; color: #FFC53D; }
-  .res-msg { font-family: var(--jua); font-size: 22px; color: #E25A3A; }
+  .res-medal { font-size: 56px; line-height: 1.1; animation: bob 1.6s ease-in-out infinite; }
+  .res-title { font-family: var(--jua); font-size: 28px; color: #5A3718; }
+  .res-score { font-family: var(--jua); font-size: 21px; color: #A9742D; }
+  .res-score b { font-size: 32px; color: var(--coral-d); }
+  .res-stars { font-size: 18px; letter-spacing: 1px; color: #FFC53D; }
+  .res-msg { font-family: var(--jua); font-size: 21px; color: #E25A3A; }
   .res-best { font-size: 13px; font-weight: 800; color: #9C805E; }
-  .res-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+  .res-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
   .res-btns .next-btn { margin-left: 0; }
-  .res-btns .ghost-btn { height: 40px; font-size: 14.5px; border-radius: 13px; padding: 0 16px; }
+  .res-btns .ghost-btn { height: 38px; font-size: 14px; border-radius: 13px; padding: 0 16px; }
 
   /* ── 슬라이드 쇼 오버레이 ── */
   .show-overlay {
@@ -394,8 +542,16 @@
   .present-viewport { position: relative; flex: 1; min-height: 0; overflow: hidden; }
   .present-inner {
     position: absolute; left: 50%; top: 50%; width: 960px; height: 540px; margin-left: -480px; margin-top: -270px;
-    transform-origin: center center; border-radius: 24px; overflow: hidden; box-shadow: 0 26px 70px rgba(0, 0, 0, .45);
+    transform-origin: center center; border-radius: 24px; overflow: hidden; box-shadow: 0 26px 70px rgba(0, 0, 0, .45); background: #fff;
   }
+  .present-inner .elem.image img { border-radius: 8px; }
+  /* 애니메이션: 슬라이드 쇼에서만 재생 */
+  .elem.p-anim-fade { animation: a-fade .75s ease both; }
+  .elem.p-anim-fly { animation: a-fly .75s cubic-bezier(.22, 1.2, .36, 1) both; }
+  .elem.p-anim-bounce { animation: a-bounce .85s ease both; }
+  @keyframes a-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes a-fly { from { opacity: 0; transform: translateY(110px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes a-bounce { 0% { opacity: 0; transform: scale(.2); } 50% { opacity: 1; transform: scale(1.14); } 70% { transform: scale(.92); } 86% { transform: scale(1.05); } 100% { transform: scale(1); } }
   .show-finale {
     position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
     background: linear-gradient(180deg, #FFE48F, #FFC94D); color: #7A4300; font-family: var(--jua); font-size: 21px;
@@ -421,18 +577,24 @@
   #confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 3000; }
   .toast {
     position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 18px); opacity: 0; pointer-events: none;
-    background: #4A3320; color: #FFF8E8; font-family: var(--jua); font-size: 18px; padding: 9px 22px; border-radius: 999px;
-    box-shadow: 0 6px 18px rgba(74, 51, 32, .3); z-index: 4000; white-space: nowrap; max-width: 92vw;
+    background: #4A3320; color: #FFF8E8; font-family: var(--jua); font-size: 17px; padding: 9px 22px; border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(74, 51, 32, .3); z-index: 4000; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
     transition: opacity .22s, transform .22s;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
   body.showing .toast { bottom: 78px; }
 
   /* ── 반응형 (태블릿·모바일) ── */
-  @media (min-width: 721px) and (max-width: 1180px) {
-    .ribbon { flex-wrap: wrap; overflow-x: visible; justify-content: center; row-gap: 6px; }
+  @media (min-width: 1101px) and (max-width: 1280px) {
+    .rb-line { flex-wrap: nowrap; }
+  }
+  @media (max-width: 1180px) {
+    .wrap { height: auto; min-height: 100vh; }
+    .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rb-line { flex-wrap: wrap; row-gap: 4px; }
     .rb-spacer { display: none; }
-    .show-btn { margin-left: auto; }
+    .lv-checks { flex-wrap: wrap; }
+    .levelbar { flex-wrap: wrap; }
   }
   @media (max-width: 1100px) {
     .workspace { grid-template-columns: 108px minmax(0, 1fr); }
@@ -440,38 +602,43 @@
     .insp-empty { flex-direction: row; justify-content: center; text-align: left; }
     .insp-body { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; align-items: end; }
     .insp-body .insp-label { align-self: end; }
-    .insp-body .danger-btn { grid-column: 1 / -1; }
-    .sticker-preview { margin: 0; }
+    .sticker-preview, .image-preview { margin: 0; }
+    .stage-wrap { justify-content: flex-start; }
   }
   @media (max-width: 720px) {
     .wrap { padding: 8px 10px 14px; }
     .brand h1 { font-size: 21px; white-space: normal; }
     .brand p { display: none; }
-    .tabs { gap: 6px; }
-    .tab { flex: 1 1 0; font-size: 15px; padding: 7px 6px; }
-    .missions { border-radius: 18px; padding: 6px 8px; }
-    .missions-title { width: 100%; text-align: center; }
-    .mission { font-size: 12px; padding-right: 8px; }
-    .m-arrow { display: none; }
-    .ribbon { border-radius: 16px; padding: 6px 8px; }
-    .ribbon .show-btn { order: -1; margin-right: 4px; }
+    .tabs { gap: 4px; }
+    .tab { flex: 1 1 0; font-size: 12.5px; padding: 6px 4px; white-space: normal; line-height: 1.2; }
+    .levelbar { border-radius: 14px; padding: 4px 8px; }
+    .lv-pills { flex-wrap: wrap; }
+    .lv-sep { display: none; }
+    .lv-checks { flex: 1 1 100%; width: 100%; flex-wrap: wrap; overflow: visible; }
+    .lv-count { margin-left: auto; }
+    .thumbs { min-width: 0; }
+    .ribbon { border-radius: 16px; padding: 5px 8px; }
     .workspace { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .slide-list { flex-direction: row; align-items: center; padding: 5px; }
     .slide-list-head { display: none; }
     .thumbs { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 2px; }
-    .thumb { width: 86px; }
+    .thumb-item { width: 92px; }
     .add-slide { height: 40px; padding: 0 10px; }
-    .canvas-viewport { max-width: none; border-radius: 14px; }
+    .canvas-viewport { border-radius: 14px; }
     .empty-hint { font-size: 15px; padding: 10px 14px; }
     .hint { display: none; }
     .stage-foot { justify-content: space-between; }
     .inspector { border-radius: 16px; }
     .insp-body { grid-template-columns: 1fr; }
+    .g-hero { flex-direction: column; align-items: stretch; text-align: center; }
+    .g-hero h2 { font-size: 19px; }
+    .slides-open-btn { justify-content: center; }
+    .g-grid { grid-template-columns: 1fr; }
     .quiz-card { padding: 12px 12px 10px; border-radius: 18px; }
-    .q-text { font-size: 20px; }
+    .q-text { font-size: 19px; }
     .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .choice { max-height: none; }
-    .choice svg { width: 76px; height: 76px; }
+    .choice svg { width: 72px; height: 72px; }
     .show-top { padding: 8px 12px 2px; }
     .show-brand { font-size: 17px; }
     .show-ctrl { padding: 0 10px; font-size: 14px; height: 38px; }
@@ -491,7 +658,7 @@
       <img class="brand-icon" src="icon.svg" alt="" />
       <div class="brand-text">
         <h1>채안이의 꼬마 PPT 스튜디오</h1>
-        <p>클릭하고 끌어서 나만의 발표를 만들어 보자!</p>
+        <p>진짜 PPT처럼 꾸미고, 레벨 퀘스트를 깨며 발표를 만들어 보자!</p>
       </div>
     </div>
     <button id="sound-btn" class="sound-btn" type="button" aria-label="효과음 끄기" aria-pressed="true" title="효과음 켜기/끄기">
@@ -506,47 +673,83 @@
 
   <nav class="tabs" role="tablist" aria-label="메뉴">
     <button class="tab active" id="tab-btn-studio" data-tab="studio" role="tab" aria-selected="true" aria-controls="tab-studio" type="button">🎨 내 슬라이드 만들기</button>
+    <button class="tab" id="tab-btn-google" data-tab="google" role="tab" aria-selected="false" aria-controls="tab-google" type="button">💻 구글 프레젠테이션 실전 미션</button>
     <button class="tab" id="tab-btn-quiz" data-tab="quiz" role="tab" aria-selected="false" aria-controls="tab-quiz" type="button">🧩 아이콘 보물찾기</button>
   </nav>
 
+  <!-- ─────────────── 탭 1: 내 슬라이드 만들기 ─────────────── -->
   <section id="tab-studio" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-studio">
-    <div class="missions" id="missions" aria-label="오늘의 놀이 미션">
-      <span class="missions-title">⭐ 오늘의 미션</span>
-      <div class="mission-steps" id="mission-steps">
-        <div class="mission" data-m="bg"><span class="m-ic">1</span><span class="m-tx">배경 바꾸기</span></div>
-        <span class="m-arrow" aria-hidden="true">›</span>
-        <div class="mission" data-m="title" title="글자를 두 번 눌러 '채안'이라고 써 보세요!"><span class="m-ic">2</span><span class="m-tx">내 이름 제목 쓰기</span></div>
-        <span class="m-arrow" aria-hidden="true">›</span>
-        <div class="mission" data-m="sticker"><span class="m-ic">3</span><span class="m-tx">스티커 1개 붙이기</span></div>
-        <span class="m-arrow" aria-hidden="true">›</span>
-        <div class="mission" data-m="show" title="▶ 슬라이드 쇼 보기 또는 F5!"><span class="m-ic">4</span><span class="m-tx">슬라이드 쇼(F5) 해보기</span></div>
-      </div>
-      <span class="mission-count" id="mission-count">0 / 4</span>
+    <div class="levelbar" id="levelbar" aria-label="레벨 미션">
+      <span class="levelbar-title">🏆 레벨 미션</span>
+      <div class="lv-pills" id="lv-pills" role="group" aria-label="레벨 고르기"></div>
+      <span class="lv-sep" aria-hidden="true"></span>
+      <div class="lv-checks" id="lv-checks" aria-live="polite"></div>
+      <span class="lv-count" id="lv-count">0 / 4</span>
     </div>
 
     <div class="ribbon" role="toolbar" aria-label="PPT 도구">
-      <div class="rb-group">
-        <span class="rb-label">🎨 배경</span>
-        <div class="swatches" id="swatches"></div>
-      </div>
-      <span class="rb-sep" aria-hidden="true"></span>
-      <div class="rb-group">
-        <span class="rb-label">✏️ 글자</span>
+      <div class="rb-line">
+        <div class="rb-group">
+          <span class="rb-label">🎨 배경</span>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <span class="rb-sep" aria-hidden="true"></span>
+        <div class="rb-group">
+          <span class="rb-label">✏️ 글자</span>
+          <div class="rb-row">
+            <button class="rb-btn add-text" id="add-text" type="button" title="새 글자 상자 넣기">T+ 글자 추가</button>
+            <button class="rb-btn" id="font-dec" type="button" aria-label="글자 작게" title="글자 작게">A−</button>
+            <button class="rb-btn" id="font-inc" type="button" aria-label="글자 크게" title="글자 크게">A+</button>
+            <button class="rb-btn fmt-btn" id="bold-btn" type="button" aria-label="굵게" title="굵게 (B)"><b>B</b></button>
+            <button class="rb-btn fmt-btn" id="italic-btn" type="button" aria-label="기울임" title="기울임 (I)"><i>I</i></button>
+            <button class="rb-btn fmt-btn" id="underline-btn" type="button" aria-label="밑줄" title="밑줄 (U)"><u>U</u></button>
+            <button class="rb-btn fmt-btn" id="align-left-btn" type="button" aria-label="왼쪽 정렬" title="왼쪽 정렬"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 9h9M3 13h12M3 17h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+            <button class="rb-btn fmt-btn" id="align-center-btn" type="button" aria-label="가운데 정렬" title="가운데 정렬"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5.5 9h9M4 13h12M6.5 17h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+            <button class="rb-btn fmt-btn" id="align-right-btn" type="button" aria-label="오른쪽 정렬" title="오른쪽 정렬"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M8 9h9M5 13h12M10 17h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+            <select class="rb-select" id="font-select" aria-label="글꼴">
+              <option value="jua">글꼴: 주아</option>
+              <option value="sans">글꼴: 고딕</option>
+              <option value="serif">글꼴: 명조</option>
+            </select>
+            <div class="dots" id="text-colors" aria-label="글자 색"></div>
+          </div>
+        </div>
+        <span class="rb-spacer"></span>
         <div class="rb-row">
-          <button class="rb-btn add-text" id="add-text" type="button" title="새 글자 상자 넣기">T+ 글자 추가</button>
-          <button class="rb-btn" id="font-dec" type="button" aria-label="글자 작게" title="글자 작게">A−</button>
-          <button class="rb-btn" id="font-inc" type="button" aria-label="글자 크게" title="글자 크게">A+</button>
-          <button class="rb-btn bold-btn" id="bold-btn" type="button" aria-label="굵게" title="굵게 (B)"><b>B</b></button>
-          <div class="dots" id="text-colors" aria-label="글자 색"></div>
+          <button class="rb-btn" id="undo-btn" type="button" title="되돌리기 (Ctrl+Z / Cmd+Z)" disabled>↩ 되돌리기</button>
+          <button class="rb-btn" id="redo-btn" type="button" title="다시 실행 (Ctrl+Shift+Z)" disabled>↪</button>
         </div>
       </div>
-      <span class="rb-sep" aria-hidden="true"></span>
-      <div class="rb-group">
-        <span class="rb-label">🧸 스티커</span>
-        <div class="rb-row stickers" id="stickers"></div>
+      <div class="rb-line">
+        <div class="rb-group">
+          <span class="rb-label">🖼️ 넣기</span>
+          <div class="rb-row">
+            <button class="rb-btn photo-btn" id="photo-btn" type="button" title="내 사진 넣기">📷 사진</button>
+            <input type="file" id="photo-input" accept="image/*" class="hidden" />
+            <button class="rb-btn shape-btn" id="shape-rect" data-shape="rect" type="button" title="네모" aria-label="네모 넣기"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" fill="#FFC53D" stroke="#C98A00" stroke-width="2"/></svg></button>
+            <button class="rb-btn shape-btn" id="shape-circle" data-shape="circle" type="button" title="동그라미" aria-label="동그라미 넣기"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="#FF8A66" stroke="#C24E2C" stroke-width="2"/></svg></button>
+            <button class="rb-btn shape-btn" id="shape-triangle" data-shape="triangle" type="button" title="세모" aria-label="세모 넣기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 L18 16 H2 Z" fill="#57C9A0" stroke="#1E8F73" stroke-width="2" stroke-linejoin="round"/></svg></button>
+            <button class="rb-btn shape-btn" id="shape-bubble" data-shape="bubble" type="button" title="말풍선" aria-label="말풍선 넣기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3 H16 Q18 3 18 5 V12 Q18 14 16 14 H9 L6 17.5 Q6.5 15.5 6.5 14 H4 Q2 14 2 12 V5 Q2 3 4 3 Z" fill="#7CC3F5" stroke="#2E6FD6" stroke-width="2" stroke-linejoin="round"/></svg></button>
+            <button class="rb-btn shape-btn" id="shape-arrow" data-shape="arrow" type="button" title="화살표" aria-label="화살표 넣기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7.5 H11 V3.5 L18 10 L11 16.5 V12.5 H2 Z" fill="#C3A6FF" stroke="#6B4BC2" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <span class="rb-sep" aria-hidden="true"></span>
+        <div class="rb-group">
+          <span class="rb-label">📊 표</span>
+          <div class="rb-row">
+            <button class="rb-btn" id="add-table-2" data-rows="2" type="button" title="2×2 표 넣기">2×2 표</button>
+            <button class="rb-btn" id="add-table-3" data-rows="3" type="button" title="3×3 표 넣기">3×3 표</button>
+          </div>
+        </div>
+        <span class="rb-sep" aria-hidden="true"></span>
+        <div class="rb-group">
+          <span class="rb-label">🧸 스티커</span>
+          <div class="rb-row stickers" id="stickers"></div>
+        </div>
+        <span class="rb-spacer"></span>
+        <button class="export-btn" id="export-btn" type="button" title="진짜 PowerPoint(.pptx) 파일로 저장">📥 .pptx 파일 저장</button>
+        <button class="show-btn" id="show-btn" type="button">▶ 슬라이드 쇼 보기 <kbd>F5</kbd></button>
       </div>
-      <span class="rb-spacer"></span>
-      <button class="show-btn" id="show-btn" type="button">▶ 슬라이드 쇼 보기 <kbd>F5</kbd></button>
     </div>
 
     <div class="workspace">
@@ -557,14 +760,14 @@
       </aside>
 
       <div class="stage-col">
-        <div class="stage-wrap">
+        <div class="stage-wrap" id="stage-wrap">
           <div class="canvas-viewport" id="canvas-viewport" role="application" aria-label="슬라이드 도화지">
             <div class="slide-inner" id="slide-inner"></div>
           </div>
         </div>
         <div class="stage-foot">
           <span class="slide-indicator" id="slide-indicator">1장 / 3장</span>
-          <span class="hint">💡 글자·스티커를 끌어서 옮기고, 글자는 두 번 눌러 고쳐요!</span>
+          <span class="hint" id="hint">💡 요소를 끌어서 옮기고, 모서리 동그라미로 크기를 바꿔요. 글자는 두 번 눌러 고쳐요!</span>
           <button class="ghost-btn" id="delete-btn" type="button" disabled>🗑 선택 지우기</button>
         </div>
       </div>
@@ -573,50 +776,151 @@
         <div class="insp-title">✏️ 선택한 것</div>
         <div class="insp-empty" id="insp-empty">
           <div class="insp-emoji">👆</div>
-          <p>도화지 안의 <b>글자</b>나 <b>스티커</b>를 눌러 보세요!<br>끌어서 옮기고, 지우거나 크기를 바꿀 수 있어요.</p>
+          <p>도화지 안의 <b>글자·도형·사진·표·스티커</b>를 눌러 보세요!<br>끌어서 옮기고, 크기와 애니메이션을 바꿀 수 있어요.</p>
         </div>
+
         <div class="insp-body hidden" id="insp-text">
-          <label class="insp-label" for="text-input">글자 내용</label>
-          <input class="text-input" id="text-input" type="text" maxlength="40" autocomplete="off" placeholder="글자를 적어 보세요" />
+          <div class="insp-row">
+            <label class="insp-label" for="text-input">글자 내용</label>
+            <input class="text-input" id="text-input" type="text" maxlength="40" autocomplete="off" placeholder="글자를 적어 보세요" />
+          </div>
+          <div class="insp-row">
+            <label class="insp-label" for="text-font">글꼴</label>
+            <select class="insp-select" id="text-font">
+              <option value="jua">주아 (동글동글)</option>
+              <option value="sans">고딕 (깔끔)</option>
+              <option value="serif">명조 (책 글씨)</option>
+            </select>
+          </div>
           <div class="insp-row">
             <span class="insp-label">글자 크기</span>
             <div class="mini-btns">
-              <button type="button" data-act="dec" aria-label="글자 작게">A−</button>
-              <span class="size-val" id="text-size-val">44</span>
-              <button type="button" data-act="inc" aria-label="글자 크게">A+</button>
+              <button type="button" id="size-dec" aria-label="글자 작게">A−</button>
+              <span class="size-val" id="text-size-val">48</span>
+              <button type="button" id="size-inc" aria-label="글자 크게">A+</button>
+            </div>
+          </div>
+          <div class="insp-row">
+            <span class="insp-label">글자 모양 · 정렬</span>
+            <div class="mini-btns">
+              <button type="button" id="fmt-bold" class="fmt" title="굵게 (B)" aria-label="굵게"><b>B</b></button>
+              <button type="button" id="fmt-italic" class="fmt" title="기울임 (I)" aria-label="기울임"><i>I</i></button>
+              <button type="button" id="fmt-underline" class="fmt" title="밑줄 (U)" aria-label="밑줄"><u>U</u></button>
+              <button type="button" id="align-left" class="fmt" title="왼쪽 정렬" aria-label="왼쪽 정렬"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 9h9M3 13h12M3 17h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+              <button type="button" id="align-center" class="fmt" title="가운데 정렬" aria-label="가운데 정렬"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5.5 9h9M4 13h12M6.5 17h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+              <button type="button" id="align-right" class="fmt" title="오른쪽 정렬" aria-label="오른쪽 정렬"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M8 9h9M5 13h12M10 17h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
             </div>
           </div>
           <div class="insp-row">
             <span class="insp-label">글자 색</span>
             <div class="dots" id="insp-colors"></div>
           </div>
-          <button type="button" class="danger-btn" data-act="delete">🗑 지우기</button>
         </div>
+
+        <div class="insp-body hidden" id="insp-shape">
+          <div class="shape-head">
+            <span class="shape-ico" id="shape-preview"></span>
+            <span class="sticker-name" id="shape-name">네모</span>
+          </div>
+          <div class="insp-row">
+            <span class="insp-label">채우기 색</span>
+            <div class="dots" id="shape-fills"></div>
+          </div>
+          <div class="insp-row">
+            <span class="insp-label">테두리 색</span>
+            <div class="dots" id="shape-strokes"></div>
+          </div>
+          <div class="insp-row">
+            <span class="insp-label">도형 크기</span>
+            <div class="mini-btns">
+              <button type="button" id="shape-dec" aria-label="도형 작게">작게</button>
+              <span class="size-val" id="shape-size-val">100%</span>
+              <button type="button" id="shape-inc" aria-label="도형 크게">크게</button>
+            </div>
+          </div>
+        </div>
+
         <div class="insp-body hidden" id="insp-sticker">
           <div class="sticker-preview" id="sticker-preview"></div>
           <div class="sticker-name" id="sticker-name">병아리</div>
           <div class="insp-row">
             <span class="insp-label">스티커 크기</span>
             <div class="mini-btns">
-              <button type="button" data-act="s-dec" aria-label="스티커 작게">작게</button>
+              <button type="button" id="sticker-dec" aria-label="스티커 작게">작게</button>
               <span class="size-val" id="sticker-size-val">120</span>
-              <button type="button" data-act="s-inc" aria-label="스티커 크게">크게</button>
+              <button type="button" id="sticker-inc" aria-label="스티커 크게">크게</button>
             </div>
           </div>
-          <button type="button" class="danger-btn" data-act="delete">🗑 지우기</button>
         </div>
+
+        <div class="insp-body hidden" id="insp-image">
+          <div class="image-preview"><img id="image-preview" alt="" /></div>
+          <div class="sticker-name">내가 올린 사진</div>
+          <div class="insp-row">
+            <span class="insp-label">사진 크기</span>
+            <div class="mini-btns">
+              <button type="button" id="image-dec" aria-label="사진 작게">작게</button>
+              <span class="size-val" id="image-size-val">320</span>
+              <button type="button" id="image-inc" aria-label="사진 크게">크게</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="insp-body hidden" id="insp-table">
+          <div class="sticker-name" id="table-info">2 × 2 표</div>
+          <div class="insp-hint">칸을 누르면 글자를 쓸 수 있어요!<br>보라색 ‘⠿ 표 옮기기’ 막대를 끌면 옮겨져요.</div>
+          <div class="insp-row">
+            <span class="insp-label">표 크기</span>
+            <div class="mini-btns">
+              <button type="button" id="table-dec" aria-label="표 작게">작게</button>
+              <span class="size-val" id="table-size-val">100%</span>
+              <button type="button" id="table-inc" aria-label="표 크게">크게</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="insp-common hidden" id="insp-anim">
+          <label class="insp-label" for="anim-select">🎬 애니메이션</label>
+          <select class="insp-select" id="anim-select">
+            <option value="none">없음</option>
+            <option value="fade">서서히 나타나기</option>
+            <option value="fly">위로 날아오기</option>
+            <option value="bounce">통통 튀기</option>
+          </select>
+        </div>
+        <button type="button" class="danger-btn hidden" id="delete-btn-insp">🗑 지우기</button>
       </aside>
     </div>
   </section>
 
-  <section id="tab-quiz" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-btn-quiz">
+  <!-- ─────────────── 탭 2: 구글 프레젠테이션 실전 미션 ─────────────── -->
+  <section id="tab-google" class="tab-panel scroll hidden" role="tabpanel" aria-labelledby="tab-btn-google">
+    <div class="google-wrap">
+      <div class="g-hero">
+        <div>
+          <h2>💻 구글 프레젠테이션 실전 미션</h2>
+          <p>맥북에서 <b>Google Slides</b>를 열어 놓고, 이 화면을 옆에 두고 8단계를 하나씩 따라 해 보세요!</p>
+        </div>
+        <a class="slides-open-btn" id="slides-new-btn" href="https://slides.new" target="_blank" rel="noopener" title="새 구글 프레젠테이션을 엽니다">💻 구글 프레젠테이션 열기 ↗ <small>slides.new</small></a>
+      </div>
+      <div class="g-progress">
+        <div class="g-progress-bar"><div class="g-progress-fill" id="g-progress-fill"></div></div>
+        <span class="g-progress-label" id="g-progress-label">도장 0 / 8</span>
+      </div>
+      <div class="g-grid" id="g-grid"></div>
+      <div class="g-done hidden" id="g-done">🏆 구글 프레젠테이션 마스터! 8개 도장을 다 모았어요!</div>
+    </div>
+  </section>
+
+  <!-- ─────────────── 탭 3: 아이콘 보물찾기 ─────────────── -->
+  <section id="tab-quiz" class="tab-panel scroll hidden" role="tabpanel" aria-labelledby="tab-btn-quiz">
     <div class="quiz-wrap">
       <div class="quiz-top">
         <div class="quiz-progress" id="quiz-progress" aria-label="퀴즈 진행 상황"></div>
-        <div class="quiz-score-box">⭐ 점수 <b id="quiz-score">0</b> / 8 <span class="quiz-best" id="quiz-best"></span></div>
+        <div class="quiz-score-box">⭐ 점수 <b id="quiz-score">0</b> / <span id="quiz-total">12</span> <span class="quiz-best" id="quiz-best"></span></div>
       </div>
       <div class="quiz-card" id="quiz-card">
-        <div class="q-num" id="q-num">문제 1 / 8</div>
+        <div class="q-num" id="q-num">문제 1 / 12</div>
         <h2 class="q-text" id="q-text"></h2>
         <div class="choices" id="choices"></div>
         <div class="q-feedback" id="q-feedback" aria-live="polite"></div>
@@ -628,7 +932,7 @@
       <div class="quiz-result hidden" id="quiz-result">
         <div class="res-medal" id="res-medal">🏆</div>
         <div class="res-title">보물찾기 완성!</div>
-        <div class="res-score"><b id="res-score">0</b> / 8 점</div>
+        <div class="res-score"><b id="res-score">0</b> / <span id="res-total">12</span> 점</div>
         <div class="res-stars" id="res-stars" aria-hidden="true"></div>
         <div class="res-msg" id="res-msg"></div>
         <div class="res-best" id="res-best"></div>
@@ -660,1153 +964,16 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="pptxgen.bundle.js"></script>
+<script src="app.js?v=20261229b"></script>
 <script>
-(function () {
-  'use strict';
-
-  var W = 960, H = 540;
-  var LS_STATE = 'chaean_ppt_state_v1';
-  var LS_SOUND = 'chaean_ppt_sound_v1';
-  var LS_QUIZ = 'chaean_ppt_quiz_best_v1';
-
-  function $(s, r) { return (r || document).querySelector(s); }
-  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function newId() { return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-
-  /* ───────────────────────── 데이터 ───────────────────────── */
-  var BACKGROUNDS = [
-    { id: 'sun', name: '햇살 노랑', css: 'linear-gradient(160deg,#FFF4C9 0%,#FFE08F 100%)', sw: 'linear-gradient(160deg,#FFF0B0,#FFD562)' },
-    { id: 'peach', name: '복숭아', css: 'linear-gradient(160deg,#FFE4D8 0%,#FFC1AE 100%)', sw: 'linear-gradient(160deg,#FFD6C7,#FFA98F)' },
-    { id: 'mint', name: '민트', css: 'linear-gradient(160deg,#E0F9EE 0%,#B5EFDA 100%)', sw: 'linear-gradient(160deg,#CFF5E6,#8FE3C5)' },
-    { id: 'sky', name: '하늘', css: 'linear-gradient(160deg,#E1F2FF 0%,#BCE1FF 100%)', sw: 'linear-gradient(160deg,#D2EBFF,#98CCFA)' },
-    { id: 'pink', name: '분홍', css: 'linear-gradient(160deg,#FFE4F0 0%,#FFC3DF 100%)', sw: 'linear-gradient(160deg,#FFD5E9,#FFA6CE)' },
-    { id: 'lav', name: '라벤더', css: 'linear-gradient(160deg,#EEE7FF 0%,#D4C6FF 100%)', sw: 'linear-gradient(160deg,#E2D8FF,#C0ACFF)' },
-    { id: 'dots', name: '땡땡이', css: 'radial-gradient(circle, #FFCF66 3.2px, transparent 3.9px) 0 0 / 36px 36px, #FFF9E6', sw: 'radial-gradient(circle, #FFC94D 2.2px, transparent 2.8px) 0 0 / 8px 8px, #FFF9E6' }
-  ];
-
-  var TEXT_COLORS = ['#5A3718', '#E0533C', '#1E8F73', '#2E6FD6', '#8A4BD1', '#FFFFFF'];
-
-  var STICKERS = {
-    chick: {
-      name: '병아리',
-      svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<ellipse cx="60" cy="110" rx="30" ry="5.5" fill="#E9A53D" opacity=".18"/>' +
-        '<path d="M42 100 L36 112 M42 100 L42 112 M42 100 L48 112" stroke="#F28A2E" stroke-width="4.2" stroke-linecap="round" fill="none"/>' +
-        '<path d="M78 100 L72 112 M78 100 L78 112 M78 100 L84 112" stroke="#F28A2E" stroke-width="4.2" stroke-linecap="round" fill="none"/>' +
-        '<path d="M51 34 q2 -11 9 -7 q3 -9 10 2" fill="none" stroke="#E2A61B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<ellipse cx="60" cy="67" rx="40" ry="37" fill="#FFD84D" stroke="#E2A61B" stroke-width="4"/>' +
-        '<ellipse cx="27" cy="74" rx="11" ry="17" fill="#FFCE3A" stroke="#E2A61B" stroke-width="3.6" transform="rotate(20 27 74)"/>' +
-        '<ellipse cx="93" cy="74" rx="11" ry="17" fill="#FFCE3A" stroke="#E2A61B" stroke-width="3.6" transform="rotate(-20 93 74)"/>' +
-        '<circle cx="46" cy="63" r="5.6" fill="#4A3320"/><circle cx="74" cy="63" r="5.6" fill="#4A3320"/>' +
-        '<circle cx="44.2" cy="61" r="1.9" fill="#fff"/><circle cx="72.2" cy="61" r="1.9" fill="#fff"/>' +
-        '<ellipse cx="36" cy="75" rx="7.5" ry="4.6" fill="#FFA696" opacity=".8"/><ellipse cx="84" cy="75" rx="7.5" ry="4.6" fill="#FFA696" opacity=".8"/>' +
-        '<path d="M60 67 L50 75 L60 85 L70 75 Z" fill="#F5842B" stroke="#D96A15" stroke-width="3.2" stroke-linejoin="round"/>' +
-        '</svg>'
-    },
-    sheep: {
-      name: '양',
-      svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<ellipse cx="60" cy="110" rx="34" ry="5.5" fill="#8FA2B5" opacity=".18"/>' +
-        '<rect x="37" y="84" width="10" height="24" rx="5" fill="#57576A"/><rect x="73" y="84" width="10" height="24" rx="5" fill="#57576A"/>' +
-        '<g fill="#C7D3DE" stroke="#C7D3DE" stroke-width="9"><circle cx="34" cy="68" r="16"/><circle cx="49" cy="49" r="17"/><circle cx="72" cy="49" r="17"/><circle cx="87" cy="68" r="16"/><circle cx="60" cy="74" r="20"/></g>' +
-        '<g fill="#FFFFFF"><circle cx="34" cy="68" r="16"/><circle cx="49" cy="49" r="17"/><circle cx="72" cy="49" r="17"/><circle cx="87" cy="68" r="16"/><circle cx="60" cy="74" r="20"/></g>' +
-        '<ellipse cx="33" cy="63" rx="10" ry="5.5" fill="#F3D1B4" stroke="#C9A98C" stroke-width="3" transform="rotate(-22 33 63)"/>' +
-        '<ellipse cx="87" cy="63" rx="10" ry="5.5" fill="#F3D1B4" stroke="#C9A98C" stroke-width="3" transform="rotate(22 87 63)"/>' +
-        '<ellipse cx="60" cy="65" rx="22" ry="19.5" fill="#F9E7D4" stroke="#C9A98C" stroke-width="3.4"/>' +
-        '<circle cx="49" cy="48" r="8.5" fill="#fff" stroke="#C7D3DE" stroke-width="3"/><circle cx="60" cy="44" r="9.5" fill="#fff" stroke="#C7D3DE" stroke-width="3"/><circle cx="71" cy="48" r="8.5" fill="#fff" stroke="#C7D3DE" stroke-width="3"/>' +
-        '<circle cx="51" cy="65" r="4.2" fill="#4A3320"/><circle cx="69" cy="65" r="4.2" fill="#4A3320"/>' +
-        '<circle cx="49.6" cy="63.6" r="1.4" fill="#fff"/><circle cx="67.6" cy="63.6" r="1.4" fill="#fff"/>' +
-        '<ellipse cx="42" cy="73" rx="5.5" ry="3.4" fill="#FFB3A5" opacity=".85"/><ellipse cx="78" cy="73" rx="5.5" ry="3.4" fill="#FFB3A5" opacity=".85"/>' +
-        '<path d="M56 71 q4 -3 8 0 q-1 5 -4 5 q-3 0 -4 -5z" fill="#8A6A55"/>' +
-        '<path d="M60 76 q0 4 5 4 M60 76 q0 4 -5 4" stroke="#8A6A55" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
-        '</svg>'
-    },
-    star: {
-      name: '별',
-      svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<path d="M60 18 L72 47 L103 50 L80 70 L87 100 L60 84 L33 100 L40 70 L17 50 L48 47 Z" fill="#FFD43B" stroke="#E8A100" stroke-width="4.6" stroke-linejoin="round"/>' +
-        '<circle cx="50" cy="60" r="4.2" fill="#5A3B00"/><circle cx="70" cy="60" r="4.2" fill="#5A3B00"/>' +
-        '<circle cx="48.5" cy="58.5" r="1.4" fill="#fff"/><circle cx="68.5" cy="58.5" r="1.4" fill="#fff"/>' +
-        '<ellipse cx="42" cy="68" rx="5.5" ry="3.4" fill="#FF9F80" opacity=".85"/><ellipse cx="78" cy="68" rx="5.5" ry="3.4" fill="#FF9F80" opacity=".85"/>' +
-        '<path d="M54 69 q6 6 12 0" fill="none" stroke="#8A5A00" stroke-width="2.8" stroke-linecap="round"/>' +
-        '<path d="M104 20 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFE066"/>' +
-        '<path d="M14 86 l2.5 6.5 6.5 2.5 -6.5 2.5 -2.5 6.5 -2.5 -6.5 -6.5 -2.5 6.5 -2.5z" fill="#FFE066"/>' +
-        '</svg>'
-    },
-    heart: {
-      name: '하트',
-      svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<path d="M60 102 C24 78 13 54 24 37 C33 23 52 26 60 41 C68 26 87 23 96 37 C107 54 96 78 60 102 Z" fill="#FF7E93" stroke="#E0546D" stroke-width="4.6" stroke-linejoin="round"/>' +
-        '<ellipse cx="42" cy="47" rx="10" ry="5.8" fill="#fff" opacity=".5" transform="rotate(-32 42 47)"/>' +
-        '<circle cx="50" cy="62" r="4.2" fill="#5A1F2B"/><circle cx="70" cy="62" r="4.2" fill="#5A1F2B"/>' +
-        '<circle cx="48.5" cy="60.5" r="1.4" fill="#fff"/><circle cx="68.5" cy="60.5" r="1.4" fill="#fff"/>' +
-        '<ellipse cx="42" cy="71" rx="5.5" ry="3.4" fill="#FFC2CC" opacity=".9"/><ellipse cx="78" cy="71" rx="5.5" ry="3.4" fill="#FFC2CC" opacity=".9"/>' +
-        '<path d="M54 70 q6 6 12 0" fill="none" stroke="#5A1F2B" stroke-width="2.8" stroke-linecap="round"/>' +
-        '</svg>'
-    },
-    bubble: {
-      name: '말풍선',
-      svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<path d="M34 18 H86 Q108 18 108 40 V60 Q108 82 86 82 H58 L34 104 Q39 94 38 82 H34 Q12 82 12 60 V40 Q12 18 34 18 Z" fill="#FFFFFF" stroke="#7C6BA8" stroke-width="4.6" stroke-linejoin="round"/>' +
-        '<text x="60" y="60" text-anchor="middle" font-family="Jua, Noto Sans KR, sans-serif" font-size="30" fill="#FF7A59">안녕!</text>' +
-        '<circle cx="95" cy="29" r="3" fill="#FFC53D"/><circle cx="24" cy="72" r="3" fill="#57C9A0"/>' +
-        '</svg>'
-    },
-    arrow: {
-      name: '화살표',
-      svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<path d="M14 96 C24 54 52 34 86 42" fill="none" stroke="#FF8A5B" stroke-width="13" stroke-linecap="round"/>' +
-        '<path d="M78 18 L116 44 L76 68 Z" fill="#FF8A5B" stroke="#FF8A5B" stroke-width="6" stroke-linejoin="round"/>' +
-        '<path d="M22 88 C32 58 54 44 78 46" fill="none" stroke="#FFD1B8" stroke-width="3" stroke-linecap="round" opacity=".85"/>' +
-        '</svg>'
-    }
-  };
-  var STICKER_KEYS = ['chick', 'sheep', 'star', 'heart', 'bubble', 'arrow'];
-
-  /* ── 퀴즈 아이콘 그림 ── */
-  var ICN = {
-    bold: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="76" text-anchor="middle" font-family="Arial Black, Arial, Noto Sans KR, sans-serif" font-weight="900" font-size="74" fill="#4A3320">B</text></svg>',
-    italic: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="54" y="74" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-weight="700" font-style="italic" font-size="70" fill="#4A3320">I</text></svg>',
-    underline: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="60" fill="#4A3320">U</text><rect x="24" y="72" width="52" height="9" rx="4.5" fill="#4A3320"/></svg>',
-    textColor: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="64" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-weight="900" font-size="54" fill="#4A3320">가</text><rect x="18" y="76" width="64" height="11" rx="5.5" fill="#FF7A59"/></svg>',
-    newSlide: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="18" width="62" height="46" rx="9" fill="#FFFDF7" stroke="#E3B25B" stroke-width="5"/><rect x="22" y="30" width="28" height="7" rx="3.5" fill="#FFD98A"/><rect x="22" y="43" width="40" height="6" rx="3" fill="#FFE7B8"/><circle cx="72" cy="66" r="20" fill="#57C9A0" stroke="#fff" stroke-width="5"/><path d="M72 56 v20 M62 66 h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>',
-    duplicateSlide: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="14" width="54" height="40" rx="8" fill="#FFE7B8" stroke="#E3B25B" stroke-width="5"/><rect x="30" y="38" width="56" height="42" rx="8" fill="#FFFDF7" stroke="#E3B25B" stroke-width="5"/><rect x="40" y="50" width="26" height="6" rx="3" fill="#FFD98A"/><rect x="40" y="61" width="36" height="6" rx="3" fill="#FFE7B8"/></svg>',
-    deleteSlide: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="20" width="60" height="44" rx="9" fill="#FFFDF7" stroke="#E3B25B" stroke-width="5"/><circle cx="70" cy="64" r="20" fill="#FF7A59" stroke="#fff" stroke-width="5"/><path d="M63 57 l14 14 M77 57 l-14 14" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>',
-    playShow: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="16" width="80" height="54" rx="10" fill="#DDF1FF" stroke="#3D8BD9" stroke-width="5"/><path d="M40 30 L66 43 L40 56 Z" fill="#FF7A59" stroke="#FF7A59" stroke-width="4" stroke-linejoin="round"/><path d="M36 84 H64 M50 70 V84" stroke="#3D8BD9" stroke-width="6" stroke-linecap="round"/></svg>',
-    shapes: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="30" r="16" fill="#FFC53D" stroke="#E8A100" stroke-width="4"/><rect x="50" y="14" width="34" height="34" rx="7" fill="#57C9A0" stroke="#2E9E78" stroke-width="4"/><path d="M45 59 L49.7 70.5 L62.1 71.4 L52.6 79.5 L55.6 91.6 L45 85 L34.4 91.6 L37.4 79.5 L27.9 71.4 L40.3 70.5 Z" fill="#FF8FB0" stroke="#E0547D" stroke-width="3.6" stroke-linejoin="round"/></svg>',
-    textBox: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="22" width="76" height="50" rx="10" fill="#FFFBF0" stroke="#7C6BA8" stroke-width="4.4" stroke-dasharray="8 6"/><text x="45" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="42" fill="#4A3320">T</text><rect x="64" y="36" width="4.5" height="28" rx="2.2" fill="#FF7A59"/></svg>',
-    picture: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="18" width="76" height="64" rx="10" fill="#DDF7EC"/><circle cx="34" cy="38" r="8" fill="#FFC53D"/><path d="M16 74 L40 46 L56 62 L68 50 L86 74 Z" fill="#57C9A0" stroke="#2E9E78" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="18" width="76" height="64" rx="10" fill="none" stroke="#2E9E78" stroke-width="5"/></svg>',
-    table: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#fff"/><path d="M14 26 Q14 18 22 18 H78 Q86 18 86 26 V42 H14 Z" fill="#FFE7B8"/><rect x="14" y="18" width="72" height="64" rx="8" fill="none" stroke="#7E6448" stroke-width="5"/><path d="M14 42 H86 M14 61 H86 M40 18 V82 M62 18 V82" stroke="#7E6448" stroke-width="4"/></svg>',
-    save: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 12 H67 L88 33 V86 Q88 90 84 90 H16 Q12 90 12 86 V16 Q12 12 16 12 Z" fill="#5B8DEF" stroke="#3466C4" stroke-width="4.6" stroke-linejoin="round"/><rect x="30" y="12" width="28" height="22" rx="2" fill="#DCE8FF" stroke="#3466C4" stroke-width="3.4"/><rect x="52" y="18" width="4" height="12" rx="2" fill="#3466C4"/><rect x="26" y="48" width="48" height="34" rx="5" fill="#FFFFFF" stroke="#3466C4" stroke-width="3.4"/><path d="M34 58 H66 M34 68 H58" stroke="#9DBBF0" stroke-width="4" stroke-linecap="round"/></svg>',
-    undo: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M74 80 Q80 46 46 42" fill="none" stroke="#3D6FCF" stroke-width="11" stroke-linecap="round"/><path d="M52 20 L22 42 L52 64 Z" fill="#3D6FCF" stroke="#3D6FCF" stroke-width="5" stroke-linejoin="round"/></svg>',
-    redo: '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(100 0) scale(-1 1)"><path d="M74 80 Q80 46 46 42" fill="none" stroke="#3D6FCF" stroke-width="11" stroke-linecap="round"/><path d="M52 20 L22 42 L52 64 Z" fill="#3D6FCF" stroke="#3D6FCF" stroke-width="5" stroke-linejoin="round"/></g></svg>',
-    scissors: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M36 68 L74 18 M64 68 L26 18" stroke="#7E6448" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="76" r="11" fill="none" stroke="#FF7A59" stroke-width="6"/><circle cx="70" cy="76" r="11" fill="none" stroke="#FF7A59" stroke-width="6"/></svg>',
-    palette: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 C26 12 10 29 10 50 C10 72 30 88 52 88 C60 88 64 82 60 76 C56 70 60 64 68 64 H78 C88 64 92 55 90 44 C86 26 70 12 50 12 Z" fill="#FFF3D6" stroke="#B9884A" stroke-width="4.6" stroke-linejoin="round"/><circle cx="32" cy="34" r="7" fill="#FF7A59"/><circle cx="52" cy="26" r="7" fill="#FFC53D"/><circle cx="71" cy="36" r="7" fill="#57C9A0"/><circle cx="79" cy="54" r="7" fill="#6BB8F0"/><circle cx="33" cy="58" r="7" fill="#B388F5"/><circle cx="45" cy="70" r="8" fill="#FFE2B8" stroke="#B9884A" stroke-width="3"/></svg>',
-    folder: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 30 Q12 22 20 22 H40 L49 34 H80 Q88 34 88 42 V74 Q88 82 80 82 H20 Q12 82 12 74 Z" fill="#FFD86B" stroke="#D99A1E" stroke-width="4.6" stroke-linejoin="round"/><path d="M22 44 H78" stroke="#F2BE4A" stroke-width="4" stroke-linecap="round"/></svg>',
-    speaker: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 40 H32 L52 22 V78 L32 60 H16 Z" fill="#7C6BA8" stroke="#5A4A84" stroke-width="4" stroke-linejoin="round"/><path d="M64 36 Q76 50 64 64 M75 26 Q93 50 75 74" fill="none" stroke="#7C6BA8" stroke-width="5" stroke-linecap="round"/></svg>',
-    printer: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="8" width="52" height="26" rx="4" fill="#FFFFFF" stroke="#3D8BD9" stroke-width="4"/><rect x="12" y="28" width="76" height="36" rx="9" fill="#B8D8F5" stroke="#3D8BD9" stroke-width="4.6"/><circle cx="76" cy="40" r="3.6" fill="#57C9A0"/><rect x="24" y="54" width="52" height="34" rx="5" fill="#FFFFFF" stroke="#3D8BD9" stroke-width="4"/><path d="M34 66 H66 M34 75 H58" stroke="#9CC3E8" stroke-width="4" stroke-linecap="round"/></svg>',
-    envelope: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="26" width="80" height="52" rx="9" fill="#FFE1D6" stroke="#E0603F" stroke-width="4.6"/><path d="M13 33 L50 59 L87 33" fill="none" stroke="#E0603F" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-  };
-
-  var QUIZ = [
-    { text: '글자를 <b>굵게</b> 만들고 싶을 때 누르는 버튼은?', answer: 0,
-      options: [ { icon: 'bold', label: '굵게 B' }, { icon: 'italic', label: '기울임 I' }, { icon: 'underline', label: '밑줄 U' }, { icon: 'textColor', label: '글자 색' } ],
-      explain: 'B는 Bold(굵게)! <b>B</b> 버튼을 누르면 글자가 진하고 굵어져요.' },
-    { text: '슬라이드를 <b>한 장 더 추가</b>하려면?', answer: 0,
-      options: [ { icon: 'newSlide', label: '새 슬라이드' }, { icon: 'duplicateSlide', label: '슬라이드 복사' }, { icon: 'deleteSlide', label: '슬라이드 삭제' }, { icon: 'playShow', label: '슬라이드 쇼' } ],
-      explain: '<b>＋</b> 동그라미가 달린 ‘새 슬라이드’ 버튼이에요!' },
-    { text: '<b>동그라미·별 도형</b>을 넣으려면?', answer: 1,
-      options: [ { icon: 'picture', label: '그림' }, { icon: 'shapes', label: '도형' }, { icon: 'table', label: '표' }, { icon: 'textBox', label: '텍스트 상자' } ],
-      explain: '동그라미·네모·별이 모여 있는 <b>도형</b> 버튼이에요!' },
-    { text: '<b>전체 화면으로 발표 시작</b>하려면?', answer: 2,
-      options: [ { icon: 'printer', label: '인쇄' }, { icon: 'save', label: '저장' }, { icon: 'playShow', label: '슬라이드 쇼' }, { icon: 'palette', label: '배경 색' } ],
-      explain: '화면에 <b>▶</b>가 있는 ‘슬라이드 쇼’ 버튼! 키보드 <b>F5</b>를 눌러도 돼요.' },
-    { text: '방금 한 걸 <b>되돌리기(Ctrl+Z)</b> 하려면?', answer: 1,
-      options: [ { icon: 'redo', label: '다시 실행' }, { icon: 'undo', label: '실행 취소' }, { icon: 'scissors', label: '잘라내기' }, { icon: 'save', label: '저장' } ],
-      explain: '왼쪽으로 도는 화살표가 <b>실행 취소(되돌리기)</b> 예요. Ctrl+Z!' },
-    { text: '만든 파일을 <b>컴퓨터에 저장</b>하려면?', answer: 2,
-      options: [ { icon: 'folder', label: '열기' }, { icon: 'envelope', label: '메일' }, { icon: 'save', label: '저장' }, { icon: 'printer', label: '인쇄' } ],
-      explain: '디스켓 모양이 <b>저장</b> 버튼! Ctrl+S를 눌러도 저장돼요.' },
-    { text: '슬라이드 <b>배경 색</b>을 바꾸려면?', answer: 0,
-      options: [ { icon: 'palette', label: '색 팔레트' }, { icon: 'textColor', label: '글자 색' }, { icon: 'shapes', label: '도형' }, { icon: 'picture', label: '그림' } ],
-      explain: '알록달록 <b>팔레트</b> 모양이 색을 바꾸는 아이콘이에요!' },
-    { text: '<b>글자 상자</b>를 넣어 글을 쓰려면?', answer: 1,
-      options: [ { icon: 'picture', label: '그림' }, { icon: 'textBox', label: '텍스트 상자' }, { icon: 'newSlide', label: '새 슬라이드' }, { icon: 'undo', label: '실행 취소' } ],
-      explain: '점선 상자 안에 <b>T</b>가 있는 ‘텍스트 상자’를 누르면 글을 써요!' }
-  ];
-  var PRAISE = ['정답! 짝짝짝 👏', '와, 대단해! ⭐', '보물 찾았다! 🎉', '천재 채안이! ✨', '정확해요! 멋지다! 🌟'];
-
-  /* ───────────────────────── 효과음 ───────────────────────── */
-  var Snd = (function () {
-    var enabled = true;
-    try { enabled = localStorage.getItem(LS_SOUND) !== '0'; } catch (e) {}
-    var ctx = null;
-    function getCtx() {
-      if (!enabled) return null;
-      try {
-        if (!ctx) {
-          var AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return null;
-          ctx = new AC();
-        }
-        if (ctx.state === 'suspended') { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); }
-        return ctx;
-      } catch (e) { return null; }
-    }
-    function tone(freq, delay, dur, type, vol, endFreq) {
-      var c = getCtx(); if (!c) return;
-      try {
-        var t0 = c.currentTime + delay;
-        var o = c.createOscillator(), g = c.createGain();
-        o.type = type || 'sine';
-        o.frequency.setValueAtTime(freq, t0);
-        if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
-        g.gain.setValueAtTime(0.0001, t0);
-        g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-        o.connect(g); g.connect(c.destination);
-        o.start(t0); o.stop(t0 + dur + 0.03);
-      } catch (e) {}
-    }
-    function noise(delay, dur, vol, freq, q) {
-      var c = getCtx(); if (!c) return;
-      try {
-        var t0 = c.currentTime + delay;
-        var len = Math.max(1, Math.floor(c.sampleRate * dur));
-        var buf = c.createBuffer(1, len, c.sampleRate);
-        var d = buf.getChannelData(0);
-        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-        var src = c.createBufferSource(); src.buffer = buf;
-        var f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 1800; f.Q.value = q || 0.9;
-        var g = c.createGain();
-        g.gain.setValueAtTime(vol || 0.08, t0);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-        src.connect(f); f.connect(g); g.connect(c.destination);
-        src.start(t0); src.stop(t0 + dur + 0.02);
-      } catch (e) {}
-    }
-    var api = {
-      get enabled() { return enabled; },
-      unlock: function () { getCtx(); },
-      toggle: function () {
-        enabled = !enabled;
-        try { localStorage.setItem(LS_SOUND, enabled ? '1' : '0'); } catch (e) {}
-        syncSoundBtn();
-        if (enabled) api.pop();
-        return enabled;
-      },
-      click: function () { tone(1400, 0, .05, 'triangle', .055, 900); noise(0, .035, .045, 2400, 1.2); },
-      pop: function () { tone(480, 0, .14, 'sine', .15, 960); tone(720, .03, .1, 'sine', .06, 1200); },
-      ding: function () { tone(880, 0, .16, 'triangle', .1); tone(1320, .09, .24, 'triangle', .095); },
-      wrong: function () { tone(300, 0, .16, 'sine', .09, 220); tone(200, .12, .18, 'sine', .07, 160); },
-      fanfare: function () {
-        var notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-        notes.forEach(function (f, i) { tone(f, i * 0.11, i === notes.length - 1 ? 0.5 : 0.22, 'triangle', .115); });
-        tone(261.6, 0, .55, 'sine', .055); tone(392, .44, .6, 'sine', .055);
-      },
-      applause: function () {
-        for (var i = 0; i < 26; i++) noise(Math.random() * 1.2, .05 + Math.random() * .05, .03 + Math.random() * .03, 1200 + Math.random() * 1600, .7);
-      }
-    };
-    return api;
-  })();
-
-  function syncSoundBtn() {
-    var b = $('#sound-btn'); var on = Snd.enabled;
-    b.classList.toggle('off', !on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.setAttribute('aria-label', on ? '효과음 끄기' : '효과음 켜기');
+  // 로컬 번들을 못 불러온 경우에만 CDN에서 한 번 더 시도 (라이브러리 로드 실패 안내는 앱의 저장 버튼에서 처리)
+  if (!window.PptxGenJS) {
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
+    s.onload = function () { if (window.__chaeanPpt) window.__chaeanPpt.onPptxReady(); };
+    document.head.appendChild(s);
   }
-
-  /* ───────────────────────── 색종이 ───────────────────────── */
-  var Confetti = (function () {
-    var canvas = $('#confetti');
-    var ctx = canvas.getContext('2d');
-    var COLORS = ['#FF7A59', '#FFC53D', '#57C9A0', '#6BB8F0', '#FF9EC2', '#B388F5', '#FF6B81', '#FFE066'];
-    var parts = [], raf = 0, dpr = 1, rainUntil = 0, last = 0;
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(window.innerWidth * dpr);
-      canvas.height = Math.round(window.innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    window.addEventListener('resize', resize);
-    resize();
-    function add(x, y, vx, vy, size, ttl, shape, color) {
-      parts.push({
-        x: x, y: y, vx: vx, vy: vy, size: size, ttl: ttl, age: 0,
-        rot: Math.random() * Math.PI * 2, vr: (Math.random() - .5) * .28,
-        shape: shape, color: color || COLORS[Math.floor(Math.random() * COLORS.length)],
-        sway: Math.random() * Math.PI * 2
-      });
-    }
-    function burst(x, y, n, angle, spread, power) {
-      n = n || 36; angle = angle === undefined ? 0 : angle; spread = spread || Math.PI * 2; power = power || 9;
-      for (var i = 0; i < n; i++) {
-        var a = angle + (Math.random() - .5) * spread;
-        var sp = power * (.35 + Math.random() * .85);
-        add(x, y, Math.cos(a) * sp, Math.sin(a) * sp, 5 + Math.random() * 6, 60 + Math.random() * 36, Math.random() < .62 ? 'rect' : 'circle');
-      }
-      kick();
-    }
-    function rain(ms) { rainUntil = performance.now() + (ms || 2200); kick(); }
-    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-    function tick(now) {
-      var dt = Math.min(2.5, (now - last) / 16.67); last = now;
-      if (now < rainUntil) {
-        for (var i = 0; i < 5; i++) {
-          add(Math.random() * window.innerWidth, -14, (Math.random() - .5) * 2.2, 2.2 + Math.random() * 3.2, 5 + Math.random() * 7, 150 + Math.random() * 80, Math.random() < .6 ? 'rect' : 'circle');
-        }
-      }
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      for (var j = parts.length - 1; j >= 0; j--) {
-        var p = parts[j];
-        p.age += dt;
-        if (p.age > p.ttl || p.y > window.innerHeight + 40) { parts.splice(j, 1); continue; }
-        p.vy += 0.16 * dt; p.vx *= Math.pow(0.992, dt); p.vy *= Math.pow(0.992, dt);
-        p.x += p.vx * dt + Math.sin(p.age * 0.12 + p.sway) * 0.5 * dt;
-        p.y += p.vy * dt; p.rot += p.vr * dt;
-        var alpha = Math.min(1, (p.ttl - p.age) / 18);
-        ctx.save(); ctx.globalAlpha = Math.max(0, alpha); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
-        if (p.shape === 'rect') { ctx.fillRect(-p.size / 2, -p.size * .29, p.size, p.size * .58); }
-        else { ctx.beginPath(); ctx.arc(0, 0, p.size * .45, 0, Math.PI * 2); ctx.fill(); }
-        ctx.restore();
-      }
-      if (parts.length || now < rainUntil) { raf = requestAnimationFrame(tick); }
-      else { raf = 0; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
-    }
-    function burstFromEl(el, n) {
-      if (!el || !el.getBoundingClientRect) return;
-      var r = el.getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top + r.height / 2, n || 24, -Math.PI / 2, Math.PI * 1.3, 8);
-    }
-    return { burst: burst, rain: rain, burstFromEl: burstFromEl };
-  })();
-
-  var toastTimer = 0;
-  function toast(msg, ms) {
-    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('show'); }, ms || 1600);
-  }
-
-  /* ───────────────────────── 상태 ───────────────────────── */
-  var MISSION_ORDER = ['bg', 'title', 'sticker', 'show'];
-  var NEW_SLIDE_BGS = ['lav', 'sky', 'peach', 'mint', 'pink', 'sun', 'dots'];
-
-  function freshState() {
-    return {
-      v: 1,
-      slides: [
-        { id: newId(), bg: 'sun', elements: [] },
-        { id: newId(), bg: 'mint', elements: [] },
-        { id: newId(), bg: 'pink', elements: [] }
-      ],
-      current: 0,
-      missions: { bg: false, title: false, sticker: false, show: false },
-      allDone: false
-    };
-  }
-  function bgById(id) {
-    for (var i = 0; i < BACKGROUNDS.length; i++) if (BACKGROUNDS[i].id === id) return BACKGROUNDS[i];
-    return BACKGROUNDS[0];
-  }
-  function sanitizeElem(e) {
-    if (!e || typeof e !== 'object') return null;
-    if (e.type === 'text') {
-      return {
-        id: typeof e.id === 'string' ? e.id : newId(), type: 'text',
-        text: String(e.text === undefined ? '' : e.text).slice(0, 40),
-        x: clamp(Number(e.x) || 0, 0, W), y: clamp(Number(e.y) || 0, 0, H),
-        size: clamp(Number(e.size) || 44, 24, 96), bold: !!e.bold,
-        color: TEXT_COLORS.indexOf(e.color) >= 0 ? e.color : TEXT_COLORS[0]
-      };
-    }
-    if (e.type === 'sticker' && STICKERS[e.kind]) {
-      return {
-        id: typeof e.id === 'string' ? e.id : newId(), type: 'sticker', kind: e.kind,
-        x: clamp(Number(e.x) || 0, 0, W), y: clamp(Number(e.y) || 0, 0, H),
-        size: clamp(Number(e.size) || 120, 60, 240)
-      };
-    }
-    return null;
-  }
-  function loadState() {
-    try {
-      var raw = localStorage.getItem(LS_STATE);
-      if (raw) {
-        var s = JSON.parse(raw);
-        if (s && Array.isArray(s.slides) && s.slides.length) {
-          var slides = s.slides.slice(0, 8).map(function (sl) {
-            return {
-              id: (sl && typeof sl.id === 'string') ? sl.id : newId(),
-              bg: bgById(sl && sl.bg).id,
-              elements: (sl && Array.isArray(sl.elements)) ? sl.elements.map(sanitizeElem).filter(Boolean) : []
-            };
-          });
-          var m = (s.missions && typeof s.missions === 'object') ? s.missions : {};
-          return {
-            v: 1, slides: slides,
-            current: clamp(Number(s.current) || 0, 0, slides.length - 1),
-            missions: { bg: !!m.bg, title: !!m.title, sticker: !!m.sticker, show: !!m.show },
-            allDone: !!s.allDone
-          };
-        }
-      }
-    } catch (e) {}
-    return freshState();
-  }
-  function save() {
-    try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch (e) {}
-  }
-
-  var state = loadState();
-  var selectedId = null;
-  var activeTab = 'studio';
-  var showState = { active: false, index: 0, celebrated: false };
-
-  function curSlide() { return state.slides[state.current]; }
-  function selectedElm() {
-    if (!selectedId) return null;
-    var els = curSlide().elements;
-    for (var i = 0; i < els.length; i++) if (els[i].id === selectedId) return els[i];
-    return null;
-  }
-
-  /* ───────────────────────── 요소 DOM ───────────────────────── */
-  function buildElem(elm, interactive) {
-    var d = document.createElement('div');
-    d.className = 'elem ' + elm.type;
-    d.dataset.id = elm.id;
-    d.style.left = elm.x + 'px';
-    d.style.top = elm.y + 'px';
-    if (elm.type === 'text') {
-      d.textContent = elm.text;
-      d.style.fontSize = elm.size + 'px';
-      d.style.color = elm.color;
-      d.classList.toggle('bold', !!elm.bold);
-      if (interactive && elm.id === selectedId) d.classList.add('selected');
-      if (interactive) attachTextHandlers(d, elm);
-    } else {
-      d.style.width = elm.size + 'px';
-      d.style.height = elm.size + 'px';
-      d.innerHTML = STICKERS[elm.kind].svg;
-      if (interactive && elm.id === selectedId) d.classList.add('selected');
-    }
-    if (interactive) attachDrag(d, elm);
-    return d;
-  }
-
-  function canvasScale() {
-    var vp = $('#canvas-viewport');
-    var w = vp.clientWidth;
-    return (w > 0 ? w : W) / W;
-  }
-
-  function attachDrag(d, elm) {
-    d.addEventListener('pointerdown', function (e) {
-      if (d.classList.contains('editing')) return;
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      e.stopPropagation();
-      selectElem(elm.id);
-      var k = canvasScale();
-      var sx = e.clientX, sy = e.clientY, ox = elm.x, oy = elm.y;
-      var moved = false;
-      try { d.setPointerCapture(e.pointerId); } catch (err) {}
-      function onMove(ev) {
-        var dx = (ev.clientX - sx) / k, dy = (ev.clientY - sy) / k;
-        if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
-        var w = d.offsetWidth || 10, h = d.offsetHeight || 10;
-        elm.x = clamp(ox + dx, 0, Math.max(0, W - w));
-        elm.y = clamp(oy + dy, 0, Math.max(0, H - h));
-        d.style.left = elm.x + 'px';
-        d.style.top = elm.y + 'px';
-      }
-      function onUp() {
-        d.removeEventListener('pointermove', onMove);
-        d.removeEventListener('pointerup', onUp);
-        d.removeEventListener('pointercancel', onUp);
-        try { d.releasePointerCapture(e.pointerId); } catch (err) {}
-        if (moved) { save(); renderThumbs(); Snd.click(); }
-        renderInspector();
-      }
-      d.addEventListener('pointermove', onMove);
-      d.addEventListener('pointerup', onUp);
-      d.addEventListener('pointercancel', onUp);
-    });
-  }
-
-  function attachTextHandlers(d, elm) {
-    d.addEventListener('dblclick', function (e) {
-      e.stopPropagation();
-      if (d.classList.contains('editing')) return;
-      selectElem(elm.id);
-      startEdit(d, elm);
-    });
-  }
-
-  function startEdit(d, elm) {
-    d.classList.add('editing');
-    d.contentEditable = 'true';
-    d.spellcheck = false;
-    d.focus();
-    try {
-      var range = document.createRange(); range.selectNodeContents(d); range.collapse(false);
-      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-    } catch (e) {}
-    function onInput() {
-      var raw = d.textContent || '';
-      if (raw.length > 40) { raw = raw.slice(0, 40); d.textContent = raw; }
-      elm.text = raw;
-      var inp = $('#text-input');
-      if (inp && document.activeElement !== inp) inp.value = raw;
-      checkMissions(); save(); renderThumbs();
-    }
-    function onKey(ev) {
-      ev.stopPropagation();
-      if (ev.key === 'Enter' || ev.key === 'Escape') { ev.preventDefault(); d.blur(); }
-    }
-    function onBlur() {
-      d.removeEventListener('input', onInput);
-      d.removeEventListener('keydown', onKey);
-      d.removeEventListener('blur', onBlur);
-      d.classList.remove('editing');
-      d.contentEditable = 'false';
-      var t = (d.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
-      elm.text = t; d.textContent = t;
-      save(); checkMissions(); renderThumbs(); renderInspector();
-    }
-    d.addEventListener('input', onInput);
-    d.addEventListener('keydown', onKey);
-    d.addEventListener('blur', onBlur);
-  }
-
-  /* ───────────────────────── 렌더 ───────────────────────── */
-  function renderSlide() {
-    var slide = curSlide();
-    var inner = $('#slide-inner');
-    inner.style.background = bgById(slide.bg).css;
-    inner.innerHTML = '';
-    if (!slide.elements.length) {
-      var hint = document.createElement('div');
-      hint.className = 'empty-hint';
-      hint.textContent = '✨ 여기에 글자와 스티커를 꾸며 보세요! ✨';
-      inner.appendChild(hint);
-    }
-    slide.elements.forEach(function (e) { inner.appendChild(buildElem(e, true)); });
-    updateIndicator();
-    updateScales();
-  }
-
-  function updateScales() {
-    var vp = $('#canvas-viewport');
-    var w = vp ? vp.clientWidth : 0;
-    var inner = $('#slide-inner');
-    if (w > 0 && inner) inner.style.transform = 'scale(' + (w / W) + ')';
-    $$('.thumb-frame').forEach(function (fr) {
-      var tw = fr.clientWidth; var ti = fr.querySelector('.thumb-inner');
-      if (tw > 0 && ti) ti.style.transform = 'scale(' + (tw / W) + ')';
-    });
-    if (showState.active) fitPresent();
-  }
-
-  function renderThumbs() {
-    var wrap = $('#thumbs'); if (!wrap) return;
-    wrap.innerHTML = '';
-    state.slides.forEach(function (sl, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'thumb' + (i === state.current ? ' active' : '');
-      b.dataset.i = String(i);
-      b.setAttribute('aria-label', (i + 1) + '장 슬라이드' + (i === state.current ? ' (지금 보고 있음)' : ''));
-      b.setAttribute('aria-pressed', i === state.current ? 'true' : 'false');
-      var fr = document.createElement('div'); fr.className = 'thumb-frame';
-      var ti = document.createElement('div'); ti.className = 'thumb-inner';
-      ti.style.background = bgById(sl.bg).css;
-      sl.elements.forEach(function (e) { ti.appendChild(buildElem(e, false)); });
-      fr.appendChild(ti); b.appendChild(fr);
-      var num = document.createElement('span'); num.className = 'thumb-num'; num.textContent = (i + 1) + '장';
-      b.appendChild(num);
-      b.addEventListener('click', function () { gotoSlide(i); });
-      wrap.appendChild(b);
-    });
-    updateScales();
-  }
-
-  function updateIndicator() {
-    var el = $('#slide-indicator');
-    if (el) el.textContent = (state.current + 1) + '장 / ' + state.slides.length + '장';
-  }
-
-  function updateSwatches() {
-    var id = curSlide().bg;
-    $$('#swatches .swatch').forEach(function (b) { b.classList.toggle('active', b.dataset.bg === id); });
-  }
-
-  function updateToolStates(elm) {
-    var textElm = (elm && elm.type === 'text') ? elm : null;
-    var bb = $('#bold-btn'); if (bb) bb.classList.toggle('active', !!(textElm && textElm.bold));
-    $$('#text-colors .color-dot, #insp-colors .color-dot').forEach(function (d) {
-      d.classList.toggle('active', !!(textElm && d.dataset.color === textElm.color));
-    });
-  }
-
-  function renderInspector() {
-    var elm = selectedElm();
-    var empty = $('#insp-empty'), tx = $('#insp-text'), st = $('#insp-sticker');
-    if (!elm) {
-      empty.classList.remove('hidden'); tx.classList.add('hidden'); st.classList.add('hidden');
-    } else if (elm.type === 'text') {
-      empty.classList.add('hidden'); tx.classList.remove('hidden'); st.classList.add('hidden');
-      var inp = $('#text-input');
-      if (inp && document.activeElement !== inp) inp.value = elm.text;
-      $('#text-size-val').textContent = String(elm.size);
-    } else {
-      empty.classList.add('hidden'); tx.classList.add('hidden'); st.classList.remove('hidden');
-      $('#sticker-preview').innerHTML = STICKERS[elm.kind].svg;
-      $('#sticker-name').textContent = STICKERS[elm.kind].name;
-      $('#sticker-size-val').textContent = String(elm.size);
-    }
-    var del = $('#delete-btn'); if (del) del.disabled = !elm;
-    updateToolStates(elm);
-  }
-
-  function renderMissions(popKeys) {
-    var done = 0;
-    $$('#mission-steps .mission').forEach(function (chip) {
-      var k = chip.dataset.m; var on = !!state.missions[k];
-      if (on) done++;
-      chip.classList.toggle('done', on);
-      chip.classList.toggle('pop', !!(popKeys && popKeys.indexOf(k) >= 0));
-      chip.querySelector('.m-ic').textContent = on ? '✓' : String(MISSION_ORDER.indexOf(k) + 1);
-    });
-    var cnt = $('#mission-count'); if (cnt) cnt.textContent = done + ' / 4';
-    var m = $('#missions'); if (m) m.classList.toggle('all-done', done === 4);
-    if (popKeys && popKeys.length) {
-      setTimeout(function () {
-        $$('#mission-steps .mission.pop').forEach(function (c) { c.classList.remove('pop'); });
-      }, 650);
-    }
-  }
-
-  function computeConditions() {
-    var anySticker = false, anyTitle = false;
-    state.slides.forEach(function (s) {
-      s.elements.forEach(function (e) {
-        if (e.type === 'sticker') anySticker = true;
-        if (e.type === 'text' && /채안/.test(e.text || '')) anyTitle = true;
-      });
-    });
-    return { sticker: anySticker, title: anyTitle };
-  }
-
-  var MISSION_LABELS = { bg: '배경 바꾸기', title: '내 이름 제목 쓰기', sticker: '스티커 붙이기', show: '슬라이드 쇼' };
-  function checkMissions(pending) {
-    var before = { bg: state.missions.bg, title: state.missions.title, sticker: state.missions.sticker, show: state.missions.show };
-    if (pending) {
-      Object.keys(pending).forEach(function (k) { if (pending[k]) state.missions[k] = true; });
-    }
-    var cond = computeConditions();
-    if (cond.sticker) state.missions.sticker = true;
-    if (cond.title) state.missions.title = true;
-    var changed = MISSION_ORDER.filter(function (k) { return !before[k] && state.missions[k]; });
-    if (changed.length) {
-      renderMissions(changed);
-      Snd.ding();
-      var chip = document.querySelector('.mission[data-m="' + changed[0] + '"]');
-      if (chip) Confetti.burstFromEl(chip, 16);
-      var doneCount = MISSION_ORDER.filter(function (k) { return state.missions[k]; }).length;
-      if (doneCount === 4 && !state.allDone) {
-        state.allDone = true;
-        toast('모든 미션 완성! 발표 천재 채안이 🎉', 2800);
-        Confetti.rain(2800);
-        Snd.fanfare();
-        setTimeout(function () { Snd.applause(); }, 350);
-      } else {
-        toast('미션 성공! ' + MISSION_LABELS[changed[0]] + ' ⭐', 1800);
-      }
-      save();
-    } else {
-      renderMissions([]);
-    }
-  }
-
-  /* ───────────────────────── 동작 ───────────────────────── */
-  function selectElem(id) {
-    selectedId = id;
-    $$('#slide-inner .elem').forEach(function (n) { n.classList.toggle('selected', n.dataset.id === id); });
-    renderInspector();
-  }
-  function deselect() { selectElem(null); }
-
-  function gotoSlide(i) {
-    if (i < 0 || i >= state.slides.length) return;
-    if (i === state.current && !selectedId) { /* still refresh */ }
-    state.current = i; selectedId = null;
-    renderSlide(); renderThumbs(); renderInspector(); updateSwatches(); save();
-    Snd.click();
-  }
-
-  function addSlide() {
-    if (state.slides.length >= 8) { toast('슬라이드는 8장까지 만들 수 있어요! 😊', 1800); return; }
-    var bgId = NEW_SLIDE_BGS[(state.slides.length + 1) % NEW_SLIDE_BGS.length];
-    state.slides.push({ id: newId(), bg: bgId, elements: [] });
-    state.current = state.slides.length - 1; selectedId = null;
-    renderSlide(); renderThumbs(); renderInspector(); updateSwatches(); save();
-    Snd.pop();
-    var wrap = $('#thumbs'); if (wrap) wrap.scrollTop = wrap.scrollHeight;
-  }
-
-  function addText() {
-    var slide = curSlide();
-    var n = slide.elements.length;
-    var elm = {
-      id: newId(), type: 'text', text: '여기에 글자를 써 보세요!',
-      x: clamp(110 + (n % 3) * 34, 0, W - 260), y: clamp(92 + (n % 3) * 48, 0, H - 80),
-      size: 44, bold: false, color: TEXT_COLORS[0]
-    };
-    slide.elements.push(elm);
-    selectedId = elm.id;
-    renderSlide(); renderThumbs(); renderInspector(); save(); Snd.pop();
-    var inp = $('#text-input');
-    if (inp) { inp.focus(); try { inp.select(); } catch (e) {} }
-  }
-
-  function addSticker(kind) {
-    if (!STICKERS[kind]) return;
-    var slide = curSlide();
-    var n = slide.elements.length;
-    var size = 120;
-    var elm = {
-      id: newId(), type: 'sticker', kind: kind,
-      x: clamp(480 - size / 2 + ((n % 4) - 1.5) * 70, 10, W - size - 10),
-      y: clamp(270 - size / 2 + ((Math.floor(n / 4) % 3) - 1) * 54, 10, H - size - 10),
-      size: size
-    };
-    slide.elements.push(elm);
-    selectedId = elm.id;
-    renderSlide(); renderThumbs(); renderInspector(); save();
-    Snd.pop();
-    checkMissions();
-  }
-
-  function setBackground(id) {
-    var slide = curSlide();
-    var prev = slide.bg;
-    if (bgById(id).id === prev && state.missions.bg) { Snd.click(); return; }
-    slide.bg = bgById(id).id;
-    var changed = prev !== slide.bg;
-    renderSlide(); renderThumbs(); updateSwatches();
-    if (changed) Snd.pop(); else Snd.click();
-    save();
-    checkMissions(changed ? { bg: true } : null);
-  }
-
-  function requireText() {
-    var elm = selectedElm();
-    if (!elm || elm.type !== 'text') { toast('먼저 도화지의 글자를 눌러 선택해 주세요! 👆', 1600); return null; }
-    return elm;
-  }
-  function changeTextSize(delta) {
-    var elm = requireText(); if (!elm) return;
-    elm.size = clamp(elm.size + delta, 24, 96);
-    var node = $('#slide-inner .elem[data-id="' + elm.id + '"]');
-    if (node) node.style.fontSize = elm.size + 'px';
-    $('#text-size-val').textContent = String(elm.size);
-    save(); renderThumbs(); Snd.click();
-  }
-  function toggleBold() {
-    var elm = requireText(); if (!elm) return;
-    elm.bold = !elm.bold;
-    var node = $('#slide-inner .elem[data-id="' + elm.id + '"]');
-    if (node) node.classList.toggle('bold', elm.bold);
-    updateToolStates(elm); save(); renderThumbs(); Snd.click();
-  }
-  function setTextColor(color) {
-    var elm = requireText(); if (!elm) return;
-    if (TEXT_COLORS.indexOf(color) < 0) return;
-    elm.color = color;
-    var node = $('#slide-inner .elem[data-id="' + elm.id + '"]');
-    if (node) node.style.color = color;
-    updateToolStates(elm); save(); renderThumbs(); Snd.pop();
-  }
-  function changeStickerSize(delta) {
-    var elm = selectedElm();
-    if (!elm || elm.type !== 'sticker') return;
-    elm.size = clamp(elm.size + delta, 60, 240);
-    elm.x = clamp(elm.x, 0, Math.max(0, W - elm.size));
-    elm.y = clamp(elm.y, 0, Math.max(0, H - elm.size));
-    var node = $('#slide-inner .elem[data-id="' + elm.id + '"]');
-    if (node) {
-      node.style.width = elm.size + 'px'; node.style.height = elm.size + 'px';
-      node.style.left = elm.x + 'px'; node.style.top = elm.y + 'px';
-    }
-    $('#sticker-size-val').textContent = String(elm.size);
-    save(); renderThumbs(); Snd.click();
-  }
-  function deleteSelected() {
-    if (!selectedId) return;
-    var slide = curSlide();
-    var idx = -1;
-    for (var i = 0; i < slide.elements.length; i++) if (slide.elements[i].id === selectedId) { idx = i; break; }
-    if (idx < 0) { selectedId = null; renderInspector(); return; }
-    slide.elements.splice(idx, 1);
-    selectedId = null;
-    renderSlide(); renderThumbs(); renderInspector(); save(); Snd.click();
-    checkMissions();
-  }
-
-  /* ───────────────────────── 슬라이드 쇼 ───────────────────────── */
-  function openShow() {
-    if (!state.slides.length) return;
-    checkMissions({ show: true });
-    showState.active = true; showState.index = 0; showState.celebrated = false;
-    var ov = $('#show-overlay');
-    ov.classList.add('open');
-    ov.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('showing');
-    renderShow();
-    Snd.pop();
-    requestFs();
-    try { $('#show-exit').focus({ preventScroll: true }); } catch (e) {}
-  }
-  function requestFs() {
-    try {
-      // 문서 전체를 전체 화면으로: 색종이·토스트가 발표 화면 위에 그대로 보이도록
-      var el = document.documentElement;
-      if (el.requestFullscreen && !document.fullscreenElement) {
-        var p = el.requestFullscreen();
-        if (p && p.catch) p.catch(function () {});
-      }
-    } catch (e) {}
-  }
-  function closeShow() {
-    if (!showState.active) return;
-    showState.active = false;
-    var ov = $('#show-overlay');
-    ov.classList.remove('open');
-    ov.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('showing');
-    try {
-      if (document.fullscreenElement && document.exitFullscreen) {
-        var p = document.exitFullscreen();
-        if (p && p.catch) p.catch(function () {});
-      }
-    } catch (e) {}
-    Snd.click();
-    try { $('#canvas-viewport').focus({ preventScroll: true }); } catch (e) {}
-  }
-  function fitPresent() {
-    var vp = $('#present-viewport');
-    if (!vp) return;
-    var k = Math.min((vp.clientWidth - 28) / W, (vp.clientHeight - 20) / H, 1.6);
-    if (!(k > 0.1)) k = 0.1;
-    $('#present-inner').style.transform = 'scale(' + k + ')';
-  }
-  function renderShow() {
-    var slide = state.slides[showState.index];
-    var inner = $('#present-inner');
-    inner.style.background = bgById(slide.bg).css;
-    inner.innerHTML = '';
-    slide.elements.forEach(function (e) { inner.appendChild(buildElem(e, false)); });
-    if (!slide.elements.length) {
-      var p = document.createElement('div'); p.className = 'present-empty'; p.textContent = '✨ 빈 슬라이드 ✨';
-      inner.appendChild(p);
-    }
-    var total = state.slides.length;
-    $('#show-counter').textContent = (showState.index + 1) + ' / ' + total;
-    var dots = $('#show-dots'); dots.innerHTML = '';
-    for (var i = 0; i < total; i++) {
-      var d = document.createElement('span'); d.className = 'show-dot' + (i === showState.index ? ' on' : '');
-      dots.appendChild(d);
-    }
-    $('#show-prev').disabled = showState.index === 0;
-    var last = showState.index === total - 1;
-    $('#show-next').textContent = last ? '🎉 끝내기' : '다음 ▶';
-    $('#show-finale').classList.toggle('show', last);
-    fitPresent();
-    if (last && !showState.celebrated) {
-      showState.celebrated = true;
-      Confetti.rain(2600);
-      Snd.fanfare();
-      setTimeout(function () { Snd.applause(); }, 320);
-    }
-  }
-  function advanceShow() {
-    if (!showState.active) return;
-    if (showState.index < state.slides.length - 1) {
-      showState.index++;
-      renderShow(); Snd.pop();
-    } else {
-      closeShow();
-    }
-  }
-  function prevShow() {
-    if (!showState.active) return;
-    if (showState.index > 0) { showState.index--; renderShow(); Snd.click(); }
-  }
-
-  /* ───────────────────────── 퀴즈 ───────────────────────── */
-  var quiz = { i: 0, score: 0, locked: false, correct: false, results: [], done: false, started: false };
-
-  function bestQuizScore() {
-    try { return parseInt(localStorage.getItem(LS_QUIZ) || '0', 10) || 0; } catch (e) { return 0; }
-  }
-  function updateScore() {
-    var s = $('#quiz-score'); if (s) s.textContent = String(quiz.score);
-    var b = $('#quiz-best');
-    if (b) { var best = bestQuizScore(); b.textContent = best > 0 ? '최고 ⭐ ' + best + ' / ' + QUIZ.length : ''; }
-  }
-  function renderQuizProgress() {
-    var box = $('#quiz-progress'); if (!box) return;
-    box.innerHTML = '';
-    for (var i = 0; i < QUIZ.length; i++) {
-      var d = document.createElement('span');
-      var cls = 'qdot';
-      if (i < quiz.results.length) cls += quiz.results[i] ? ' done' : ' wrong';
-      else if (i === quiz.i && !quiz.done) cls += ' now';
-      d.className = cls;
-      d.textContent = (i < quiz.results.length) ? (quiz.results[i] ? '✓' : '✕') : String(i + 1);
-      box.appendChild(d);
-    }
-  }
-  function startQuiz() {
-    quiz = { i: 0, score: 0, locked: false, correct: false, results: [], done: false, started: true };
-    $('#quiz-result').classList.add('hidden');
-    $('#quiz-card').classList.remove('hidden');
-    renderQuestion(); updateScore();
-  }
-  function renderQuestion() {
-    var q = QUIZ[quiz.i];
-    $('#q-num').textContent = '문제 ' + (quiz.i + 1) + ' / ' + QUIZ.length;
-    $('#q-text').innerHTML = q.text;
-    var fb = $('#q-feedback'); fb.textContent = ''; fb.className = 'q-feedback';
-    $('#q-praise').textContent = '';
-    var next = $('#q-next');
-    next.classList.add('hidden');
-    next.textContent = quiz.i === QUIZ.length - 1 ? '🎉 결과 보기' : '다음 문제 ▶';
-    var box = $('#choices'); box.innerHTML = '';
-    q.options.forEach(function (op, k) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'choice'; b.dataset.k = String(k); b.dataset.icon = op.icon;
-      b.setAttribute('aria-label', op.label);
-      b.innerHTML = ICN[op.icon] || '';
-      b.addEventListener('click', function () { answerChoice(k, b); });
-      box.appendChild(b);
-    });
-    renderQuizProgress();
-    updateScore();
-  }
-  function addBadge(btn, ok) {
-    var s = document.createElement('span');
-    s.className = 'choice-badge ' + (ok ? 'ok' : 'no');
-    s.textContent = ok ? '✓' : '✕';
-    btn.appendChild(s);
-  }
-  function answerChoice(k, btn) {
-    if (quiz.locked) return;
-    var q = QUIZ[quiz.i];
-    var all = $$('#choices .choice');
-    quiz.locked = true;
-    var next = $('#q-next');
-    if (k === q.answer) {
-      quiz.correct = true; quiz.score++;
-      quiz.results.push(true);
-      btn.classList.add('correct'); addBadge(btn, true);
-      all.forEach(function (c, idx) { if (idx !== k) { c.classList.add('dim'); c.disabled = true; } });
-      var praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
-      $('#q-praise').textContent = praise;
-      var fb = $('#q-feedback'); fb.innerHTML = '💡 ' + q.explain; fb.className = 'q-feedback show ok';
-      Confetti.burstFromEl(btn, 40);
-      Snd.ding(); Snd.pop();
-    } else {
-      quiz.correct = false;
-      quiz.results.push(false);
-      btn.classList.add('wrong'); addBadge(btn, false); btn.disabled = true;
-      all.forEach(function (c, idx) {
-        if (idx === q.answer) { c.classList.add('correct'); addBadge(c, true); }
-        else if (idx !== k) { c.classList.add('dim'); c.disabled = true; }
-      });
-      var card = $('#quiz-card');
-      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
-      var fb2 = $('#q-feedback');
-      fb2.innerHTML = '아쉬워요! 정답은 <b>' + q.options[q.answer].label + '</b> 이에요. 💡 ' + q.explain;
-      fb2.className = 'q-feedback show bad';
-      $('#q-praise').textContent = '';
-      Snd.wrong();
-    }
-    all.forEach(function (c) { c.disabled = true; });
-    renderQuizProgress();
-    updateScore();
-    next.classList.remove('hidden');
-    try { next.focus({ preventScroll: true }); } catch (e) {}
-  }
-  function nextQuestion() {
-    if (!quiz.locked) return;
-    if (quiz.i < QUIZ.length - 1) {
-      quiz.i++; quiz.locked = false; quiz.correct = false;
-      renderQuestion(); Snd.click();
-    } else {
-      finishQuiz();
-    }
-  }
-  function finishQuiz() {
-    quiz.done = true;
-    var best = bestQuizScore();
-    var isBest = quiz.score > best;
-    if (isBest) { best = quiz.score; }
-    try { localStorage.setItem(LS_QUIZ, String(best)); } catch (e) {}
-    $('#quiz-card').classList.add('hidden');
-    var res = $('#quiz-result'); res.classList.remove('hidden');
-    $('#res-score').textContent = String(quiz.score);
-    var stars = '';
-    for (var i = 0; i < QUIZ.length; i++) stars += i < quiz.score ? '★' : '☆';
-    $('#res-stars').textContent = stars;
-    $('#res-medal').textContent = quiz.score === 8 ? '🏆' : quiz.score >= 6 ? '🥇' : quiz.score >= 4 ? '🥈' : '🌱';
-    $('#res-msg').textContent = quiz.score === 8 ? '완벽해! 아이콘 박사 채안이! 🏆'
-      : quiz.score >= 6 ? '정말 잘했어! 보물 박사님 🥇'
-      : quiz.score >= 4 ? '멋져! 한 번 더 하면 만점! 🥈'
-      : '좋아! 다시 하면 더 잘할 수 있어 🌱';
-    $('#res-best').textContent = '최고 점수 ' + best + ' / ' + QUIZ.length + (isBest ? ' · 새 기록! 🎉' : '');
-    renderQuizProgress(); updateScore();
-    Confetti.rain(2800);
-    Snd.fanfare();
-    setTimeout(function () { Snd.applause(); }, 320);
-  }
-
-  /* ───────────────────────── 초기화·이벤트 ───────────────────────── */
-  function buildStaticUI() {
-    // 배경 스와치
-    var sw = $('#swatches');
-    BACKGROUNDS.forEach(function (b) {
-      var btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'swatch'; btn.dataset.bg = b.id;
-      btn.style.background = b.sw; btn.title = b.name;
-      btn.setAttribute('aria-label', '배경: ' + b.name);
-      btn.addEventListener('click', function () { setBackground(b.id); });
-      sw.appendChild(btn);
-    });
-    // 글자 색 점 (리본 + 패널)
-    ['#text-colors', '#insp-colors'].forEach(function (sel) {
-      var box = $(sel); if (!box) return;
-      TEXT_COLORS.forEach(function (c) {
-        var d = document.createElement('button');
-        d.type = 'button'; d.className = 'color-dot' + (c === '#FFFFFF' ? ' white' : '');
-        d.dataset.color = c; d.style.background = c;
-        d.setAttribute('aria-label', '글자 색 ' + c);
-        d.addEventListener('click', function () { setTextColor(c); });
-        box.appendChild(d);
-      });
-    });
-    // 스티커 버튼
-    var st = $('#stickers');
-    STICKER_KEYS.forEach(function (k) {
-      var btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'sticker-btn'; btn.dataset.kind = k;
-      btn.title = STICKERS[k].name; btn.setAttribute('aria-label', STICKERS[k].name + ' 스티커 넣기');
-      btn.innerHTML = STICKERS[k].svg;
-      btn.addEventListener('click', function () { addSticker(k); });
-      st.appendChild(btn);
-    });
-  }
-
-  function bindEvents() {
-    // 효과음 토글
-    $('#sound-btn').addEventListener('click', function () { Snd.toggle(); });
-    window.addEventListener('pointerdown', function () { Snd.unlock(); }, { once: true, passive: true });
-
-    // 탭
-    $$('.tab').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var t = btn.dataset.tab; if (t === activeTab) return;
-        activeTab = t; Snd.click();
-        $$('.tab').forEach(function (b) {
-          var on = b.dataset.tab === t;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        $('#tab-studio').classList.toggle('hidden', t !== 'studio');
-        $('#tab-quiz').classList.toggle('hidden', t !== 'quiz');
-        if (t === 'studio') {
-          requestAnimationFrame(function () { updateScales(); renderThumbs(); });
-        } else if (!quiz.started) {
-          startQuiz();
-        }
-      });
-    });
-
-    // 리본
-    $('#add-text').addEventListener('click', addText);
-    $('#font-dec').addEventListener('click', function () { changeTextSize(-8); });
-    $('#font-inc').addEventListener('click', function () { changeTextSize(8); });
-    $('#bold-btn').addEventListener('click', toggleBold);
-    $('#add-slide').addEventListener('click', addSlide);
-    $('#show-btn').addEventListener('click', openShow);
-    $('#delete-btn').addEventListener('click', deleteSelected);
-
-    // 선택한 것 패널
-    $('#text-input').addEventListener('input', function () {
-      var elm = selectedElm();
-      if (!elm || elm.type !== 'text') return;
-      var t = this.value.slice(0, 40);
-      elm.text = t;
-      var node = $('#slide-inner .elem[data-id="' + elm.id + '"]');
-      if (node) node.textContent = t;
-      checkMissions(); save(); renderThumbs();
-    });
-    $$('.insp-body [data-act]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var act = b.dataset.act;
-        if (act === 'dec') changeTextSize(-8);
-        else if (act === 'inc') changeTextSize(8);
-        else if (act === 's-dec') changeStickerSize(-20);
-        else if (act === 's-inc') changeStickerSize(20);
-        else if (act === 'delete') deleteSelected();
-      });
-    });
-
-    // 도화지 빈 곳 클릭 → 선택 해제
-    $('#canvas-viewport').addEventListener('pointerdown', function (e) {
-      if (e.target === e.currentTarget || e.target.id === 'slide-inner') deselect();
-    });
-
-    // 슬라이드 쇼 버튼
-    $('#show-exit').addEventListener('click', closeShow);
-    $('#show-prev').addEventListener('click', function (e) { e.stopPropagation(); prevShow(); });
-    $('#show-next').addEventListener('click', function (e) { e.stopPropagation(); advanceShow(); });
-    $('#present-viewport').addEventListener('click', function () { advanceShow(); });
-
-    // 퀴즈
-    $('#q-next').addEventListener('click', nextQuestion);
-    $('#quiz-retry').addEventListener('click', function () { startQuiz(); Snd.pop(); });
-    $('#quiz-go-studio').addEventListener('click', function () { $('#tab-btn-studio').click(); });
-
-    // 키보드
-    window.addEventListener('keydown', function (e) {
-      if (showState.active) {
-        if (e.key === 'Escape') { e.preventDefault(); closeShow(); }
-        else if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') { e.preventDefault(); advanceShow(); }
-        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevShow(); }
-        return;
-      }
-      if (e.key === 'F5' && activeTab === 'studio') { e.preventDefault(); openShow(); return; }
-      var target = e.target || {};
-      var tag = (target.tagName || '').toLowerCase();
-      if (target.isContentEditable || tag === 'input' || tag === 'textarea') return;
-      if (activeTab === 'studio') {
-        if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId) { e.preventDefault(); deleteSelected(); }
-        else if (e.key === 'Escape' && selectedId) { deselect(); }
-      }
-    });
-
-    // 리사이즈
-    window.addEventListener('resize', function () { updateScales(); });
-    if (window.ResizeObserver) {
-      try { new ResizeObserver(function () { updateScales(); }).observe($('#canvas-viewport')); } catch (e) {}
-    }
-  }
-
-  function init() {
-    buildStaticUI();
-    bindEvents();
-    renderSlide(); renderThumbs(); renderInspector(); renderMissions([]); updateSwatches(); updateIndicator();
-    syncSoundBtn();
-    startQuiz();
-    updateScales();
-    requestAnimationFrame(updateScales);
-  }
-
-  // 테스트용 훅 (화면에 보이지 않음)
-  window.__chaeanPpt = {
-    getState: function () { return JSON.parse(JSON.stringify(state)); },
-    getSelectedId: function () { return selectedId; },
-    getQuiz: function () { return { index: quiz.i, score: quiz.score, done: quiz.done, results: quiz.results.slice() }; },
-    openShow: openShow, closeShow: closeShow, advanceShow: advanceShow, prevShow: prevShow
-  };
-
-  init();
-})();
 </script>
 </body>
 </html>

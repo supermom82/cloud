@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#FFE58F"/>
+      <stop offset="0.55" stop-color="#FFC765"/>
+      <stop offset="1" stop-color="#FFA94D"/>
+    </linearGradient>
+    <linearGradient id="paperLine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF6"/>
+      <stop offset="1" stop-color="#FFF3DC"/>
+    </linearGradient>
+    <linearGradient id="keyOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB347"/>
+      <stop offset="1" stop-color="#FF7E1F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 배경 -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="240" r="212" fill="#FFFFFF" opacity=".22"/>
+  <circle cx="84" cy="86" r="26" fill="#FFFFFF" opacity=".35"/>
+  <circle cx="438" cy="118" r="16" fill="#FFFFFF" opacity=".35"/>
+
+  <!-- 신문 종이 -->
+  <g transform="rotate(-5 256 190)">
+    <rect x="128" y="56" width="256" height="246" rx="26" fill="url(#paperLine)" stroke="#F0D49A" stroke-width="5"/>
+    <!-- 머리 기사 띠 -->
+    <rect x="152" y="80" width="120" height="24" rx="12" fill="#FF8A3A"/>
+    <rect x="282" y="86" width="76" height="12" rx="6" fill="#EBD5AC"/>
+    <!-- 제목 굵은 줄 -->
+    <rect x="152" y="122" width="208" height="17" rx="8.5" fill="#C9AE84"/>
+    <rect x="152" y="149" width="164" height="17" rx="8.5" fill="#C9AE84"/>
+    <!-- 사진 칸 -->
+    <rect x="274" y="184" width="86" height="72" rx="14" fill="#FFE6B5"/>
+    <circle cx="338" cy="204" r="12" fill="#FF9A2E"/>
+    <path d="M280 250 L308 216 L330 240 L342 228 L352 248 Z" fill="#F2B85E"/>
+    <!-- 본문 줄 -->
+    <rect x="152" y="186" width="104" height="11" rx="5.5" fill="#DDC8A1"/>
+    <rect x="152" y="208" width="96" height="11" rx="5.5" fill="#DDC8A1"/>
+    <rect x="152" y="230" width="108" height="11" rx="5.5" fill="#DDC8A1"/>
+    <rect x="152" y="252" width="80" height="11" rx="5.5" fill="#DDC8A1"/>
+    <rect x="152" y="276" width="196" height="10" rx="5" fill="#E9D8B8"/>
+  </g>
+
+  <!-- 반짝이 -->
+  <path d="M404 170 l7 19 19 7 -19 7 -7 19 -7 -19 -19 -7 19 -7 z" fill="#FFFFFF" opacity=".95"/>
+  <path d="M118 142 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 z" fill="#FFFFFF" opacity=".9"/>
+
+  <!-- 키보드 -->
+  <g>
+    <rect x="46" y="300" width="420" height="162" rx="36" fill="#FFFDF6" stroke="#F3C87C" stroke-width="6"/>
+    <rect x="46" y="440" width="420" height="22" rx="11" fill="#F6D9A2" opacity=".55"/>
+
+    <!-- 윗줄 키 -->
+    <rect x="70" y="326" width="42" height="36" rx="10" fill="#FFD8E4"/>
+    <rect x="120" y="326" width="42" height="36" rx="10" fill="#FFE7C7"/>
+    <rect x="170" y="326" width="42" height="36" rx="10" fill="#FFF5C2"/>
+    <rect x="220" y="326" width="42" height="36" rx="10" fill="#D8F0CE"/>
+    <rect x="270" y="326" width="42" height="36" rx="10" fill="#CEE6FF"/>
+    <rect x="320" y="326" width="42" height="36" rx="10" fill="#DEDFFF"/>
+    <rect x="370" y="326" width="42" height="36" rx="10" fill="#EBD8FF"/>
+    <rect x="420" y="326" width="26" height="36" rx="10" fill="#FCD7EE" transform="translate(-8 0)"/>
+
+    <!-- 아랫줄 키 : 반짝이는 오렌지 키 -->
+    <rect x="70" y="372" width="56" height="36" rx="10" fill="#FFEAD0"/>
+    <rect x="134" y="372" width="56" height="36" rx="10" fill="#FFF5C2"/>
+    <rect x="198" y="372" width="56" height="36" rx="10" fill="url(#keyOrange)"/>
+    <path d="M226 380 l4.5 9.5 10.5 1.6 -7.6 7.4 1.8 10.4 -9.2 -4.9 -9.2 4.9 1.8 -10.4 -7.6 -7.4 10.5 -1.6 z" fill="#FFFFFF"/>
+    <rect x="262" y="372" width="56" height="36" rx="10" fill="#CEE6FF"/>
+    <rect x="326" y="372" width="56" height="36" rx="10" fill="#EBD8FF"/>
+    <rect x="390" y="372" width="56" height="36" rx="10" fill="#FCD7EE"/>
+  </g>
+</svg>

@@ -1443,6 +1443,12 @@ function bindEvents() {
     if (e.target.closest && e.target.closest('#done-restart')) return;
     if (!app.finished && !modalOpen) focusInput();
   });
+  // 가상 키보드·안내 영역을 눌러도 다시 따라 치는 자리로 포커스를 돌려놓음
+  var kbwrap = document.querySelector('.kbwrap');
+  if (kbwrap) {
+    kbwrap.addEventListener('mousedown', function (e) { e.preventDefault(); if (!app.finished && !modalOpen) focusInput(); });
+    kbwrap.addEventListener('click', function () { if (!app.finished && !modalOpen) focusInput(); });
+  }
 
   // 숨은 입력창 — 한글 IME 조합 이벤트
   els.input.addEventListener('compositionstart', function () { if (app.ignore) return; app.composingEvt = true; });

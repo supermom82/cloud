@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="새아의 완벽한 하루!" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="manifest" href="manifest.webmanifest?v=20261228f" />
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261228f" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261228f" />
+<link rel="manifest" href="manifest.webmanifest?v=20261229a" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261229a" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261229a" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -266,6 +266,43 @@
     .day.just-done .circle, .check.tick, .task.shake, .spark { animation: none; }
     .share-toast { transition: none; }
   }
+
+  /* ── 1월 방학용: 🌞 오전 / 🌙 오후 4줄 분리 레이아웃 ── */
+  #app { gap: 8px; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .top { min-height: 42px; }
+  .brand-ico { width: 40px; height: 40px; }
+  .cal-card { padding: 8px 12px 6px; }
+  .cal-head { margin-bottom: 2px; }
+  .nav-btn { width: 28px; height: 28px; }
+  #month-label { font-size: 19px; }
+  .wd { padding: 0 0 2px; }
+  .day, .day-slot { height: 44px; }
+  .day .circle { width: 36px; height: 36px; }
+  .day.done .circle { width: 41px; height: 41px; }
+  .day .disc { font-size: 14px; }
+  .day-bar { min-height: 24px; }
+
+  .list-card { padding: 8px 8px 8px; }
+  .parts { display: flex; flex-direction: column; }
+  .part + .part { margin-top: 6px; padding-top: 6px; border-top: 1.5px dashed var(--line); }
+  .sec-head { display: flex; align-items: center; gap: 8px; padding: 0 3px 4px; }
+  .sec-name {
+    flex: none; display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--jua); font-weight: 400; font-size: 14px; line-height: 1.2; letter-spacing: .01em;
+    color: var(--accent-d); background: var(--accent-t); border-radius: 999px; padding: 2px 10px 3px 8px;
+  }
+  .sec-ico { font-size: 13px; line-height: 1; }
+  .sec-line {
+    flex: 1 1 auto; height: 3px;
+    background-image: radial-gradient(circle, var(--accent-m) 1.2px, transparent 1.4px);
+    background-size: 7px 3px; background-repeat: repeat-x; background-position: left center;
+  }
+  .task-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .task { height: 34px; }
+  .check { width: 23px; height: 23px; }
+  .task input { height: 30px; }
+  .share-btn { height: 38px; }
+  .hint { margin: 0 0 2px; }
 </style>
 </head>
 <body>
@@ -329,7 +366,32 @@
   </div>
 
   <section class="card list-card" aria-label="체크리스트">
-    <ol id="tasks" class="tasks"></ol>
+    <div id="tasks" class="parts">
+      <div class="part part-am" role="group" aria-label="🌞 오전 할 일">
+        <div class="sec-head">
+          <span class="sec-name"><span class="sec-ico" aria-hidden="true">🌞</span>오전</span>
+          <span class="sec-line" aria-hidden="true"></span>
+        </div>
+        <ol class="task-list">
+          <li class="task" data-i="0"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오전 할 일 1 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오전 할 일 1" aria-label="오전 할 일 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
+          <li class="task" data-i="1"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오전 할 일 2 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오전 할 일 2" aria-label="오전 할 일 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
+          <li class="task" data-i="2"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오전 할 일 3 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오전 할 일 3" aria-label="오전 할 일 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
+          <li class="task" data-i="3"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오전 할 일 4 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오전 할 일 4" aria-label="오전 할 일 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
+        </ol>
+      </div>
+      <div class="part part-pm" role="group" aria-label="🌙 오후 할 일">
+        <div class="sec-head">
+          <span class="sec-name"><span class="sec-ico" aria-hidden="true">🌙</span>오후</span>
+          <span class="sec-line" aria-hidden="true"></span>
+        </div>
+        <ol class="task-list">
+          <li class="task" data-i="4"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오후 할 일 1 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오후 할 일 1" aria-label="오후 할 일 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
+          <li class="task" data-i="5"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오후 할 일 2 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오후 할 일 2" aria-label="오후 할 일 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
+          <li class="task" data-i="6"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오후 할 일 3 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오후 할 일 3" aria-label="오후 할 일 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
+          <li class="task" data-i="7"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오후 할 일 4 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오후 할 일 4" aria-label="오후 할 일 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <div class="share-row">
@@ -348,6 +410,8 @@
 
   var STORAGE_KEY = 'saea_check_v1';
   var TASK_COUNT = 8;
+  var PART_SIZE = 4;
+  var JAN_DEFAULTS = {"1": ["컴활", "영어뉴스", "", "", "산책하기", "도서관", "", ""], "2": ["한국사", "", "", "", "산책하기", "도서관", "", ""], "3": ["한국사", "", "", "", "산책하기", "도서관", "", ""], "4": ["컴활", "영어뉴스", "", "", "산책하기", "도서관", "", ""], "5": ["컴활", "영어뉴스", "", "", "산책하기", "도서관", "", ""]};
   var WD_KO = ['일', '월', '화', '수', '목', '금', '토'];
   var STICKER_SVG = '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF0E2" stroke="#ECA98E" stroke-width="2.5"/><g fill="#FFFDF8" stroke="#DCA98F" stroke-width="3" stroke-linejoin="round"> <circle cx="60" cy="27" r="13"/><circle cx="79.9" cy="34.3" r="13"/><circle cx="90.5" cy="52.6" r="13"/> <circle cx="86.8" cy="73.5" r="13"/><circle cx="70.6" cy="87.1" r="13"/><circle cx="49.4" cy="87.1" r="13"/> <circle cx="33.2" cy="73.5" r="13"/><circle cx="29.5" cy="52.6" r="13"/><circle cx="40.1" cy="34.3" r="13"/> <circle cx="60" cy="58" r="29" stroke="none"/> </g> <g transform="rotate(-28 23 63)"><ellipse cx="23" cy="63" rx="10.5" ry="6.5" fill="#F7B7A0" stroke="#D9967E" stroke-width="2.2"/><ellipse cx="21.5" cy="63" rx="5" ry="2.8" fill="#F28B84"/></g> <g transform="rotate(28 97 63)"><ellipse cx="97" cy="63" rx="10.5" ry="6.5" fill="#F7B7A0" stroke="#D9967E" stroke-width="2.2"/><ellipse cx="98.5" cy="63" rx="5" ry="2.8" fill="#F28B84"/></g> <ellipse cx="60" cy="65" rx="22.5" ry="20.5" fill="#FFDEC8" stroke="#DDA88E" stroke-width="2.6"/> <g fill="#FFFDF8" stroke="#DCA98F" stroke-width="2.6"> <circle cx="51.5" cy="45" r="6.2"/><circle cx="68.5" cy="45" r="6.2"/><circle cx="60" cy="41.5" r="7.5"/> </g> <ellipse cx="50.5" cy="64" rx="3.7" ry="4.6" fill="#4A322A"/><ellipse cx="69.5" cy="64" rx="3.7" ry="4.6" fill="#4A322A"/> <circle cx="51.8" cy="62.2" r="1.35" fill="#FFFFFF"/><circle cx="70.8" cy="62.2" r="1.35" fill="#FFFFFF"/> <circle cx="43" cy="74.5" r="5" fill="#F78E8E" opacity=".72"/><circle cx="77" cy="74.5" r="5" fill="#F78E8E" opacity=".72"/> <path d="M56.4 69.4 Q60 66.2 63.6 69.4 Q61.8 72.4 60 72.6 Q58.2 72.4 56.4 69.4 Z" fill="#D47F7F"/> <path d="M60 72.6 V74.8 M60 74.8 Q56.4 78.8 52.8 76.2 M60 74.8 Q63.6 78.8 67.2 76.2" fill="none" stroke="#8C5A4C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var SHARE_TITLE = '새아의 완벽한 하루!';
@@ -392,6 +456,7 @@
           var v = d.days[k];
           if (!v || typeof v !== 'object') return;
           s.days[k] = { tasks: normTasks(v.tasks), checks: normChecks(v.checks) };
+          if (v.keep === true) s.days[k].keep = true;
         });
       } else if (Array.isArray(d.tasks)) {
         /* 예전(모든 날 공용 할 일) 저장본 → 날짜별로 안전 마이그레이션.
@@ -421,7 +486,7 @@
         var d = state.days[k];
         var noText = !d || !Array.isArray(d.tasks) || !d.tasks.some(function (t) { return t.trim() !== ''; });
         var noCheck = !d || !Array.isArray(d.checks) || !d.checks.some(function (c) { return c === true; });
-        if (noText && noCheck) delete state.days[k];
+        if (noText && noCheck && !(d && d.keep === true)) delete state.days[k];
       });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
@@ -437,20 +502,42 @@
   }
   function ensureDay(key) {
     var d = dayOf(key);
-    if (!d) { d = makeDay(); state.days[key] = d; }
-    return d;
+    if (isSaved(d)) return d;
+    var def = janDefaults(key);
+    var nd = { tasks: def ? def.slice() : emptyTasks(), checks: d ? d.checks.slice() : emptyChecks() };
+    if (def) nd.keep = true;   /* 고정 항목을 직접 지운 날도 빈 상태로 저장해 둔다 */
+    state.days[key] = nd;
+    return nd;
   }
-  function tasksOf(key) { var d = dayOf(key); return d ? d.tasks : EMPTY_TASKS; }
+  /* 2027년 1월(평일) 고정 할 일 — 저장된 적 없거나 비어 있는 날에만 기본으로 보여 준다.
+     요일별 오전·오후 고정 내용은 테마마다 JAN_DEFAULTS(월=1 … 금=5, 8칸: 0~3 오전 · 4~7 오후)로 정한다 */
+  function janDefaults(key) {
+    var p = key.split('-');
+    if (p[0] !== '2027' || p[1] !== '01') return null;
+    var arr = JAN_DEFAULTS[parseYmd(key).getDay()];
+    return arr ? arr.slice() : null;
+  }
+  function hasContent(d) {
+    if (!d) return false;
+    for (var i = 0; i < TASK_COUNT; i++) {
+      if ((d.tasks[i] || '').trim() !== '' || d.checks[i] === true) return true;
+    }
+    return false;
+  }
+  function isSaved(d) { return !!d && (hasContent(d) || d.keep === true); }
+  function tasksOf(key) {
+    var d = dayOf(key);
+    if (isSaved(d)) return d.tasks;
+    return janDefaults(key) || EMPTY_TASKS;
+  }
   function checksOf(key) { var d = dayOf(key); return d ? d.checks : EMPTY_CHECKS; }
   function dayStats(key) {
-    var d = dayOf(key);
+    var t = tasksOf(key), c = checksOf(key);
     var total = 0, done = 0;
-    if (d) {
-      for (var i = 0; i < TASK_COUNT; i++) {
-        if (d.tasks[i].trim() !== '') {
-          total++;
-          if (d.checks[i] === true) done++;
-        }
+    for (var i = 0; i < TASK_COUNT; i++) {
+      if (t[i].trim() !== '') {
+        total++;
+        if (c[i] === true) done++;
       }
     }
     return { total: total, done: done, complete: total > 0 && done === total };
@@ -616,16 +703,7 @@
 
   /* ── 체크리스트 ── */
   function buildTasks() {
-    var html = '';
-    for (var i = 0; i < TASK_COUNT; i++) {
-      var n = i + 1;
-      html += '<li class="task" data-i="' + i + '">'
-        + '<button type="button" class="check" role="checkbox" aria-checked="false" aria-label="할 일 ' + n + ' 체크">'
-        + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button>'
-        + '<input type="text" placeholder="할 일 ' + n + '" aria-label="할 일 ' + n + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" />'
-        + '</li>';
-    }
-    tasksEl.innerHTML = html;
+    /* 🌞 오전 4줄 · 🌙 오후 4줄은 HTML 에 그대로 들어 있다 */
     rows = Array.prototype.slice.call(tasksEl.querySelectorAll('.task'));
     inputs = rows.map(function (li) { return li.querySelector('input'); });
   }
@@ -752,13 +830,23 @@
     var d = parseYmd(selectedDate);
     var dateStr = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD_KO[d.getDay()] + ')';
     var t = tasksOf(selectedDate);
-    var lines = [];
+    var am = [], pm = [];
     for (var i = 0; i < TASK_COUNT; i++) {
       var name = t[i].trim();
-      if (name !== '') lines.push((lines.length + 1) + '. ' + name);
+      if (name === '') continue;
+      if (i < 4) am.push(name); else pm.push(name);
     }
-    if (lines.length === 0) return null;
-    return '[' + SHARE_TITLE + ' · ' + dateStr + '] 오늘의 할 일 ' + SHARE_EMOJI + '\n' + lines.join('\n');
+    if (am.length === 0 && pm.length === 0) return null;
+    var out = ['[' + SHARE_TITLE + ' · ' + dateStr + '] 오늘의 할 일 ' + SHARE_EMOJI];
+    if (am.length) {
+      out.push('[오전]');
+      for (var a = 0; a < am.length; a++) out.push((a + 1) + '. ' + am[a]);
+    }
+    if (pm.length) {
+      out.push('[오후]');
+      for (var b = 0; b < pm.length; b++) out.push((b + 1) + '. ' + pm[b]);
+    }
+    return out.join('\n');
   }
   function legacyCopy(text) {
     try {

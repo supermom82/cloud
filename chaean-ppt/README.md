@@ -67,11 +67,16 @@
 - 도장을 찍으면 카드에 빨간 `완료!` 도장, 전체 진도 바(`도장 n / 8`), `localStorage` 키 `chaean_ppt_google_missions_v1`에 저장.
   8개를 다 모으면 색종이·팡파레와 마스터 배너. 도장 버튼을 다시 누르면 취소됩니다.
 
-### 3. 🧩 아이콘 보물찾기 (12문제)
+### 3. 🧩 아이콘 보물찾기 (30문제 풀 · 10문제 / 전체 30문제)
 
-기존 8문제(굵게 B · 새 슬라이드 · 도형 · 슬라이드 쇼 · 되돌리기 · 저장 · 배경 색 · 텍스트 상자)에
-**사진 · 표 · 가운데 정렬 · 애니메이션** 4문제를 더해 12문제로 보강했습니다. 직접 그린 SVG 아이콘 4개 중 고르기,
-맞히면 색종이·칭찬, 틀리면 정답과 해설. 최고 점수는 `localStorage` 키 `chaean_ppt_quiz_best_v1`.
+Google Slides(구글 프레젠테이션)와 PowerPoint(PPT) 툴바에 실제로 나오는 핵심 아이콘 **30가지**를 직접 그린 인라인 SVG로 익힙니다.
+
+1. 굵게(B) · 2. 기울임(I) · 3. 밑줄(U) · 4. 글자 색 · 5. 형광펜(강조 색) · 6. 글자 크기(A+ / A−) · 7. 왼쪽 정렬 · 8. 가운데 정렬 · 9. 오른쪽 정렬 · 10. 글머리 기호 목록 · 11. 번호 매기기 목록 · 12. 줄 간격 · 13. 텍스트 상자 · 14. 사진·이미지 · 15. 도형 · 16. 선·화살표 · 17. 표 · 18. 채우기 색(페인트통) · 19. 테두리 색(연필) · 20. 테두리 굵기 · 21. 새 슬라이드 추가 · 22. 배경 바꾸기(롤러) · 23. 레이아웃 · 24. 테마(팔레트) · 25. 애니메이션 · 26. 되돌리기(Undo) · 27. 다시 실행(Redo) · 28. 슬라이드 쇼 · 29. 링크(사슬) · 30. 공유하기
+
+- **모드 선택 버튼 2개**: `⚡ 10문제 가볍게`(30개 풀에서 매번 10문제 무작위 출제) · `🏆 전체 30문제 마스터 도전`(30문제 전부 순서를 섞어 출제).
+- 각 문제는 실제 아이콘 SVG 4개 보기(무작위 순서, 정답 1 + 헷갈리기 쉬운 오답 3)로 출제합니다. 맞히면 색종이·칭찬·쉬운 해설, 틀리면 정답 아이콘을 초록으로 강조하고 해설을 보여 줍니다.
+- **`📖 아이콘 도감 보기`** 버튼을 누르면 30가지 아이콘과 이름을 6×5 표로 한눈에 복습할 수 있습니다(버튼·Esc·바깥 클릭으로 닫기).
+- 최고 기록은 모드별로 `localStorage` 키 `chaean_ppt_quiz_best_v2`(`{"m10":10,"m30":27}`)에 따로 저장됩니다.
 
 ## 효과음
 
@@ -80,5 +85,5 @@ Web Audio API로 뿅(팝) · 찰칵(클릭) · 딩 · 팡파레 · 박수 소리
 
 ## 검증용 훅
 
-`window.__chaeanPpt = { getState, getSelectedId, getQuiz, openShow, closeShow, advanceShow, prevShow, getLevel, getGoogle, getHistory, getShowAnims, getAnimations, undo, redo, exportPptx, setLevel, toggleGoogleStamp, isPptxReady }`
+`window.__chaeanPpt = { getState, getSelectedId, getQuiz, getQuizRound, getQuizPool, getQuizIcons, startQuiz, openIconBook, closeIconBook, isIconBookOpen, openShow, closeShow, advanceShow, prevShow, getLevel, getGoogle, getHistory, getShowAnims, getAnimations, undo, redo, exportPptx, setLevel, toggleGoogleStamp, isPptxReady }`
 (화면에는 보이지 않습니다.)

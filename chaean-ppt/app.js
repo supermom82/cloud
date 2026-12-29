@@ -1,7 +1,7 @@
-/* 채안이의 꼬마 PPT 스튜디오 — app.js (v20261229b)
+/* 채안이의 꼬마 PPT 스튜디오 — app.js (v20261229c)
    - 탭1: 내 슬라이드 만들기 (진짜 PPT 기능 + 레벨 1~5 퀘스트)
    - 탭2: 구글 프레젠테이션 실전 미션 (8단계 도장)
-   - 탭3: 아이콘 보물찾기 (12문제)
+   - 탭3: 아이콘 보물찾기 (30문제 풀 · 10문제 가볍게 / 전체 30문제 마스터 도전 + 아이콘 도감)
 */
 (function () {
   'use strict';
@@ -9,7 +9,7 @@
   var W = 960, H = 540;
   var LS_STATE = 'chaean_ppt_state_v1';
   var LS_SOUND = 'chaean_ppt_sound_v1';
-  var LS_QUIZ = 'chaean_ppt_quiz_best_v1';
+  var LS_QUIZ = 'chaean_ppt_quiz_best_v2';
   var LS_GOOGLE = 'chaean_ppt_google_missions_v1';
   var MAX_SLIDES = 10;
   var MAX_UNDO = 30;
@@ -150,73 +150,76 @@
   };
   var STICKER_KEYS = ['chick', 'sheep', 'star', 'heart', 'bubble', 'arrow'];
 
-  /* ── 퀴즈 아이콘 그림 ── */
+  /* ── 퀴즈 아이콘 그림 (30종) ── */
   var ICN = {
-    bold: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="76" text-anchor="middle" font-family="Arial Black, Arial, Noto Sans KR, sans-serif" font-weight="900" font-size="74" fill="#4A3320">B</text></svg>',
-    italic: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="54" y="74" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-weight="700" font-style="italic" font-size="70" fill="#4A3320">I</text></svg>',
+    bold: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="78" text-anchor="middle" font-family="Arial Black, Arial, Noto Sans KR, sans-serif" font-weight="900" font-size="76" fill="#4A3320">B</text></svg>',
+    italic: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="54" y="76" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-weight="700" font-style="italic" font-size="72" fill="#4A3320">I</text></svg>',
     underline: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="60" fill="#4A3320">U</text><rect x="24" y="72" width="52" height="9" rx="4.5" fill="#4A3320"/></svg>',
-    textColor: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="64" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, sans-serif" font-weight="900" font-size="54" fill="#4A3320">가</text><rect x="18" y="76" width="64" height="11" rx="5.5" fill="#FF7A59"/></svg>',
-    newSlide: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="18" width="62" height="46" rx="9" fill="#FFFDF7" stroke="#E3B25B" stroke-width="5"/><rect x="22" y="30" width="28" height="7" rx="3.5" fill="#FFD98A"/><rect x="22" y="43" width="40" height="6" rx="3" fill="#FFE7B8"/><circle cx="72" cy="66" r="20" fill="#57C9A0" stroke="#fff" stroke-width="5"/><path d="M72 56 v20 M62 66 h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>',
-    duplicateSlide: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="14" width="54" height="40" rx="8" fill="#FFE7B8" stroke="#E3B25B" stroke-width="5"/><rect x="30" y="38" width="56" height="42" rx="8" fill="#FFFDF7" stroke="#E3B25B" stroke-width="5"/><rect x="40" y="50" width="26" height="6" rx="3" fill="#FFD98A"/><rect x="40" y="61" width="36" height="6" rx="3" fill="#FFE7B8"/></svg>',
-    deleteSlide: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="20" width="60" height="44" rx="9" fill="#FFFDF7" stroke="#E3B25B" stroke-width="5"/><circle cx="70" cy="64" r="20" fill="#FF7A59" stroke="#fff" stroke-width="5"/><path d="M63 57 l14 14 M77 57 l-14 14" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>',
-    playShow: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="16" width="80" height="54" rx="10" fill="#DDF1FF" stroke="#3D8BD9" stroke-width="5"/><path d="M40 30 L66 43 L40 56 Z" fill="#FF7A59" stroke="#FF7A59" stroke-width="4" stroke-linejoin="round"/><path d="M36 84 H64 M50 70 V84" stroke="#3D8BD9" stroke-width="6" stroke-linecap="round"/></svg>',
-    shapes: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="30" r="16" fill="#FFC53D" stroke="#E8A100" stroke-width="4"/><rect x="50" y="14" width="34" height="34" rx="7" fill="#57C9A0" stroke="#2E9E78" stroke-width="4"/><path d="M45 59 L49.7 70.5 L62.1 71.4 L52.6 79.5 L55.6 91.6 L45 85 L34.4 91.6 L37.4 79.5 L27.9 71.4 L40.3 70.5 Z" fill="#FF8FB0" stroke="#E0547D" stroke-width="3.6" stroke-linejoin="round"/></svg>',
-    textBox: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="22" width="76" height="50" rx="10" fill="#FFFBF0" stroke="#7C6BA8" stroke-width="4.4" stroke-dasharray="8 6"/><text x="45" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="42" fill="#4A3320">T</text><rect x="64" y="36" width="4.5" height="28" rx="2.2" fill="#FF7A59"/></svg>',
-    picture: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="18" width="76" height="64" rx="10" fill="#DDF7EC"/><circle cx="34" cy="38" r="8" fill="#FFC53D"/><path d="M16 74 L40 46 L56 62 L68 50 L86 74 Z" fill="#57C9A0" stroke="#2E9E78" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="18" width="76" height="64" rx="10" fill="none" stroke="#2E9E78" stroke-width="5"/></svg>',
-    table: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#fff"/><path d="M14 26 Q14 18 22 18 H78 Q86 18 86 26 V42 H14 Z" fill="#FFE7B8"/><rect x="14" y="18" width="72" height="64" rx="8" fill="none" stroke="#7E6448" stroke-width="5"/><path d="M14 42 H86 M14 61 H86 M40 18 V82 M62 18 V82" stroke="#7E6448" stroke-width="4"/></svg>',
-    save: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 12 H67 L88 33 V86 Q88 90 84 90 H16 Q12 90 12 86 V16 Q12 12 16 12 Z" fill="#5B8DEF" stroke="#3466C4" stroke-width="4.6" stroke-linejoin="round"/><rect x="30" y="12" width="28" height="22" rx="2" fill="#DCE8FF" stroke="#3466C4" stroke-width="3.4"/><rect x="52" y="18" width="4" height="12" rx="2" fill="#3466C4"/><rect x="26" y="48" width="48" height="34" rx="5" fill="#FFFFFF" stroke="#3466C4" stroke-width="3.4"/><path d="M34 58 H66 M34 68 H58" stroke="#9DBBF0" stroke-width="4" stroke-linecap="round"/></svg>',
-    undo: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M74 80 Q80 46 46 42" fill="none" stroke="#3D6FCF" stroke-width="11" stroke-linecap="round"/><path d="M52 20 L22 42 L52 64 Z" fill="#3D6FCF" stroke="#3D6FCF" stroke-width="5" stroke-linejoin="round"/></svg>',
-    redo: '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(100 0) scale(-1 1)"><path d="M74 80 Q80 46 46 42" fill="none" stroke="#3D6FCF" stroke-width="11" stroke-linecap="round"/><path d="M52 20 L22 42 L52 64 Z" fill="#3D6FCF" stroke="#3D6FCF" stroke-width="5" stroke-linejoin="round"/></g></svg>',
-    scissors: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M36 68 L74 18 M64 68 L26 18" stroke="#7E6448" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="76" r="11" fill="none" stroke="#FF7A59" stroke-width="6"/><circle cx="70" cy="76" r="11" fill="none" stroke="#FF7A59" stroke-width="6"/></svg>',
-    palette: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 C26 12 10 29 10 50 C10 72 30 88 52 88 C60 88 64 82 60 76 C56 70 60 64 68 64 H78 C88 64 92 55 90 44 C86 26 70 12 50 12 Z" fill="#FFF3D6" stroke="#B9884A" stroke-width="4.6" stroke-linejoin="round"/><circle cx="32" cy="34" r="7" fill="#FF7A59"/><circle cx="52" cy="26" r="7" fill="#FFC53D"/><circle cx="71" cy="36" r="7" fill="#57C9A0"/><circle cx="79" cy="54" r="7" fill="#6BB8F0"/><circle cx="33" cy="58" r="7" fill="#B388F5"/><circle cx="45" cy="70" r="8" fill="#FFE2B8" stroke="#B9884A" stroke-width="3"/></svg>',
-    folder: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 30 Q12 22 20 22 H40 L49 34 H80 Q88 34 88 42 V74 Q88 82 80 82 H20 Q12 82 12 74 Z" fill="#FFD86B" stroke="#D99A1E" stroke-width="4.6" stroke-linejoin="round"/><path d="M22 44 H78" stroke="#F2BE4A" stroke-width="4" stroke-linecap="round"/></svg>',
-    speaker: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 40 H32 L52 22 V78 L32 60 H16 Z" fill="#7C6BA8" stroke="#5A4A84" stroke-width="4" stroke-linejoin="round"/><path d="M64 36 Q76 50 64 64 M75 26 Q93 50 75 74" fill="none" stroke="#7C6BA8" stroke-width="5" stroke-linecap="round"/></svg>',
-    printer: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="8" width="52" height="26" rx="4" fill="#FFFFFF" stroke="#3D8BD9" stroke-width="4"/><rect x="12" y="28" width="76" height="36" rx="9" fill="#B8D8F5" stroke="#3D8BD9" stroke-width="4.6"/><circle cx="76" cy="40" r="3.6" fill="#57C9A0"/><rect x="24" y="54" width="52" height="34" rx="5" fill="#FFFFFF" stroke="#3D8BD9" stroke-width="4"/><path d="M34 66 H66 M34 75 H58" stroke="#9CC3E8" stroke-width="4" stroke-linecap="round"/></svg>',
-    envelope: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="26" width="80" height="52" rx="9" fill="#FFE1D6" stroke="#E0603F" stroke-width="4.6"/><path d="M13 33 L50 59 L87 33" fill="none" stroke="#E0603F" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    textColor: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="60" fill="#4A3320">A</text><rect x="18" y="78" width="64" height="11" rx="5.5" fill="#FF7A59"/></svg>',
+    highlight: '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-8 50 50)"><rect x="8" y="40" width="84" height="24" rx="9" fill="#FFE45C"/><rect x="16" y="26" width="52" height="9" rx="4.5" fill="#D8C5AA"/><rect x="16" y="47" width="44" height="11" rx="5.5" fill="#4A3320"/><rect x="16" y="70" width="60" height="9" rx="4.5" fill="#D8C5AA"/></g></svg>',
+    fontSize: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="36" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="56" fill="#4A3320">A</text><path d="M76 16 V36 M66 26 H86" stroke="#FF7A59" stroke-width="8" stroke-linecap="round"/><path d="M66 78 H86" stroke="#3D8BD9" stroke-width="8" stroke-linecap="round"/></svg>',
     alignLeft: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="22" width="72" height="9" rx="4.5" fill="#4A3320"/><rect x="14" y="39" width="46" height="9" rx="4.5" fill="#FF9A6B"/><rect x="14" y="56" width="62" height="9" rx="4.5" fill="#4A3320"/><rect x="14" y="73" width="36" height="9" rx="4.5" fill="#FF9A6B"/><rect x="8" y="14" width="5" height="72" rx="2.5" fill="#57C9A0"/></svg>',
     alignCenter: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="22" width="72" height="9" rx="4.5" fill="#4A3320"/><rect x="27" y="39" width="46" height="9" rx="4.5" fill="#FF9A6B"/><rect x="19" y="56" width="62" height="9" rx="4.5" fill="#4A3320"/><rect x="32" y="73" width="36" height="9" rx="4.5" fill="#FF9A6B"/><rect x="47.5" y="14" width="5" height="72" rx="2.5" fill="#57C9A0"/></svg>',
     alignRight: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="22" width="72" height="9" rx="4.5" fill="#4A3320"/><rect x="40" y="39" width="46" height="9" rx="4.5" fill="#FF9A6B"/><rect x="24" y="56" width="62" height="9" rx="4.5" fill="#4A3320"/><rect x="50" y="73" width="36" height="9" rx="4.5" fill="#FF9A6B"/><rect x="87" y="14" width="5" height="72" rx="2.5" fill="#57C9A0"/></svg>',
-    animation: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 76 Q22 62 34 68" fill="none" stroke="#57C9A0" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 7"/><path d="M18 50 Q30 36 44 44" fill="none" stroke="#6BB8F0" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 7"/><path d="M58 14 L65 32 L84 34 L70 47 L74 66 L58 56 L42 66 L46 47 L32 34 L51 32 Z" fill="#FFD43B" stroke="#E8A100" stroke-width="4.4" stroke-linejoin="round"/><circle cx="52" cy="42" r="3.4" fill="#5A3B00"/><circle cx="64" cy="42" r="3.4" fill="#5A3B00"/><path d="M54 48 q4 4 8 0" fill="none" stroke="#8A5A00" stroke-width="2.6" stroke-linecap="round"/></svg>'
+    bulletList: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="20" cy="26" r="7" fill="#FF7A59"/><circle cx="20" cy="50" r="7" fill="#FF7A59"/><circle cx="20" cy="74" r="7" fill="#FF7A59"/><rect x="36" y="21" width="52" height="10" rx="5" fill="#4A3320"/><rect x="36" y="45" width="44" height="10" rx="5" fill="#4A3320"/><rect x="36" y="69" width="52" height="10" rx="5" fill="#4A3320"/></svg>',
+    numberList: '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="18" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="23" fill="#FF7A59">1</text><text x="18" y="59" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="23" fill="#FF7A59">2</text><text x="18" y="83" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="23" fill="#FF7A59">3</text><rect x="36" y="20" width="52" height="10" rx="5" fill="#4A3320"/><rect x="36" y="44" width="44" height="10" rx="5" fill="#4A3320"/><rect x="36" y="68" width="52" height="10" rx="5" fill="#4A3320"/></svg>',
+    lineSpacing: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="30" width="6" height="40" fill="#3D8BD9"/><path d="M20 14 L31 30 H9 Z" fill="#3D8BD9"/><path d="M20 86 L31 70 H9 Z" fill="#3D8BD9"/><rect x="40" y="22" width="48" height="9" rx="4.5" fill="#4A3320"/><rect x="40" y="46" width="48" height="9" rx="4.5" fill="#4A3320"/><rect x="40" y="70" width="48" height="9" rx="4.5" fill="#4A3320"/></svg>',
+    textBox: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="22" width="76" height="50" rx="10" fill="#FFFBF0" stroke="#7C6BA8" stroke-width="4.4" stroke-dasharray="8 6"/><text x="45" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="42" fill="#4A3320">T</text><rect x="64" y="36" width="4.5" height="28" rx="2.2" fill="#FF7A59"/></svg>',
+    picture: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="18" width="76" height="64" rx="10" fill="#DDF7EC"/><circle cx="34" cy="38" r="8" fill="#FFC53D"/><path d="M16 74 L40 46 L56 62 L68 50 L86 74 Z" fill="#57C9A0" stroke="#2E9E78" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="18" width="76" height="64" rx="10" fill="none" stroke="#2E9E78" stroke-width="5"/></svg>',
+    shapes: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="30" r="16" fill="#FFC53D" stroke="#E8A100" stroke-width="4"/><rect x="50" y="14" width="34" height="34" rx="7" fill="#57C9A0" stroke="#2E9E78" stroke-width="4"/><path d="M45 59 L49.7 70.5 L62.1 71.4 L52.6 79.5 L55.6 91.6 L45 85 L34.4 91.6 L37.4 79.5 L27.9 71.4 L40.3 70.5 Z" fill="#FF8FB0" stroke="#E0547D" stroke-width="3.6" stroke-linejoin="round"/></svg>',
+    lineArrow: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 78 L66 34" stroke="#3D8BD9" stroke-width="8" stroke-linecap="round"/><path d="M86 14 L78 38 L62 22 Z" fill="#3D8BD9" stroke="#3D8BD9" stroke-width="4" stroke-linejoin="round"/><circle cx="20" cy="80" r="9" fill="#FFC53D" stroke="#E8A100" stroke-width="3.5"/></svg>',
+    table: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="18" width="72" height="64" rx="8" fill="#fff"/><path d="M14 26 Q14 18 22 18 H78 Q86 18 86 26 V42 H14 Z" fill="#FFE7B8"/><rect x="14" y="18" width="72" height="64" rx="8" fill="none" stroke="#7E6448" stroke-width="5"/><path d="M14 42 H86 M14 61 H86 M40 18 V82 M62 18 V82" stroke="#7E6448" stroke-width="4"/></svg>',
+    fillColor: '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(28 46 44)"><path d="M24 22 Q46 2 68 22" fill="none" stroke="#2E6FD6" stroke-width="5" stroke-linecap="round"/><path d="M24 22 H68 L62 74 Q61 80 55 80 H37 Q31 80 30 74 Z" fill="#DDF1FF" stroke="#2E6FD6" stroke-width="6" stroke-linejoin="round"/><path d="M31 52 Q37 46 46 52 T61 52 L58 72 Q57 77 53 77 H39 Q35 77 34 72 Z" fill="#FF7A59"/><rect x="20" y="18" width="52" height="12" rx="6" fill="#FFFFFF" stroke="#2E6FD6" stroke-width="6"/></g><path d="M80 50 C80 50 92 66 92 74 A12 12 0 1 1 68 74 C68 66 80 50 80 50 Z" fill="#FF7A59" stroke="#E0533C" stroke-width="3.2" stroke-linejoin="round"/></svg>',
+    borderColor: '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-40 50 50)"><rect x="40" y="6" width="20" height="12" rx="4" fill="#FF9EC2" stroke="#7E6448" stroke-width="3.6"/><rect x="40" y="18" width="20" height="44" fill="#FFD43B" stroke="#7E6448" stroke-width="3.6"/><path d="M40 62 H60 L50 86 Z" fill="#F3D9B1" stroke="#7E6448" stroke-width="3.6" stroke-linejoin="round"/><path d="M45.5 75 L54.5 75 L50 86 Z" fill="#4A3320"/></g><rect x="14" y="84" width="72" height="11" rx="5.5" fill="#3D8BD9"/></svg>',
+    borderWeight: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="22" width="72" height="5" rx="2.5" fill="#4A3320"/><rect x="14" y="45" width="72" height="9" rx="4.5" fill="#4A3320"/><rect x="14" y="69" width="72" height="15" rx="7.5" fill="#4A3320"/></svg>',
+    newSlide: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="18" width="62" height="46" rx="9" fill="#FFFDF7" stroke="#E3B25B" stroke-width="5"/><rect x="22" y="30" width="28" height="7" rx="3.5" fill="#FFD98A"/><rect x="22" y="43" width="40" height="6" rx="3" fill="#FFE7B8"/><circle cx="72" cy="66" r="20" fill="#57C9A0" stroke="#fff" stroke-width="5"/><path d="M72 56 v20 M62 66 h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>',
+    background: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="14" width="58" height="24" rx="10" fill="#FFD43B" stroke="#D99A1E" stroke-width="5"/><path d="M27 17 V35 M47 17 V35" stroke="#E8B03A" stroke-width="4" stroke-linecap="round"/><path d="M66 26 H78 Q86 26 86 34 V50" fill="none" stroke="#7E6448" stroke-width="5" stroke-linecap="round"/><rect x="76" y="48" width="20" height="38" rx="9" fill="#FF7A59" stroke="#D24E2F" stroke-width="5"/><rect x="8" y="72" width="52" height="15" rx="7.5" fill="#FFE08F" stroke="#E8B03A" stroke-width="3.5"/></svg>',
+    layout: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="18" width="80" height="64" rx="9" fill="#FFFFFF" stroke="#C9A46A" stroke-width="5"/><rect x="17" y="25" width="66" height="13" rx="4" fill="#FFD98A"/><rect x="17" y="43" width="31" height="32" rx="4" fill="#BEE7FF"/><rect x="53" y="43" width="30" height="32" rx="4" fill="#CFF5E6"/></svg>',
+    theme: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 C26 12 10 29 10 50 C10 72 30 88 52 88 C60 88 64 82 60 76 C56 70 60 64 68 64 H78 C88 64 92 55 90 44 C86 26 70 12 50 12 Z" fill="#FFF3D6" stroke="#B9884A" stroke-width="4.6" stroke-linejoin="round"/><circle cx="32" cy="34" r="7" fill="#FF7A59"/><circle cx="52" cy="26" r="7" fill="#FFC53D"/><circle cx="71" cy="36" r="7" fill="#57C9A0"/><circle cx="79" cy="54" r="7" fill="#6BB8F0"/><circle cx="33" cy="58" r="7" fill="#B388F5"/><circle cx="45" cy="70" r="8" fill="#FFE2B8" stroke="#B9884A" stroke-width="3"/></svg>',
+    animation: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 76 Q22 62 34 68" fill="none" stroke="#57C9A0" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 7"/><path d="M18 50 Q30 36 44 44" fill="none" stroke="#6BB8F0" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 7"/><path d="M58 14 L65 32 L84 34 L70 47 L74 66 L58 56 L42 66 L46 47 L32 34 L51 32 Z" fill="#FFD43B" stroke="#E8A100" stroke-width="4.4" stroke-linejoin="round"/><circle cx="52" cy="42" r="3.4" fill="#5A3B00"/><circle cx="64" cy="42" r="3.4" fill="#5A3B00"/><path d="M54 48 q4 4 8 0" fill="none" stroke="#8A5A00" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    undo: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M74 80 Q80 46 46 42" fill="none" stroke="#3D6FCF" stroke-width="11" stroke-linecap="round"/><path d="M52 20 L22 42 L52 64 Z" fill="#3D6FCF" stroke="#3D6FCF" stroke-width="5" stroke-linejoin="round"/></svg>',
+    redo: '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(100 0) scale(-1 1)"><path d="M74 80 Q80 46 46 42" fill="none" stroke="#3D6FCF" stroke-width="11" stroke-linecap="round"/><path d="M52 20 L22 42 L52 64 Z" fill="#3D6FCF" stroke="#3D6FCF" stroke-width="5" stroke-linejoin="round"/></g></svg>',
+    playShow: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="16" width="80" height="54" rx="10" fill="#DDF1FF" stroke="#3D8BD9" stroke-width="5"/><path d="M40 30 L66 43 L40 56 Z" fill="#FF7A59" stroke="#FF7A59" stroke-width="4" stroke-linejoin="round"/><path d="M36 84 H64 M50 70 V84" stroke="#3D8BD9" stroke-width="6" stroke-linecap="round"/></svg>',
+    link: '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-35 50 50)" fill="none" stroke="#3D8BD9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M42 33 H30 Q14 33 14 50 Q14 67 30 67 H42"/><path d="M58 33 H70 Q86 33 86 50 Q86 67 70 67 H58"/><path d="M38 50 H62"/></g></svg>',
+    share: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M37 44 L64 31 M37 56 L64 69" stroke="#7E6448" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="50" r="13" fill="#FF7A59" stroke="#D24E2F" stroke-width="4"/><circle cx="74" cy="26" r="12" fill="#57C9A0" stroke="#2E9E78" stroke-width="4"/><circle cx="74" cy="74" r="12" fill="#6BB8F0" stroke="#3D8BD9" stroke-width="4"/></svg>'
   };
 
-  var QUIZ = [
-    { text: '글자를 <b>굵게</b> 만들고 싶을 때 누르는 버튼은?', answer: 0,
-      options: [ { icon: 'bold', label: '굵게 B' }, { icon: 'italic', label: '기울임 I' }, { icon: 'underline', label: '밑줄 U' }, { icon: 'textColor', label: '글자 색' } ],
-      explain: 'B는 Bold(굵게)! <b>B</b> 버튼을 누르면 글자가 진하고 굵어져요.' },
-    { text: '슬라이드를 <b>한 장 더 추가</b>하려면?', answer: 0,
-      options: [ { icon: 'newSlide', label: '새 슬라이드' }, { icon: 'duplicateSlide', label: '슬라이드 복사' }, { icon: 'deleteSlide', label: '슬라이드 삭제' }, { icon: 'playShow', label: '슬라이드 쇼' } ],
-      explain: '<b>＋</b> 동그라미가 달린 ‘새 슬라이드’ 버튼이에요!' },
-    { text: '<b>동그라미·별 도형</b>을 넣으려면?', answer: 1,
-      options: [ { icon: 'picture', label: '그림' }, { icon: 'shapes', label: '도형' }, { icon: 'table', label: '표' }, { icon: 'textBox', label: '텍스트 상자' } ],
-      explain: '동그라미·네모·별이 모여 있는 <b>도형</b> 버튼이에요!' },
-    { text: '<b>전체 화면으로 발표 시작</b>하려면?', answer: 2,
-      options: [ { icon: 'printer', label: '인쇄' }, { icon: 'save', label: '저장' }, { icon: 'playShow', label: '슬라이드 쇼' }, { icon: 'palette', label: '배경 색' } ],
-      explain: '화면에 <b>▶</b>가 있는 ‘슬라이드 쇼’ 버튼! 키보드 <b>F5</b>를 눌러도 돼요.' },
-    { text: '방금 한 걸 <b>되돌리기(Ctrl+Z)</b> 하려면?', answer: 1,
-      options: [ { icon: 'redo', label: '다시 실행' }, { icon: 'undo', label: '실행 취소' }, { icon: 'scissors', label: '잘라내기' }, { icon: 'save', label: '저장' } ],
-      explain: '왼쪽으로 도는 화살표가 <b>실행 취소(되돌리기)</b> 예요. Ctrl+Z!' },
-    { text: '만든 파일을 <b>컴퓨터에 저장</b>하려면?', answer: 2,
-      options: [ { icon: 'folder', label: '열기' }, { icon: 'envelope', label: '메일' }, { icon: 'save', label: '저장' }, { icon: 'printer', label: '인쇄' } ],
-      explain: '디스켓 모양이 <b>저장</b> 버튼! Ctrl+S를 눌러도 저장돼요.' },
-    { text: '슬라이드 <b>배경 색</b>을 바꾸려면?', answer: 0,
-      options: [ { icon: 'palette', label: '색 팔레트' }, { icon: 'textColor', label: '글자 색' }, { icon: 'shapes', label: '도형' }, { icon: 'picture', label: '그림' } ],
-      explain: '알록달록 <b>팔레트</b> 모양이 색을 바꾸는 아이콘이에요!' },
-    { text: '<b>글자 상자</b>를 넣어 글을 쓰려면?', answer: 1,
-      options: [ { icon: 'picture', label: '그림' }, { icon: 'textBox', label: '텍스트 상자' }, { icon: 'newSlide', label: '새 슬라이드' }, { icon: 'undo', label: '실행 취소' } ],
-      explain: '점선 상자 안에 <b>T</b>가 있는 ‘텍스트 상자’를 누르면 글을 써요!' },
-    { text: '내 컴퓨터에 있는 <b>사진</b>을 슬라이드에 넣으려면?', answer: 0,
-      options: [ { icon: 'picture', label: '사진 넣기' }, { icon: 'printer', label: '인쇄' }, { icon: 'envelope', label: '메일' }, { icon: 'folder', label: '열기' } ],
-      explain: '해와 산이 그려진 <b>사진</b> 아이콘! 사진을 넣으면 슬라이드가 더 멋져져요.' },
-    { text: '<b>시간표·비교표</b>를 만들 때 필요한 것은?', answer: 0,
-      options: [ { icon: 'table', label: '표' }, { icon: 'textBox', label: '텍스트 상자' }, { icon: 'shapes', label: '도형' }, { icon: 'palette', label: '배경 색' } ],
-      explain: '줄과 칸이 그려진 <b>표</b> 아이콘이에요. 칸을 누르면 글자를 쓸 수 있어요!' },
-    { text: '글자를 <b>가운데 정렬</b>하고 싶을 때 누르는 버튼은?', answer: 1,
-      options: [ { icon: 'alignLeft', label: '왼쪽 정렬' }, { icon: 'alignCenter', label: '가운데 정렬' }, { icon: 'alignRight', label: '오른쪽 정렬' }, { icon: 'bold', label: '굵게' } ],
-      explain: '줄이 가운데에 모여 있는 모양이 <b>가운데 정렬</b>이에요!' },
-    { text: '글자가 <b>통통 튀며 나타나게</b> 움직임을 주려면?', answer: 1,
-      options: [ { icon: 'playShow', label: '슬라이드 쇼' }, { icon: 'animation', label: '애니메이션' }, { icon: 'speaker', label: '소리' }, { icon: 'table', label: '표' } ],
-      explain: '움직이는 별 모양이 <b>애니메이션</b>! 발표할 때 글자가 움직여요.' }
+  /* ── 아이콘 보물찾기 30문제 풀 ── */
+  var QUIZ_POOL = [
+    { id: 'bold', name: '굵게 (B)', q: '글자를 <b>진하고 굵게</b> 만들고 싶을 때 누르는 버튼은?', explain: 'B는 Bold(굵게)! <b>B</b> 버튼을 누르면 글자가 진하고 굵어져요.' },
+    { id: 'italic', name: '기울임 (I)', q: '글자를 <b>살짝 비스듬하게(기울임꼴)</b> 만들려면?', explain: '비스듬히 기울어진 <b>I</b>는 Italic(기울임)! 이탤릭체라고 해요.' },
+    { id: 'underline', name: '밑줄 (U)', q: '글자 <b>아래에 줄을 그어</b> 강조하려면?', explain: '<b>U</b>는 Underline(밑줄)! U 아래에 줄이 그어진 모양이에요.' },
+    { id: 'textColor', name: '글자 색', q: '글자 자체의 <b>색깔</b>을 바꾸고 싶을 때 누르는 버튼은?', explain: '글자 <b>A</b> 밑에 색 막대가 있으면 <b>글자 색</b> 버튼! 막대 색이 글자에 칠해져요.', avoid: ['fontSize', 'highlight', 'borderColor'] },
+    { id: 'highlight', name: '형광펜 (강조 색)', q: '중요한 글자를 <b>형광펜으로 칠한 것처럼</b> 환하게 강조하려면?', explain: '글자 위에 노란 <b>형광펜</b> 줄이 그어진 모양! 중요한 부분이 환하게 빛나요.', avoid: ['fillColor', 'textColor', 'borderColor'] },
+    { id: 'fontSize', name: '글자 크기 (A+ / A−)', q: '글자를 <b>더 크게</b> 하거나 <b>더 작게</b> 바꾸고 싶을 때 누르는 버튼은?', explain: '<b>A</b> 옆에 <b>+</b>와 <b>−</b>가 있는 버튼! +는 더 크게, −는 더 작게예요.', avoid: ['textColor'] },
+    { id: 'alignLeft', name: '왼쪽 정렬', q: '글자 줄을 <b>왼쪽에 딱 맞춰</b> 가지런히 정리하려면?', explain: '줄이 모두 왼쪽에 가지런한 <b>왼쪽 정렬</b>! 왼쪽에 초록 세로선이 있어요.' },
+    { id: 'alignCenter', name: '가운데 정렬', q: '글자 줄을 <b>가운데</b>로 모으고 싶을 때 누르는 버튼은?', explain: '줄이 가운데에 모여 있는 모양이 <b>가운데 정렬</b>이에요!' },
+    { id: 'alignRight', name: '오른쪽 정렬', q: '글자 줄을 <b>오른쪽 끝</b>에 딱 맞추려면?', explain: '줄이 오른쪽에 가지런한 <b>오른쪽 정렬</b>! 초록 세로선이 오른쪽에 있어요.' },
+    { id: 'bulletList', name: '글머리 기호 목록', q: '줄마다 앞에 <b>• 점</b>이 붙는 목록을 만들려면?', explain: '동그란 <b>점</b>이 줄마다 앞에 붙는 글머리 기호 목록! 순서가 중요하지 않을 때 써요.' },
+    { id: 'numberList', name: '번호 매기기 목록', q: '줄마다 앞에 <b>1, 2, 3 숫자</b>가 붙는 목록을 만들려면?', explain: '<b>1·2·3</b> 숫자가 차례대로 붙는 번호 매기기 목록! 순서가 중요할 때 써요.' },
+    { id: 'lineSpacing', name: '줄 간격', q: '글자 <b>줄과 줄 사이의 간격</b>을 넓히거나 좁히려면?', explain: '줄 옆에 <b>위아래 화살표</b>가 있는 버튼이 줄 간격! 줄을 더 벌리거나 좁힐 수 있어요.', avoid: ['alignLeft', 'alignCenter', 'alignRight'] },
+    { id: 'textBox', name: '텍스트 상자', q: '<b>글자 상자</b>를 넣어 글을 쓰려면?', explain: '점선 상자 안에 <b>T</b>가 있는 ‘텍스트 상자’를 누르면 글을 써요!' },
+    { id: 'picture', name: '사진·이미지', q: '내 컴퓨터에 있는 <b>사진</b>을 슬라이드에 넣으려면?', explain: '해와 산이 그려진 액자 모양이 <b>사진·이미지</b> 아이콘! 슬라이드가 더 멋져져요.', avoid: ['layout'] },
+    { id: 'shapes', name: '도형', q: '<b>동그라미·네모·별 도형</b>을 넣으려면?', explain: '동그라미·네모·별이 모여 있는 <b>도형</b> 버튼이에요!' },
+    { id: 'lineArrow', name: '선·화살표', q: '슬라이드 위에 <b>화살표 선</b>을 그어 가리키고 싶을 때?', explain: '동그란 점에서 시작해 화살표로 끝나는 <b>선·화살표</b> 도구! 점과 점을 이어 선을 그어요.', avoid: ['undo', 'redo', 'playShow'] },
+    { id: 'table', name: '표', q: '<b>시간표·비교표</b>를 만들 때 필요한 것은?', explain: '줄과 칸이 그려진 <b>표</b> 아이콘이에요. 칸을 누르면 글자를 쓸 수 있어요!', avoid: ['layout'] },
+    { id: 'fillColor', name: '채우기 색 (페인트통)', q: '도형 <b>안쪽</b>을 색으로 꽉 채우고 싶을 때 쓰는 버튼은?', explain: '<b>페인트통</b>이 색을 쏟아내는 모양! 도형 안쪽에 색이 칠해져요.', avoid: ['highlight', 'borderColor', 'textColor'] },
+    { id: 'borderColor', name: '테두리 색 (연필)', q: '도형의 <b>테두리 선 색</b>을 바꾸려면?', explain: '<b>연필</b> 아래에 색 막대가 있으면 테두리 색! 연필로 선을 따라 색을 칠해요.', avoid: ['fillColor', 'textColor', 'highlight'] },
+    { id: 'borderWeight', name: '테두리 굵기', q: '도형 <b>테두리 선을 더 굵게</b> 바꾸려면?', explain: '맨 아래 선이 제일 굵은 <b>세 줄</b> 모양이 테두리 굵기! 선을 더 두껍게 할 수 있어요.', avoid: ['borderColor', 'underline'] },
+    { id: 'newSlide', name: '새 슬라이드 추가', q: '슬라이드를 <b>한 장 더 추가</b>하려면?', explain: '<b>＋</b> 동그라미가 달린 ‘새 슬라이드’ 버튼이에요!', avoid: ['layout'] },
+    { id: 'background', name: '배경 바꾸기 (롤러)', q: '슬라이드 뒤쪽 <b>배경</b>을 다른 색으로 칠하려면?', explain: '<b>롤러</b>로 벽을 칠하듯 슬라이드 뒤쪽 배경을 콜콜 바르는 버튼이에요!', avoid: ['theme', 'fillColor', 'highlight'] },
+    { id: 'layout', name: '레이아웃', q: '슬라이드 칸을 <b>제목·두 칸처럼 나눈 모양</b>을 고르려면?', explain: '슬라이드를 <b>제목·두 칸</b>처럼 나눠 놓은 모양이 레이아웃! 제목만, 두 칸, 그림+글 등이 있어요.', avoid: ['table'] },
+    { id: 'theme', name: '테마 (팔레트)', q: '슬라이드 전체의 <b>색·글꼴 디자인을 한 번에</b> 바꾸려면?', explain: '알록달록 <b>팔레트</b> 모양이 테마! 누르면 슬라이드가 예쁜 디자인으로 싹 바뀌어요.', avoid: ['background', 'highlight'] },
+    { id: 'animation', name: '애니메이션', q: '글자가 <b>통통 튀며 나타나게</b> 움직임을 주려면?', explain: '꼬리를 흔들며 움직이는 <b>별</b> 모양이 애니메이션! 발표할 때 글자가 움직여요.', avoid: ['shapes'] },
+    { id: 'undo', name: '되돌리기 (Undo)', q: '방금 한 걸 <b>되돌리기(Ctrl+Z)</b> 하려면?', explain: '왼쪽으로 도는 화살표가 <b>실행 취소(되돌리기)</b> 예요. Ctrl+Z!' },
+    { id: 'redo', name: '다시 실행 (Redo)', q: '되돌린 걸 다시 <b>앞으로 되살리기(Ctrl+Shift+Z)</b> 하려면?', explain: '오른쪽으로 도는 화살표가 <b>다시 실행</b>이에요. 되돌린 걸 다시 살려요.' },
+    { id: 'playShow', name: '슬라이드 쇼', q: '<b>전체 화면으로 발표 시작</b>하려면?', explain: '화면에 <b>▶</b>가 있는 ‘슬라이드 쇼’ 버튼! 키보드 <b>F5</b>를 눌러도 돼요.' },
+    { id: 'link', name: '링크 (사슬)', q: '글자나 그림에 <b>인터넷 주소를 연결</b>하려면?', explain: '쇠사슬 모양이 <b>링크</b>! 누르면 다른 화면이나 누리집으로 연결돼요.', avoid: ['share'] },
+    { id: 'share', name: '공유하기', q: '만든 발표를 <b>가족이나 친구에게 보내기(공유)</b> 하려면?', explain: '점 세 개가 선으로 이어진 모양이 <b>공유</b>! 링크를 만들어 보낼 수 있어요.', avoid: ['link'] }
   ];
+  var QUIZ_BY_ID = {};
+  QUIZ_POOL.forEach(function (x) { QUIZ_BY_ID[x.id] = x; });
+  var QUIZ_MODES = { '10': { n: 10, label: '⚡ 10문제 가볍게' }, '30': { n: 30, label: '🏆 전체 30문제 마스터 도전' } };
   var PRAISE = ['정답! 짝짝짝 👏', '와, 대단해! ⭐', '보물 찾았다! 🎉', '천재 채안이! ✨', '정확해요! 멋지다! 🌟'];
 
   /* ── 레벨 1~5 퀘스트 ── */
@@ -1786,21 +1789,62 @@
     });
   }
 
-  /* ───────────────────────── 퀴즈 (12문제) ───────────────────────── */
-  var quiz = { i: 0, score: 0, locked: false, correct: false, results: [], done: false, started: false };
+  /* ───────────────────────── 퀴즈 (아이콘 보물찾기 · 10문제 / 전체 30문제) ───────────────────────── */
+  var quiz = { mode: '10', total: 10, i: 0, score: 0, locked: false, correct: false, results: [], questions: [], done: false, started: false };
 
-  function bestQuizScore() {
-    try { return parseInt(localStorage.getItem(LS_QUIZ) || '0', 10) || 0; } catch (e) { return 0; }
+  function shuffleArr(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
   }
+  function loadBest() {
+    var out = { m10: 0, m30: 0 };
+    try {
+      var raw = localStorage.getItem(LS_QUIZ);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') { out.m10 = parseInt(o.m10, 10) || 0; out.m30 = parseInt(o.m30, 10) || 0; }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function saveBest(o) { try { localStorage.setItem(LS_QUIZ, JSON.stringify(o)); } catch (e) {} }
+  function bestForMode(mode) { return loadBest()['m' + mode] || 0; }
+
+  function buildRound(mode) {
+    var conf = QUIZ_MODES[mode] || QUIZ_MODES['10'];
+    var pool = shuffleArr(QUIZ_POOL.slice());
+    var picked = pool.slice(0, Math.min(conf.n, pool.length));
+    return picked.map(function (item) {
+      var avoid = item.avoid || [];
+      var cand = QUIZ_POOL.filter(function (x) { return x.id !== item.id && avoid.indexOf(x.id) < 0; });
+      shuffleArr(cand);
+      var opts = [item.id].concat(cand.slice(0, 3).map(function (x) { return x.id; }));
+      shuffleArr(opts);
+      return { id: item.id, opts: opts, answer: opts.indexOf(item.id) };
+    });
+  }
+
   function updateScore() {
     var s = $('#quiz-score'); if (s) s.textContent = String(quiz.score);
+    var t = $('#quiz-total'); if (t) t.textContent = String(quiz.total);
     var b = $('#quiz-best');
-    if (b) { var best = bestQuizScore(); b.textContent = best > 0 ? '최고 ⭐ ' + best + ' / ' + QUIZ.length : ''; }
+    if (b) { var best = bestForMode(quiz.mode); b.textContent = best > 0 ? '최고 ⭐ ' + best + ' / ' + quiz.total : ''; }
+  }
+  function syncModeButtons() {
+    $$('.mode-btn').forEach(function (b) {
+      var on = b.dataset.mode === quiz.mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
   function renderQuizProgress() {
     var box = $('#quiz-progress'); if (!box) return;
     box.innerHTML = '';
-    for (var i = 0; i < QUIZ.length; i++) {
+    box.classList.toggle('dense', quiz.total > 12);
+    for (var i = 0; i < quiz.total; i++) {
       var d = document.createElement('span');
       var cls = 'qdot';
       if (i < quiz.results.length) cls += quiz.results[i] ? ' done' : ' wrong';
@@ -1810,27 +1854,32 @@
       box.appendChild(d);
     }
   }
-  function startQuiz() {
-    quiz = { i: 0, score: 0, locked: false, correct: false, results: [], done: false, started: true };
+  function startQuiz(mode) {
+    var m = (mode === '30' || mode === '10') ? mode : (quiz.mode || '10');
+    var conf = QUIZ_MODES[m];
+    quiz = { mode: m, total: conf.n, i: 0, score: 0, locked: false, correct: false, results: [], questions: buildRound(m), done: false, started: true };
     $('#quiz-result').classList.add('hidden');
     $('#quiz-card').classList.remove('hidden');
+    syncModeButtons();
     renderQuestion(); updateScore();
   }
   function renderQuestion() {
-    var q = QUIZ[quiz.i];
-    $('#q-num').textContent = '문제 ' + (quiz.i + 1) + ' / ' + QUIZ.length;
-    $('#q-text').innerHTML = q.text;
+    var q = quiz.questions[quiz.i];
+    var item = QUIZ_BY_ID[q.id];
+    $('#q-num').textContent = '문제 ' + (quiz.i + 1) + ' / ' + quiz.total + (quiz.mode === '30' ? ' · 🏆 전체 마스터' : ' · ⚡ 가볍게');
+    $('#q-text').innerHTML = item.q;
     var fb = $('#q-feedback'); fb.textContent = ''; fb.className = 'q-feedback';
     $('#q-praise').textContent = '';
     var next = $('#q-next');
     next.classList.add('hidden');
-    next.textContent = quiz.i === QUIZ.length - 1 ? '🎉 결과 보기' : '다음 문제 ▶';
+    next.textContent = quiz.i === quiz.total - 1 ? '🎉 결과 보기' : '다음 문제 ▶';
     var box = $('#choices'); box.innerHTML = '';
-    q.options.forEach(function (op, k) {
+    q.opts.forEach(function (id, k) {
+      var it = QUIZ_BY_ID[id];
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'choice'; b.dataset.k = String(k); b.dataset.icon = op.icon;
-      b.setAttribute('aria-label', op.label);
-      b.innerHTML = ICN[op.icon] || '';
+      b.type = 'button'; b.className = 'choice'; b.dataset.k = String(k); b.dataset.icon = id;
+      b.setAttribute('aria-label', it.name);
+      b.innerHTML = ICN[id] || '';
       b.addEventListener('click', function () { answerChoice(k, b); });
       box.appendChild(b);
     });
@@ -1845,7 +1894,8 @@
   }
   function answerChoice(k, btn) {
     if (quiz.locked) return;
-    var q = QUIZ[quiz.i];
+    var q = quiz.questions[quiz.i];
+    var item = QUIZ_BY_ID[q.id];
     var all = $$('#choices .choice');
     quiz.locked = true;
     var next = $('#q-next');
@@ -1856,7 +1906,7 @@
       all.forEach(function (c, idx) { if (idx !== k) { c.classList.add('dim'); c.disabled = true; } });
       var praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
       $('#q-praise').textContent = praise;
-      var fb = $('#q-feedback'); fb.innerHTML = '💡 ' + q.explain; fb.className = 'q-feedback show ok';
+      var fb = $('#q-feedback'); fb.innerHTML = '💡 ' + item.explain; fb.className = 'q-feedback show ok';
       Confetti.burstFromEl(btn, 40);
       Snd.ding(); Snd.pop();
     } else {
@@ -1870,7 +1920,7 @@
       var card = $('#quiz-card');
       card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
       var fb2 = $('#q-feedback');
-      fb2.innerHTML = '아쉬워요! 정답은 <b>' + q.options[q.answer].label + '</b> 이에요. 💡 ' + q.explain;
+      fb2.innerHTML = '아쉬워요! 정답은 <b>' + item.name + '</b> 이에요. 💡 ' + item.explain;
       fb2.className = 'q-feedback show bad';
       $('#q-praise').textContent = '';
       Snd.wrong();
@@ -1883,7 +1933,7 @@
   }
   function nextQuestion() {
     if (!quiz.locked) return;
-    if (quiz.i < QUIZ.length - 1) {
+    if (quiz.i < quiz.total - 1) {
       quiz.i++; quiz.locked = false; quiz.correct = false;
       renderQuestion(); Snd.click();
     } else {
@@ -1892,28 +1942,54 @@
   }
   function finishQuiz() {
     quiz.done = true;
-    var best = bestQuizScore();
+    var total = quiz.total;
+    var allBest = loadBest();
+    var key = 'm' + quiz.mode;
+    var best = allBest[key] || 0;
     var isBest = quiz.score > best;
-    if (isBest) { best = quiz.score; }
-    try { localStorage.setItem(LS_QUIZ, String(best)); } catch (e) {}
+    if (isBest) { best = quiz.score; allBest[key] = best; saveBest(allBest); }
     $('#quiz-card').classList.add('hidden');
     var res = $('#quiz-result'); res.classList.remove('hidden');
     $('#res-score').textContent = String(quiz.score);
-    $('#res-total').textContent = String(QUIZ.length);
-    var total = QUIZ.length;
+    $('#res-total').textContent = String(total);
+    $('#res-mode').textContent = QUIZ_MODES[quiz.mode].label;
     var stars = '';
     for (var i = 0; i < total; i++) stars += i < quiz.score ? '★' : '☆';
-    $('#res-stars').textContent = stars;
-    $('#res-medal').textContent = quiz.score === total ? '🏆' : quiz.score >= total - 2 ? '🥇' : quiz.score >= Math.ceil(total / 2) ? '🥈' : '🌱';
+    var rs = $('#res-stars'); rs.textContent = stars; rs.classList.toggle('dense', total > 12);
+    var ratio = quiz.score / total;
+    $('#res-medal').textContent = quiz.score === total ? '🏆' : ratio >= 0.9 ? '🥇' : ratio >= 0.6 ? '🥈' : '🌱';
     $('#res-msg').textContent = quiz.score === total ? '완벽해! 아이콘 박사 채안이! 🏆'
-      : quiz.score >= total - 2 ? '정말 잘했어! 보물 박사님 🥇'
-      : quiz.score >= Math.ceil(total / 2) ? '멋져! 한 번 더 하면 만점! 🥈'
+      : ratio >= 0.9 ? '정말 잘했어! 보물 박사님 🥇'
+      : ratio >= 0.6 ? '멋져! 한 번 더 하면 만점! 🥈'
       : '좋아! 다시 하면 더 잘할 수 있어 🌱';
-    $('#res-best').textContent = '최고 점수 ' + best + ' / ' + total + (isBest ? ' · 새 기록! 🎉' : '');
+    $('#res-best').textContent = (quiz.mode === '30' ? '전체 30문제 ' : '10문제 ') + '최고 점수 ' + best + ' / ' + total + (isBest ? ' · 새 기록! 🎉' : '');
     renderQuizProgress(); updateScore();
     Confetti.rain(2800);
     Snd.fanfare();
     setTimeout(function () { Snd.applause(); }, 320);
+  }
+
+  /* ── 아이콘 도감 (30가지 한눈에 보기) ── */
+  function buildIconBook() {
+    var grid = $('#icon-book-grid'); if (!grid || grid.dataset.built) return;
+    QUIZ_POOL.forEach(function (item, i) {
+      var cell = document.createElement('div');
+      cell.className = 'book-cell'; cell.dataset.icon = item.id;
+      cell.innerHTML = '<span class="book-num">' + (i + 1) + '</span><span class="book-svg">' + (ICN[item.id] || '') + '</span><span class="book-name">' + item.name + '</span>';
+      grid.appendChild(cell);
+    });
+    grid.dataset.built = '1';
+  }
+  function isIconBookOpen() { var o = $('#icon-book-overlay'); return !!(o && o.classList.contains('open')); }
+  function openIconBook() {
+    buildIconBook();
+    var o = $('#icon-book-overlay'); if (!o) return;
+    o.classList.add('open'); o.setAttribute('aria-hidden', 'false');
+    Snd.pop();
+  }
+  function closeIconBook() {
+    var o = $('#icon-book-overlay'); if (!o) return;
+    o.classList.remove('open'); o.setAttribute('aria-hidden', 'true');
   }
 
   /* ───────────────────────── 구글 프레젠테이션 실전 미션 ───────────────────────── */
@@ -2151,10 +2227,16 @@
       if (el) el.dataset.animState = 'done';
     });
 
-    // 퀴즈
+    // 퀴즈 (아이콘 보물찾기)
     $('#q-next').addEventListener('click', nextQuestion);
-    $('#quiz-retry').addEventListener('click', function () { startQuiz(); Snd.pop(); });
+    $$('.mode-btn').forEach(function (b) {
+      b.addEventListener('click', function () { startQuiz(b.dataset.mode); Snd.pop(); });
+    });
+    $('#quiz-retry').addEventListener('click', function () { startQuiz(quiz.mode); Snd.pop(); });
     $('#quiz-go-studio').addEventListener('click', function () { $('#tab-btn-studio').click(); });
+    $('#icon-book-btn').addEventListener('click', openIconBook);
+    $('#icon-book-close').addEventListener('click', closeIconBook);
+    $('#icon-book-overlay').addEventListener('click', function (e) { if (e.target === this) closeIconBook(); });
 
     // 키보드
     window.addEventListener('keydown', function (e) {
@@ -2162,6 +2244,10 @@
         if (e.key === 'Escape') { e.preventDefault(); closeShow(); }
         else if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') { e.preventDefault(); advanceShow(); }
         else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevShow(); }
+        return;
+      }
+      if (isIconBookOpen()) {
+        if (e.key === 'Escape') { e.preventDefault(); closeIconBook(); }
         return;
       }
       if (e.key === 'F5' && activeTab === 'studio') { e.preventDefault(); openShow(); return; }
@@ -2208,7 +2294,25 @@
   window.__chaeanPpt = {
     getState: function () { return JSON.parse(JSON.stringify(state)); },
     getSelectedId: function () { return selectedId; },
-    getQuiz: function () { return { index: quiz.i, score: quiz.score, done: quiz.done, results: quiz.results.slice(), total: QUIZ.length }; },
+    getQuiz: function () {
+      var q = quiz.questions && quiz.questions[quiz.i];
+      var best = loadBest();
+      return {
+        mode: quiz.mode, index: quiz.i, score: quiz.score, done: quiz.done, results: quiz.results.slice(), total: quiz.total,
+        questionId: q ? q.id : null, options: q ? q.opts.slice() : [], answer: q ? q.answer : -1,
+        best10: best.m10, best30: best.m30
+      };
+    },
+    getQuizRound: function () {
+      return quiz.questions.map(function (q) {
+        var it = QUIZ_BY_ID[q.id];
+        return { id: q.id, name: it.name, q: it.q, explain: it.explain, answer: q.answer, options: q.opts.slice() };
+      });
+    },
+    getQuizPool: function () { return QUIZ_POOL.map(function (x) { return x.id; }); },
+    getQuizIcons: function () { return Object.keys(ICN); },
+    startQuiz: startQuiz,
+    openIconBook: openIconBook, closeIconBook: closeIconBook, isIconBookOpen: isIconBookOpen,
     openShow: openShow, closeShow: closeShow, advanceShow: advanceShow, prevShow: prevShow,
     getLevel: function () { return { current: state.level, levels: JSON.parse(JSON.stringify(state.levels)), acts: JSON.parse(JSON.stringify(state.acts)) }; },
     getGoogle: function () { return GOOGLE_MISSIONS.map(function (m) { return { n: m.n, stamped: !!googleStamps[String(m.n)] }; }); },

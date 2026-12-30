@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="채안이의 완벽한 하루" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="manifest" href="manifest.webmanifest?v=20261229a" />
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261229a" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261229a" />
+<link rel="manifest" href="manifest.webmanifest?v=20261230a" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261230a" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230a" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -267,22 +267,7 @@
     .share-toast { transition: none; }
   }
 
-  /* ── 1월 방학용: 🌞 오전 / 🌙 오후 4줄 분리 레이아웃 ── */
-  #app { gap: 8px; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
-  .top { min-height: 42px; }
-  .brand-ico { width: 40px; height: 40px; }
-  .cal-card { padding: 8px 12px 6px; }
-  .cal-head { margin-bottom: 2px; }
-  .nav-btn { width: 28px; height: 28px; }
-  #month-label { font-size: 19px; }
-  .wd { padding: 0 0 2px; }
-  .day, .day-slot { height: 44px; }
-  .day .circle { width: 36px; height: 36px; }
-  .day.done .circle { width: 41px; height: 41px; }
-  .day .disc { font-size: 14px; }
-  .day-bar { min-height: 24px; }
-
-  .list-card { padding: 8px 8px 8px; }
+  /* ── 1월(그 달만) 🌞 오전 / 🌙 오후 4줄 분리 레이아웃 ── */
   .parts { display: flex; flex-direction: column; }
   .part + .part { margin-top: 6px; padding-top: 6px; border-top: 1.5px dashed var(--line); }
   .sec-head { display: flex; align-items: center; gap: 8px; padding: 0 3px 4px; }
@@ -298,11 +283,27 @@
     background-size: 7px 3px; background-repeat: repeat-x; background-position: left center;
   }
   .task-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
-  .task { height: 34px; }
-  .check { width: 23px; height: 23px; }
-  .task input { height: 30px; }
-  .share-btn { height: 38px; }
-  .hint { margin: 0 0 2px; }
+
+  /* 1월 분리 화면은 달력+오전4+오후4 가 390×844 한 화면에 들어가도록 살짝 조밀하게 */
+  #app.jan-mode { gap: 8px; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  #app.jan-mode .top { min-height: 42px; }
+  #app.jan-mode .brand-ico { width: 40px; height: 40px; }
+  #app.jan-mode .cal-card { padding: 8px 12px 6px; }
+  #app.jan-mode .cal-head { margin-bottom: 2px; }
+  #app.jan-mode .nav-btn { width: 28px; height: 28px; }
+  #app.jan-mode #month-label { font-size: 19px; }
+  #app.jan-mode .wd { padding: 0 0 2px; }
+  #app.jan-mode .day, #app.jan-mode .day-slot { height: 44px; }
+  #app.jan-mode .day .circle { width: 36px; height: 36px; }
+  #app.jan-mode .day.done .circle { width: 41px; height: 41px; }
+  #app.jan-mode .day .disc { font-size: 14px; }
+  #app.jan-mode .day-bar { min-height: 24px; }
+  #app.jan-mode .list-card { padding: 8px 8px 8px; }
+  #app.jan-mode .task { height: 34px; }
+  #app.jan-mode .check { width: 23px; height: 23px; }
+  #app.jan-mode .task input { height: 30px; }
+  #app.jan-mode .share-btn { height: 38px; }
+  #app.jan-mode .hint { margin: 0 0 2px; }
 </style>
 </head>
 <body>
@@ -361,32 +362,7 @@
   </div>
 
   <section class="card list-card" aria-label="체크리스트">
-    <div id="tasks" class="parts">
-      <div class="part part-am" role="group" aria-label="🌞 오전 할 일">
-        <div class="sec-head">
-          <span class="sec-name"><span class="sec-ico" aria-hidden="true">🌞</span>오전</span>
-          <span class="sec-line" aria-hidden="true"></span>
-        </div>
-        <ol class="task-list">
-          <li class="task" data-i="0"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오전 할 일 1 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오전 할 일 1" aria-label="오전 할 일 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
-          <li class="task" data-i="1"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오전 할 일 2 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오전 할 일 2" aria-label="오전 할 일 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
-          <li class="task" data-i="2"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오전 할 일 3 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오전 할 일 3" aria-label="오전 할 일 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
-          <li class="task" data-i="3"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오전 할 일 4 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오전 할 일 4" aria-label="오전 할 일 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
-        </ol>
-      </div>
-      <div class="part part-pm" role="group" aria-label="🌙 오후 할 일">
-        <div class="sec-head">
-          <span class="sec-name"><span class="sec-ico" aria-hidden="true">🌙</span>오후</span>
-          <span class="sec-line" aria-hidden="true"></span>
-        </div>
-        <ol class="task-list">
-          <li class="task" data-i="4"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오후 할 일 1 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오후 할 일 1" aria-label="오후 할 일 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
-          <li class="task" data-i="5"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오후 할 일 2 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오후 할 일 2" aria-label="오후 할 일 2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
-          <li class="task" data-i="6"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오후 할 일 3 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오후 할 일 3" aria-label="오후 할 일 3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
-          <li class="task" data-i="7"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="오후 할 일 4 체크"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button><input type="text" placeholder="오후 할 일 4" aria-label="오후 할 일 4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" /></li>
-        </ol>
-      </div>
-    </div>
+    <div id="tasks"></div>
   </section>
 
   <div class="share-row">
@@ -697,8 +673,43 @@
   }
 
   /* ── 체크리스트 ── */
+  function isSplitDate(key) { return key.slice(0, 7) === '2027-01'; }
+  function taskRowHtml(i, label) {
+    return '<li class="task" data-i="' + i + '">'
+      + '<button type="button" class="check" role="checkbox" aria-checked="false" aria-label="' + label + ' 체크">'
+      + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.4"/></svg></button>'
+      + '<input type="text" placeholder="' + label + '" aria-label="' + label + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="60" />'
+      + '</li>';
+  }
+  var domSplit = null;
   function buildTasks() {
-    /* 🌞 오전 4줄 · 🌙 오후 4줄은 HTML 에 그대로 들어 있다 */
+    /* 2027년 1월만 🌞 오전 4줄 / 🌙 오후 4줄, 그 외 달은 기본 8줄 단일 리스트 */
+    var split = isSplitDate(selectedDate);
+    domSplit = split;
+    var appEl = document.getElementById('app');
+    if (appEl) appEl.classList.toggle('jan-mode', split);
+    var html = '';
+    if (split) {
+      var parts = [['am', '🌞', '오전', 0], ['pm', '🌙', '오후', 4]];
+      for (var p = 0; p < parts.length; p++) {
+        var k = parts[p], rowHtml = '';
+        for (var j = 0; j < PART_SIZE; j++) rowHtml += '\n          ' + taskRowHtml(k[3] + j, k[2] + ' 할 일 ' + (j + 1));
+        html += '      <div class="part part-' + k[0] + '" role="group" aria-label="' + k[2] + ' 할 일">\n'
+          + '        <div class="sec-head">\n'
+          + '          <span class="sec-name"><span class="sec-ico" aria-hidden="true">' + k[1] + '</span>' + k[2] + '</span>\n'
+          + '          <span class="sec-line" aria-hidden="true"></span>\n'
+          + '        </div>\n'
+          + '        <ol class="task-list">' + rowHtml + '\n        </ol>\n'
+          + '      </div>\n';
+      }
+      tasksEl.className = 'parts';
+    } else {
+      html = '<ol class="tasks">';
+      for (var n = 0; n < TASK_COUNT; n++) html += '\n' + taskRowHtml(n, '할 일 ' + (n + 1));
+      html += '\n</ol>';
+      tasksEl.className = '';
+    }
+    tasksEl.innerHTML = html;
     rows = Array.prototype.slice.call(tasksEl.querySelectorAll('.task'));
     inputs = rows.map(function (li) { return li.querySelector('input'); });
   }
@@ -725,6 +736,7 @@
     else { progressEl.textContent = st.done + ' / ' + st.total; progressEl.className = 'progress'; }
   }
   function syncTasks() {
+    if (domSplit !== isSplitDate(selectedDate)) buildTasks();
     var t = tasksOf(selectedDate), c = checksOf(selectedDate);
     for (var i = 0; i < TASK_COUNT; i++) {
       inputs[i].value = t[i];
@@ -825,23 +837,36 @@
     var d = parseYmd(selectedDate);
     var dateStr = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD_KO[d.getDay()] + ')';
     var t = tasksOf(selectedDate);
-    var am = [], pm = [];
-    for (var i = 0; i < TASK_COUNT; i++) {
-      var name = t[i].trim();
-      if (name === '') continue;
-      if (i < 4) am.push(name); else pm.push(name);
+    var head = '[' + SHARE_TITLE + ' · ' + dateStr + '] 오늘의 할 일 ' + SHARE_EMOJI;
+    var i, name;
+    if (isSplitDate(selectedDate)) {
+      /* 2027년 1월: [오전] / [오후] 로 나누어 */
+      var am = [], pm = [];
+      for (i = 0; i < TASK_COUNT; i++) {
+        name = t[i].trim();
+        if (name === '') continue;
+        if (i < PART_SIZE) am.push(name); else pm.push(name);
+      }
+      if (am.length === 0 && pm.length === 0) return null;
+      var out = [head];
+      if (am.length) {
+        out.push('[오전]');
+        for (i = 0; i < am.length; i++) out.push((i + 1) + '. ' + am[i]);
+      }
+      if (pm.length) {
+        out.push('[오후]');
+        for (i = 0; i < pm.length; i++) out.push((i + 1) + '. ' + pm[i]);
+      }
+      return out.join('\n');
     }
-    if (am.length === 0 && pm.length === 0) return null;
-    var out = ['[' + SHARE_TITLE + ' · ' + dateStr + '] 오늘의 할 일 ' + SHARE_EMOJI];
-    if (am.length) {
-      out.push('[오전]');
-      for (var a = 0; a < am.length; a++) out.push((a + 1) + '. ' + am[a]);
+    /* 그 외 달: 오전·오후 구분 없이 1. 2. 3. 단일 목록 */
+    var lines = [];
+    for (i = 0; i < TASK_COUNT; i++) {
+      name = t[i].trim();
+      if (name !== '') lines.push((lines.length + 1) + '. ' + name);
     }
-    if (pm.length) {
-      out.push('[오후]');
-      for (var b = 0; b < pm.length; b++) out.push((b + 1) + '. ' + pm[b]);
-    }
-    return out.join('\n');
+    if (lines.length === 0) return null;
+    return head + '\n' + lines.join('\n');
   }
   function legacyCopy(text) {
     try {

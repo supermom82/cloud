@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>✨ 엄마표 웹앱 바라기</title>
+<meta name="description" content="터치가 익숙한 아이들과 함께 쓰는 엄마표 웹앱 — ( ) 바라기, 스스로 자라는 배움의 기록" />
+<meta property="og:title" content="✨ 엄마표 웹앱 바라기" />
+<meta property="og:description" content="터치가 익숙한 아이들과 함께 쓰는 엄마표 웹앱 — ( ) 바라기, 스스로 자라는 배움의 기록" />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#FFF9EA" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="바라기" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+  :root{
+    --bg:#FFF9EA;
+    --card:#FFFFFF;
+    --line:#F6E4BD;
+    --ink:#3A2A1B;
+    --muted:#8A6C4A;
+    --amber:#C17E12;
+    --coral:#EE8E70;
+    --coral-t:#FFE9DF;
+    --yellow:#F2A61F;
+    --green:#5C8A3C;
+    --green-t:#EEF7E2;
+    --green-line:#CBE5B0;
+    --radius:24px;
+    --shadow:0 1px 2px rgba(140,100,30,.05), 0 8px 22px rgba(190,140,50,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Pretendard",-apple-system,BlinkMacSystemFont,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(420px 340px at 100% 0%, rgba(242,166,31,.22), rgba(242,166,31,0) 70%),
+      radial-gradient(460px 400px at 0% 100%, rgba(238,142,112,.20), rgba(238,142,112,0) 72%);
+  }
+  main{
+    position:relative;z-index:1;max-width:480px;margin:0 auto;
+    padding:calc(30px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- header ---------- */
+  header{text-align:center;padding:6px 4px 4px;}
+  .logo{
+    width:88px;height:88px;border-radius:26px;display:block;margin:0 auto 12px;
+    box-shadow:0 8px 20px rgba(190,140,50,.18);
+  }
+  h1{
+    margin:0;font-family:"Jua",sans-serif;font-weight:400;
+    font-size:31px;line-height:1.2;letter-spacing:-.01em;color:var(--ink);
+  }
+  h1 .em{font-family:"Noto Color Emoji",sans-serif;font-size:27px;vertical-align:1px;}
+  .tagline{
+    margin:12px auto 0;max-width:340px;
+    font-size:14px;font-weight:600;line-height:1.62;color:#7E6547;letter-spacing:-.01em;
+  }
+  .tagline b{color:#6F5639;font-weight:800;}
+  .tagline .blank-line{display:inline-block;margin-top:3px;font-size:13px;font-weight:600;color:#A08563;}
+  .tagline .blank-line::first-letter{font-family:"Jua",sans-serif;}
+
+  /* ---------- sections ---------- */
+  section{margin-top:26px;}
+  .sec-head{
+    display:flex;align-items:center;gap:9px;margin:0 2px 10px;
+    font-family:"Jua",sans-serif;font-weight:400;font-size:19px;color:#6B5337;letter-spacing:.01em;
+  }
+  .sec-head .em{font-family:"Noto Color Emoji",sans-serif;font-size:17px;}
+  .sec-head::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#F4DFB2,rgba(244,223,178,0));}
+  .sec-head.soon-head{color:#7A8A5C;}
+
+  .cards{display:flex;flex-direction:column;gap:11px;}
+  a.card,div.card{
+    display:flex;align-items:center;gap:13px;
+    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+    padding:13px 14px;box-shadow:var(--shadow);color:inherit;text-decoration:none;
+    transition:border-color .15s, background .15s, transform .12s;
+  }
+  a.card:hover,a.card:focus-visible{border-color:#F2CB7C;background:#FFFCF2;outline:none;}
+  a.card:active{transform:scale(.985);}
+  .ic{
+    flex:none;width:56px;height:56px;border-radius:17px;overflow:hidden;
+    border:2px solid #F3E3C3;background:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:30px;
+  }
+  .ic img{display:block;width:100%;height:100%;object-fit:cover;}
+  .ic.tone-yel{background:linear-gradient(150deg,#FFF3C9,#FFE08E);border-color:#F4C868;}
+  .ic.tone-coral{background:linear-gradient(150deg,#FFE4D6,#FFC9B3);border-color:#F7B79C;}
+  .ic.tone-green{background:linear-gradient(150deg,#E8F6DA,#C8E8B2);border-color:#A9D68C;}
+  .ic.tone-blue{background:linear-gradient(150deg,#E3F1FB,#C4E1F6);border-color:#9ECBEC;}
+  .ic.tone-lilac{background:linear-gradient(150deg,#F0E8FB,#DCCBF4);border-color:#C3AAE8;}
+  .tx{min-width:0;flex:1;display:flex;flex-direction:column;}
+  .nm{
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+    font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.3;color:var(--ink);
+  }
+  .nm .em{font-family:"Noto Color Emoji",sans-serif;font-size:15px;font-weight:400;}
+  .free{
+    font-size:10.5px;font-weight:800;color:#B36A4F;background:var(--coral-t);
+    border:1.5px solid #F7CDBB;padding:1px 8px;border-radius:999px;letter-spacing:0;line-height:1.5;
+  }
+  .ds{display:block;margin-top:3px;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.45;letter-spacing:-.02em;}
+  .go{
+    flex:none;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;
+    box-shadow:0 4px 10px rgba(238,142,112,.35);
+  }
+  .badge{
+    align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin-top:6px;
+    font-size:11px;font-weight:800;color:var(--green);background:var(--green-t);
+    border:1.5px solid var(--green-line);padding:2px 9px;border-radius:999px;letter-spacing:-.01em;
+  }
+  .badge .em{font-family:"Noto Color Emoji",sans-serif;font-size:10.5px;font-weight:400;}
+
+  /* 준비 중 카드: 살짝 차분하게 */
+  div.card.soon{background:#FFFDF7;border-style:dashed;box-shadow:none;}
+  div.card.soon .ic{opacity:.92;}
+  div.card.soon .nm{color:#6B5942;}
+
+  footer{
+    margin-top:34px;text-align:center;font-size:12px;color:#A58D6C;line-height:1.7;letter-spacing:-.01em;
+  }
+  footer .brand{font-family:"Jua",sans-serif;font-size:14px;color:#B0894E;letter-spacing:.01em;}
+  footer .em{font-family:"Noto Color Emoji",sans-serif;font-size:12px;}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="logo" src="./icons/icon-192.png" alt="엄마표 웹앱 바라기 로고" width="88" height="88" />
+    <h1><span class="em">✨</span> 엄마표 웹앱 바라기</h1>
+    <p class="tagline"><b>터치가 익숙한 아이들과 함께 쓰는 엄마표 웹앱</b><br><span class="blank-line">(&#12288;&#12288;&#12288;&#12288;) 바라기 — 스스로 자라는 배움의 기록</span></p>
+  </header>
+
+  <section aria-labelledby="sec-live">
+    <h2 class="sec-head" id="sec-live"><span class="em">🌱</span> 지금 바로 체험해 보세요 <span class="free">무료</span></h2>
+    <nav class="cards" aria-label="바로 쓸 수 있는 무료 웹앱">
+      <a class="card" href="../econ-puzzle/">
+        <span class="ic"><img src="./icons/econ-puzzle.png" alt="" width="56" height="56" /></span>
+        <span class="tx">
+          <span class="nm"><span class="em">🧩</span> 경제신문 낱말퍼즐</span>
+          <span class="ds">경제신문 가로세로 퍼즐 1~15회 · 직접 입력 채점 · A4 인쇄</span>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="./unit-play/">
+        <span class="ic"><img src="./icons/unit-play.png" alt="" width="56" height="56" /></span>
+        <span class="tx">
+          <span class="nm"><span class="em">📏</span> 그림 단위 놀이터</span>
+          <span class="ds">물병·저울·돋보기 자·그림 퀴즈로 익히는 들이·무게·길이</span>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="../cheonjamun/">
+        <span class="ic"><img src="./icons/cheonjamun.png" alt="" width="56" height="56" /></span>
+        <span class="tx">
+          <span class="nm"><span class="em">📜</span> 천자문 · 하루 한 구절</span>
+          <span class="ds">제1구~제25구 100자 · 따라 쓰기 · 퀴즈 · 낙관 도장</span>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </section>
+
+  <section aria-labelledby="sec-soon">
+    <h2 class="sec-head soon-head" id="sec-soon"><span class="em">🌱</span> 공개 체험판 준비 중</h2>
+    <div class="cards" aria-label="곧 공개될 웹앱">
+      <div class="card soon">
+        <span class="ic tone-yel" aria-hidden="true">🗓️</span>
+        <span class="tx">
+          <span class="nm">방학 루틴력</span>
+          <span class="ds">오전·오후 할 일 체크로 스스로 만드는 하루</span>
+          <span class="badge">공개 체험판 준비 중 <span class="em">🌱</span></span>
+        </span>
+      </div>
+      <div class="card soon">
+        <span class="ic tone-coral" aria-hidden="true">💌</span>
+        <span class="tx">
+          <span class="nm">엄마와의 교환일기</span>
+          <span class="ds">달력에 하루씩 주고받는 3~4문장 교환일기</span>
+          <span class="badge">공개 체험판 준비 중 <span class="em">🌱</span></span>
+        </span>
+      </div>
+      <div class="card soon">
+        <span class="ic tone-blue" aria-hidden="true">⌨️</span>
+        <span class="tx">
+          <span class="nm">신문 타자 연습</span>
+          <span class="ds">신문 낱말·문장으로 익히는 두벌식 타자 연습</span>
+          <span class="badge">공개 체험판 준비 중 <span class="em">🌱</span></span>
+        </span>
+      </div>
+      <div class="card soon">
+        <span class="ic tone-lilac" aria-hidden="true">📽️</span>
+        <span class="tx">
+          <span class="nm">꼬마 PPT 스튜디오</span>
+          <span class="ds">레벨별 미션으로 배우는 프레젠테이션</span>
+          <span class="badge">공개 체험판 준비 중 <span class="em">🌱</span></span>
+        </span>
+      </div>
+      <div class="card soon">
+        <span class="ic tone-green" aria-hidden="true">📰</span>
+        <span class="tx">
+          <span class="nm">초등 문해력 뉴스</span>
+          <span class="ds">뉴스 한 편 읽고 낭독·퀴즈·토론</span>
+          <span class="badge">공개 체험판 준비 중 <span class="em">🌱</span></span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand"><span class="em">✨</span> 엄마표 웹앱 바라기</div>
+    <div>설치 없이 링크로 바로 쓰는 무료 웹앱 · 하나씩 만들어 함께 써요</div>
+    <div>홈 화면에 추가하면 앱처럼 열려요 📱</div>
+  </footer>
+</main>
+</body>
+</html>

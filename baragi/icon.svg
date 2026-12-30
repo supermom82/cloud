@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#FFF4D8"/>
+  <circle cx="256" cy="256" r="196" fill="#FFF9EA"/>
+  <!-- sparkles -->
+  <path d="M132 128 l8 19 19 8 -19 8 -8 19 -8-19 -19-8 19-8z" fill="#F2A61F"/>
+  <path d="M386 104 l6 14 14 6 -14 6 -6 14 -6-14 -14-6 14-6z" fill="#EE8E70"/>
+  <!-- sprout -->
+  <path d="M256 300 C256 262 256 236 256 200" stroke="#6AA84F" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M256 224 C216 220 184 190 176 152 C220 150 252 178 256 224 Z" fill="#7DBA58"/>
+  <path d="M256 246 C294 244 326 216 334 176 C290 172 260 200 256 246 Z" fill="#5F9E44"/>
+  <!-- bowl -->
+  <ellipse cx="256" cy="296" rx="158" ry="38" fill="#F2A61F"/>
+  <ellipse cx="256" cy="296" rx="134" ry="28" fill="#B07C48"/>
+  <path d="M100 296 C108 398 166 430 256 430 C346 430 404 398 412 296 C374 324 138 324 100 296 Z" fill="#EE8E70"/>
+  <path d="M134 358 C152 400 192 416 256 416" stroke="#F7B6A0" stroke-width="14" fill="none" stroke-linecap="round"/>
+</svg>

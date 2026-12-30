@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="새아와 엄마와의 교환일기" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="manifest" href="manifest.webmanifest?v=20261230c" />
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261230c" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230c" />
+<link rel="manifest" href="manifest.webmanifest?v=20261230d" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261230d" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230d" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -101,6 +101,17 @@
   }
   .today-btn:hover { background: var(--accent-t); }
   .today-btn:active { transform: scale(.95); }
+  .print-btn {
+    height: 36px; padding: 0 14px; border-radius: 999px;
+    border: 1.6px solid var(--accent); background: var(--accent-t); color: var(--accent-d);
+    font-family: var(--jua); font-weight: 400; font-size: 15px; line-height: 1; letter-spacing: .01em;
+    white-space: nowrap; box-shadow: 0 1px 2px rgba(60, 40, 30, .05);
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    -webkit-appearance: none; appearance: none;
+    transition: background .15s, transform .1s;
+  }
+  .print-btn:hover { background: var(--accent-m); }
+  .print-btn:active { transform: scale(.95); }
   .icon-btn {
     width: 36px; height: 36px; padding: 0; border-radius: 50%;
     border: 1.5px solid var(--accent-m); background: var(--card); color: var(--accent-d);
@@ -344,6 +355,68 @@
   }
   .modal-close:hover { background: var(--accent-t); }
 
+  /* ── 인쇄 전용 레이아웃 (🖨️ 이달 인쇄 → A4 세로 1페이지에 4일분, 흰 바탕 + 은은한 테두리) ── */
+  #printSheet { display: none; }
+  .pp-page {
+    width: 186mm; height: 272mm; overflow: hidden; box-sizing: border-box;
+    display: flex; flex-direction: column;
+    background: #fff; color: #2B2320;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.45; word-break: keep-all;
+  }
+  .pp-head {
+    flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 4mm;
+    padding: 0 0 2mm; margin-bottom: 2.8mm;
+    border-bottom: .45mm solid var(--accent-m);
+    font-size: 8pt; font-weight: 700; color: var(--muted);
+  }
+  .pp-head-title { font-family: var(--jua); font-weight: 400; font-size: 11pt; color: var(--ink); }
+  .pp-head-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pp-days { flex: none; display: flex; flex-direction: column; gap: 2.6mm; }
+  .pp-day {
+    height: 63mm; overflow: hidden; box-sizing: border-box;
+    border: .35mm solid #E9DDD4; border-radius: 3mm;
+    padding: 2.4mm 3.2mm 2.2mm;
+    display: flex; flex-direction: column; background: #fff;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .pp-day.both { border-color: var(--accent-m); }
+  .pp-day-head { flex: none; display: flex; align-items: center; gap: 2.4mm; margin-bottom: 1.6mm; }
+  .pp-date { font-family: var(--jua); font-weight: 400; font-size: 11.5pt; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+  .pp-badge {
+    display: inline-flex; align-items: center; gap: 1.2mm;
+    padding: .5mm 2mm .5mm .8mm; border-radius: 999px;
+    border: .3mm solid var(--accent-m); background: var(--accent-t);
+    font-size: 7.5pt; font-weight: 800; color: var(--accent-d); line-height: 1.2; white-space: nowrap;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .pp-stk { width: 4.6mm; height: 4.6mm; display: inline-block; }
+  .pp-stk svg { display: block; width: 100%; height: 100%; }
+  .pp-cols { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.6mm; }
+  .pp-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding-left: 2.4mm; border-left: .4mm solid var(--line); }
+  .pp-col.kid { border-left-color: var(--accent-m); }
+  .pp-col.mom { border-left-color: #EBCB5A; }
+  .pp-col-title { flex: none; font-family: var(--jua); font-weight: 400; font-size: 9.5pt; line-height: 1.25; margin-bottom: 1mm; white-space: nowrap; }
+  .pp-col.kid .pp-col-title { color: var(--accent-d); }
+  .pp-col.mom .pp-col-title { color: #9F700E; }
+  .pp-text {
+    flex: 1 1 auto; min-height: 0; overflow: hidden;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+    font-size: 9.4pt; line-height: 1.52; color: #302925; font-weight: 500;
+  }
+  .pp-empty { color: #B7AAA1; font-weight: 600; font-size: 8.4pt; }
+  .pp-memo {
+    flex: none; margin-top: 2.6mm; padding: 1.8mm 3mm 1.6mm;
+    border: .35mm dashed var(--accent-m); border-radius: 2.4mm; background: #FFFDF5;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .pp-memo-title { font-family: var(--jua); font-weight: 400; font-size: 9pt; line-height: 1.3; color: var(--ink); margin-bottom: .6mm; }
+  .pp-memo-text {
+    max-height: 16mm; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere;
+    font-size: 8.4pt; line-height: 1.45; color: #453A34; font-weight: 500;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .day.just-done .circle, .memo.shake { animation: none; }
     .toast, .save-ind { transition: none; }
@@ -356,11 +429,14 @@
     .cal-card, .diary-main, .side-memo { width: 100%; min-width: 0; }
     .diary-main { gap: 10px; }
     .top { min-height: 38px; }
-    h1 { font-size: clamp(18px, 5.1vw, 24px); }
+    h1 { font-size: clamp(16px, 4.3vw, 24px); }
     .brand { gap: 7px; }
     .brand-ico { width: 38px; height: 38px; }
     .top-actions { gap: 6px; }
-    .today-btn { height: 33px; padding: 0 12px; font-size: 14px; }
+    .today-btn { height: 33px; padding: 0 11px; font-size: 14px; }
+    .print-btn { height: 33px; width: 33px; padding: 0; font-size: 14px; }
+    .print-btn .pr-txt { display: none; }
+    .print-btn .pr-ico { font-size: 15px; line-height: 1; }
     .icon-btn { width: 33px; height: 33px; }
     .cal-card { padding: 10px 10px 8px; border-radius: 20px; }
     .cal-head { gap: 10px; }
@@ -395,6 +471,17 @@
     .modal-title { font-size: 19px; }
     .modal-actions { gap: 6px; }
   }
+
+  /* ── 인쇄(A4 세로) ── */
+  @media print {
+    @page { size: A4 portrait; margin: 12mm; }
+    html, body { background: #fff !important; }
+    body { margin: 0 !important; min-height: 0 !important; overflow: visible !important; }
+    #app, #toast, .confetti, #share-modal { display: none !important; }
+    #printSheet { display: block !important; }
+    #printSheet .pp-page { break-after: page; page-break-after: always; }
+    #printSheet .pp-page:last-child { break-after: auto; page-break-after: auto; }
+  }
 </style>
 </head>
 <body>
@@ -406,6 +493,7 @@
     </div>
     <div class="top-actions">
       <button type="button" id="today-btn" class="today-btn" aria-label="오늘로 이동" title="오늘로 이동">오늘</button>
+      <button type="button" id="print-btn" class="print-btn" aria-label="이달 인쇄" title="이번 달 일기를 A4 한 장에 4일씩 인쇄"><span class="pr-ico" aria-hidden="true">🖨️</span> <span class="pr-txt">이달 인쇄</span></button>
       <button type="button" id="sound-btn" class="icon-btn" aria-label="소리 끄기" aria-pressed="true" title="소리 켜기/끄기">
         <svg class="ico-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.6 7.6 0 0 1 0 11"/>
@@ -495,6 +583,7 @@
   </div>
 </div>
 
+<div id="printSheet" aria-hidden="true"></div>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -596,6 +685,8 @@
   var notifyMomBtn = document.getElementById('notify-mom');
   var notifyKidBtn = document.getElementById('notify-kid');
   var soundBtn = document.getElementById('sound-btn');
+  var printBtn = document.getElementById('print-btn');
+  var printSheet = document.getElementById('printSheet');
   var toastEl = document.getElementById('toast');
   var modal = document.getElementById('share-modal');
   var shareTitle = document.getElementById('share-title');
@@ -867,6 +958,115 @@
     syncSound();
     if (state.sound) playChime();
   });
+
+  /* ── 🖨️ 이달 인쇄: 보고 있는 달의 작성된 일기를 A4 1페이지 4일분으로 ── */
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function monthPrintKeys() {
+    var prefix = viewYear + '-' + pad2(viewMonth + 1) + '-';
+    var keys = [];
+    Object.keys(days).forEach(function (k) {
+      if (k.indexOf(prefix) !== 0) return;
+      var v = days[k] || {};
+      if ((v.kid && v.kid.trim()) || (v.mom && v.mom.trim())) keys.push(k);
+    });
+    keys.sort();
+    return keys;
+  }
+  function fitPrintText() {
+    var texts = printSheet.querySelectorAll('.pp-text');
+    for (var i = 0; i < texts.length; i++) {
+      var el = texts[i];
+      if (el.querySelector('.pp-empty')) continue;
+      var fs = 9.4;
+      for (var k = 0; k < 14 && el.scrollHeight > el.clientHeight + 1; k++) {
+        fs -= 0.3;
+        if (fs < 6.4) break;
+        el.style.fontSize = fs.toFixed(1) + 'pt';
+      }
+    }
+  }
+  function addPrintMemo() {
+    var memoText = quickNote.value.trim();
+    if (!memoText) return;
+    var pages = printSheet.querySelectorAll('.pp-page');
+    if (!pages.length) return;
+    var last = pages[pages.length - 1];
+    var memo = document.createElement('div');
+    memo.className = 'pp-memo';
+    var t = document.createElement('div');
+    t.className = 'pp-memo-title';
+    t.textContent = '📝 작은 메모장';
+    var b = document.createElement('div');
+    b.className = 'pp-memo-text';
+    b.textContent = memoText;
+    memo.appendChild(t); memo.appendChild(b);
+    last.appendChild(memo);
+    var limit = last.getBoundingClientRect().bottom + 0.5;
+    if (memo.getBoundingClientRect().bottom > limit) { memo.remove(); return; }
+    var fs = 8.4;
+    for (var k = 0; k < 10 && b.scrollHeight > b.clientHeight + 1; k++) {
+      fs -= 0.3;
+      if (fs < 6.4) break;
+      b.style.fontSize = fs.toFixed(1) + 'pt';
+    }
+    if (memo.getBoundingClientRect().bottom > limit) memo.remove();
+  }
+  function buildPrintSheet() {
+    var keys = monthPrintKeys();
+    if (!keys.length) { printSheet.innerHTML = ''; return 0; }
+    var totalPages = Math.ceil(keys.length / 4);
+    var ym = viewYear + '년 ' + (viewMonth + 1) + '월';
+    var html = '';
+    for (var p = 0; p < totalPages; p++) {
+      var chunk = keys.slice(p * 4, p * 4 + 4);
+      html += '<section class="pp-page" data-page="' + (p + 1) + '" data-pages="' + totalPages + '">';
+      html += '<header class="pp-head"><span class="pp-head-title">' + escapeHtml(ym + ' · ' + TITLE) + '</span>'
+            + '<span class="pp-head-num">(' + (p + 1) + ' / ' + totalPages + '쪽)</span></header>';
+      html += '<div class="pp-days">';
+      for (var i = 0; i < chunk.length; i++) {
+        var key = chunk[i];
+        var d = parseYmd(key);
+        var v = days[key] || {};
+        var kid = (v.kid || '').trim();
+        var mom = (v.mom || '').trim();
+        var both = !!(kid && mom);
+        html += '<article class="pp-day' + (both ? ' both' : '') + '" data-date="' + key + '">';
+        html += '<div class="pp-day-head"><span class="pp-date">' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD_KO[d.getDay()] + ')</span>';
+        if (both) html += '<span class="pp-badge"><span class="pp-stk" aria-hidden="true">' + STICKER_SVG + '</span>교환 완성</span>';
+        html += '</div>';
+        html += '<div class="pp-cols">';
+        html += '<div class="pp-col kid"><div class="pp-col-title">' + escapeHtml(KID_TITLE) + '</div><div class="pp-text">'
+              + (kid ? escapeHtml(kid) : '<span class="pp-empty">아직 쓰지 않았어요</span>') + '</div></div>';
+        html += '<div class="pp-col mom"><div class="pp-col-title">오늘의 주희가</div><div class="pp-text">'
+              + (mom ? escapeHtml(mom) : '<span class="pp-empty">아직 답장 전이에요</span>') + '</div></div>';
+        html += '</div></article>';
+      }
+      html += '</div></section>';
+    }
+    printSheet.innerHTML = html;
+    /* 화면 밖에서 잠깐 레이아웃을 잡아(인쇄 폭 186mm = A4 − 좌우 12mm) 긴 글은 글씨를 자동 축소하고, 메모장은 자리가 있을 때만 붙인다 */
+    printSheet.style.cssText = 'display:block;position:fixed;left:-100000px;top:0;width:186mm;visibility:hidden;pointer-events:none;';
+    try {
+      fitPrintText();
+      addPrintMemo();
+    } finally {
+      printSheet.style.cssText = '';
+    }
+    return keys.length;
+  }
+  function printMonth() {
+    var n = buildPrintSheet();
+    if (!n) {
+      showToast('이번 달에 작성된 일기가 아직 없어요 ✏️', 2600);
+      return;
+    }
+    window.print();
+  }
+  printBtn.addEventListener('click', printMonth);
 
   /* ── 알림 보내기 ── */
   var pendingRole = null;

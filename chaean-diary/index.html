@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="채안이와 엄마와의 교환일기" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="manifest" href="manifest.webmanifest?v=20261230b" />
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261230b" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230b" />
+<link rel="manifest" href="manifest.webmanifest?v=20261230c" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261230c" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230c" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -58,13 +58,26 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   #app {
-    max-width: 1020px;
+    max-width: 1180px;
     margin: 0 auto;
     padding: calc(14px + env(safe-area-inset-top)) 24px calc(12px + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
+
+  /* ── 데스크탑 좌우 2컬럼: 왼쪽(아담한 달력 + 작은 메모장) / 오른쪽(일기장 메인) ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 328px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 18px;
+    row-gap: 12px;
+    align-items: start;
+  }
+  .cal-card { grid-column: 1; grid-row: 1; }
+  .side-memo { grid-column: 1; grid-row: 2; align-self: stretch; }
+  .diary-main { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
   /* ── 상단 헤더 ── */
   .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; }
@@ -103,65 +116,66 @@
 
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 
-  /* ── 달력 ── */
-  .cal-card { width: 100%; max-width: 640px; margin: 0 auto; padding: 14px 20px 10px; }
-  .cal-head { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  /* ── 달력 (왼쪽 사이드바용 아담한 크기) ── */
+  .cal-card { width: 100%; padding: 12px 14px 8px; }
+  .cal-head { display: flex; align-items: center; justify-content: center; gap: 10px; }
   .nav-btn {
-    width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%;
+    width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
     background: var(--accent-t); color: var(--accent-d);
     display: flex; align-items: center; justify-content: center;
     -webkit-appearance: none; appearance: none;
     transition: background .15s, transform .1s;
   }
+  .nav-btn svg { width: 14px; height: 14px; }
   .nav-btn:hover { background: var(--accent-m); }
   .nav-btn:active { transform: scale(.9); }
-  .cal-title { display: flex; flex-direction: column; align-items: center; min-width: 216px; }
-  #year-label { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .1em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .cal-title { display: flex; flex-direction: column; align-items: center; min-width: 150px; }
+  #year-label { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .1em; line-height: 1.2; font-variant-numeric: tabular-nums; }
   #month-label {
-    margin: 0; font-family: var(--jua); font-weight: 400; font-size: 27px; line-height: 1.25;
+    margin: 0; font-family: var(--jua); font-weight: 400; font-size: 21px; line-height: 1.25;
     letter-spacing: 0; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums;
   }
   .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 4px; }
-  .wd { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 2px 0 5px; letter-spacing: .05em; }
+  .wd { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 2px 0 3px; letter-spacing: .05em; }
   .wd.sun { color: var(--accent-d); }
-  .day-slot, .day { height: 45px; }
+  .day-slot, .day { height: 34px; }
   .day {
     position: relative; display: flex; align-items: center; justify-content: center;
     border: 0; padding: 0; background: transparent; -webkit-appearance: none; appearance: none;
   }
   .day .circle {
-    position: relative; width: 38px; height: 38px; border-radius: 50%;
+    position: relative; width: 30px; height: 30px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: #fff; border: 1.6px solid var(--line);
+    background: #fff; border: 1.4px solid var(--line);
     transition: background .15s, border-color .15s, box-shadow .15s, transform .1s;
   }
   .day:hover .circle { border-color: var(--accent-m); }
   .day:active .circle { transform: scale(.93); }
-  .day .disc { font-size: 14.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1; }
+  .day .disc { font-size: 12.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1; }
   .day.today .disc { color: var(--accent-d); }
   .day.today::after {
-    content: ""; position: absolute; left: 50%; bottom: -1px; width: 5px; height: 5px; margin-left: -2.5px;
+    content: ""; position: absolute; left: 50%; bottom: 0; width: 4px; height: 4px; margin-left: -2px;
     border-radius: 50%; background: var(--accent-d);
   }
-  .day.selected .circle { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 5px var(--accent); }
+  .day.selected .circle { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
   .day.written-kid .circle { background: var(--accent-t); border-color: var(--accent); }
   .day.written-kid .disc { color: var(--accent-d); font-weight: 800; }
   .day.written-mom .circle { background: var(--mom-bg); border-color: var(--accent-d); }
   .day.written-mom .disc { color: var(--ink); font-weight: 800; }
   .day .badge {
-    position: absolute; right: -4px; bottom: -4px; width: 19px; height: 19px; border-radius: 50%;
-    background: #fff; border: 1.5px solid var(--card); box-shadow: 0 1px 2px rgba(120, 80, 50, .18);
+    position: absolute; right: -3px; bottom: -3px; width: 15px; height: 15px; border-radius: 50%;
+    background: #fff; border: 1.2px solid var(--card); box-shadow: 0 1px 2px rgba(120, 80, 50, .18);
     display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none;
   }
   .day .badge svg { display: block; width: 100%; height: 100%; }
-  .day .badge.heart { font-size: 11px; line-height: 1; overflow: visible; }
-  .day.done .circle { width: 42px; height: 42px; background: transparent; border: 0; }
+  .day .badge.heart { font-size: 9px; line-height: 1; overflow: visible; }
+  .day.done .circle { width: 34px; height: 34px; background: transparent; border: 0; }
   .day.done .stk { display: block; width: 100%; height: 100%; transform: rotate(var(--tilt, 0deg)); filter: drop-shadow(0 2px 2px rgba(120, 80, 50, .2)); }
   .day.done .stk svg { display: block; width: 100%; height: 100%; }
   .day.done .num {
-    position: absolute; top: -3px; left: -3px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px;
-    background: #fff; border: 1.5px solid var(--accent-m); color: var(--accent-d);
-    font-size: 10px; font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center;
+    position: absolute; top: -2px; left: -2px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 999px;
+    background: #fff; border: 1.2px solid var(--accent-m); color: var(--accent-d);
+    font-size: 9px; font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center;
     font-variant-numeric: tabular-nums; z-index: 1;
   }
   .day.just-done .circle { animation: stampPop .36s cubic-bezier(.22, 1.6, .36, 1) both; }
@@ -171,15 +185,15 @@
     100% { transform: scale(1) rotate(0deg); }
   }
   .cal-legend {
-    display: flex; align-items: center; justify-content: center; gap: 18px;
-    margin-top: 4px; padding-top: 8px; border-top: 1.5px dashed var(--line);
-    font-size: 12px; font-weight: 700; color: var(--muted);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 3px; padding-top: 6px; border-top: 1.5px dashed var(--line);
+    font-size: 10.5px; font-weight: 700; color: var(--muted);
   }
-  .lg { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-  .lg-ico { width: 19px; height: 19px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .lg { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+  .lg-ico { width: 15px; height: 15px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; border: 1px solid var(--line); }
   .lg-ico svg { display: block; width: 100%; height: 100%; }
-  .lg-ico.heart { font-size: 12px; border: 0; overflow: visible; }
-  .lg-ico.big { width: 22px; height: 22px; border: 0; overflow: visible; filter: drop-shadow(0 1px 1px rgba(120, 80, 50, .2)); }
+  .lg-ico.heart { font-size: 10px; border: 0; overflow: visible; }
+  .lg-ico.big { width: 18px; height: 18px; border: 0; overflow: visible; filter: drop-shadow(0 1px 1px rgba(120, 80, 50, .2)); }
 
   /* ── 색종이 ── */
   .confetti { position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; overflow: hidden; z-index: 160; }
@@ -230,7 +244,7 @@
   }
   .save-ind.show { opacity: 1; transform: translateY(0); }
   .note {
-    display: block; width: 100%; height: 150px; resize: none; border: 0; outline: none;
+    display: block; width: 100%; height: 400px; resize: none; border: 0; outline: none;
     background-color: transparent;
     background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, var(--rule) 29px, var(--rule) 30px);
     background-attachment: local;
@@ -242,6 +256,23 @@
   .memo-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
   .count { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
   .tip { font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+  /* ── 작은 메모장 (왼쪽 컬럼 아래 · 날짜와 무관한 자유 메모) ── */
+  .side-memo {
+    padding: 12px 14px 8px; display: flex; flex-direction: column; min-width: 0;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--mom-bg) 100%);
+  }
+  .side-memo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; min-height: 24px; }
+  .side-memo-title {
+    margin: 0; display: flex; align-items: center; gap: 6px;
+    font-family: var(--jua); font-weight: 400; font-size: 18px; line-height: 1.25; color: var(--ink);
+    letter-spacing: 0; white-space: nowrap;
+  }
+  .side-memo .note {
+    flex: 1 1 auto; height: auto; min-height: 110px;
+    font-size: 15px; line-height: 26px;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 25px, var(--rule) 25px, var(--rule) 26px);
+  }
 
   /* ── 아랫단 알림 버튼 2종 ── */
   .notify-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -318,9 +349,12 @@
     .toast, .save-ind { transition: none; }
   }
 
-  /* ── 모바일(390px)에서도 세로로 깨지지 않게 ── */
+  /* ── 모바일(390px)에서도 세로로 깨지지 않게: 1열 스택(달력 → 일기장 → 알림 버튼 → 작은 메모장) ── */
   @media (max-width: 760px) {
     #app { padding: calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)); gap: 10px; }
+    .layout { display: flex; flex-direction: column; gap: 10px; }
+    .cal-card, .diary-main, .side-memo { width: 100%; min-width: 0; }
+    .diary-main { gap: 10px; }
     .top { min-height: 38px; }
     h1 { font-size: clamp(18px, 5.1vw, 24px); }
     .brand { gap: 7px; }
@@ -333,11 +367,15 @@
     .cal-title { min-width: 178px; }
     #month-label { font-size: 23px; }
     .nav-btn { width: 32px; height: 32px; }
+    .nav-btn svg { width: 16px; height: 16px; }
     .wd { font-size: 11px; padding: 1px 0 4px; }
-    .day-slot, .day { height: 42px; }
-    .day .circle { width: 35px; height: 35px; }
+    .day-slot, .day { height: 40px; }
+    .day .circle { width: 34px; height: 34px; }
     .day .disc { font-size: 13.5px; }
-    .day.done .circle { width: 40px; height: 40px; }
+    .day.done .circle { width: 38px; height: 38px; }
+    .day .badge { width: 17px; height: 17px; }
+    .day .badge.heart { font-size: 10px; }
+    .day.done .num { min-width: 17px; height: 17px; font-size: 10px; }
     .cal-legend { gap: 10px; font-size: 11px; padding-top: 7px; }
     .lg-ico { width: 17px; height: 17px; }
     .lg-ico.big { width: 20px; height: 20px; }
@@ -348,6 +386,8 @@
     .memo { padding: 12px 14px 8px; border-radius: 18px; }
     .memo-title { font-size: 20px; }
     .note { height: 120px; font-size: 16px; }
+    .side-memo { padding: 12px 14px 8px; border-radius: 18px; }
+    .side-memo .note { flex: none; height: 120px; min-height: 0; }
     .notify-row { gap: 8px; }
     .notify-btn { height: 50px; border-radius: 16px; padding: 0 4px; gap: 5px; font-size: 14.5px; }
     .modal { padding: 14px; }
@@ -377,6 +417,7 @@
     </div>
   </header>
 
+  <div class="layout">
   <section class="cal-card card" aria-label="교환일기 달력">
     <div class="cal-head">
       <button type="button" id="prev-month" class="nav-btn" aria-label="이전 달">
@@ -398,13 +439,14 @@
     </div>
   </section>
 
+  <main class="diary-main">
   <div class="day-bar">
     <h2 id="day-label">12월 30일 (수) · 오늘</h2>
     <span class="day-rule" aria-hidden="true"></span>
     <span id="day-status" class="day-status">아직 비어 있어요</span>
   </div>
 
-  <main class="memo-row">
+  <div class="memo-row">
     <article class="memo card" id="memo-kid">
       <header class="memo-head">
         <h3 class="memo-title" id="kid-title"><span class="memo-ico" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF3C2" stroke="#EBBE45" stroke-width="2.5"/><g fill="#FFD65C" stroke="#D6961C" stroke-width="2.9" stroke-linejoin="round"> <path d="M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z"/> <path d="M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z"/> <path d="M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z"/> </g> <circle cx="60" cy="67" r="38" fill="#FFD352" stroke="#D6961C" stroke-width="3"/> <ellipse cx="45" cy="49" rx="11" ry="6" fill="#FFECA8" opacity=".75" transform="rotate(-28 45 49)"/> <ellipse cx="47" cy="64" rx="4.1" ry="5.2" fill="#463224"/><ellipse cx="73" cy="64" rx="4.1" ry="5.2" fill="#463224"/> <circle cx="48.4" cy="62.1" r="1.5" fill="#FFFFFF"/><circle cx="74.4" cy="62.1" r="1.5" fill="#FFFFFF"/> <circle cx="39" cy="78" r="5.6" fill="#FF9860" opacity=".8"/><circle cx="81" cy="78" r="5.6" fill="#FF9860" opacity=".8"/> <path d="M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z" fill="#E8872B" stroke="#D4761F" stroke-width="1.7" stroke-linejoin="round"/> <path d="M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z" fill="#F99B3A" stroke="#DD7E24" stroke-width="1.8" stroke-linejoin="round"/></svg></span>오늘의 채안이가</h3>
@@ -430,12 +472,27 @@
         <span class="tip">하루에 한 번, 짧게라도 💌</span>
       </footer>
     </article>
-  </main>
+  </div>
 
   <section class="notify-row" aria-label="알림 보내기">
     <button type="button" id="notify-mom" class="notify-btn" aria-label="채안이가 쓴 오늘의 일기를 엄마에게 알리기">💛 엄마에게 알림</button>
     <button type="button" id="notify-kid" class="notify-btn" aria-label="엄마가 쓴 오늘의 일기를 채안이에게 알리기">🐥 채안이에게 알림</button>
   </section>
+  </main>
+
+  <section class="side-memo card" aria-label="작은 메모장">
+    <header class="side-memo-head">
+      <h3 class="side-memo-title"><span aria-hidden="true">📝</span>작은 메모장</h3>
+      <span class="save-ind" id="save-quick" role="status" aria-live="polite"></span>
+    </header>
+    <label class="sr-only" for="quick-note">작은 메모장</label>
+    <textarea id="quick-note" class="note" rows="4" maxlength="500" placeholder="생각날 때 아무거나 적어 두는 메모장이에요." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <footer class="memo-foot">
+      <span class="count" id="count-quick">0자</span>
+      <span class="tip">날짜와 상관없이 계속 남아 있어요</span>
+    </footer>
+  </section>
+  </div>
 </div>
 
 <div class="confetti" id="confetti" aria-hidden="true"></div>
@@ -465,6 +522,7 @@
   var EMOJI = "🐥";
   var STORE_KEY = "chaean_diary_v1";
   var SOUND_KEY = STORE_KEY + '_sound';
+  var QUICK_KEY = STORE_KEY + '_memo';
   var STICKER_SVG = "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><circle cx=\"60\" cy=\"60\" r=\"57\" fill=\"#FFF3C2\" stroke=\"#EBBE45\" stroke-width=\"2.5\"/><g fill=\"#FFD65C\" stroke=\"#D6961C\" stroke-width=\"2.9\" stroke-linejoin=\"round\"> <path d=\"M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z\"/> <path d=\"M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z\"/> <path d=\"M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z\"/> </g> <circle cx=\"60\" cy=\"67\" r=\"38\" fill=\"#FFD352\" stroke=\"#D6961C\" stroke-width=\"3\"/> <ellipse cx=\"45\" cy=\"49\" rx=\"11\" ry=\"6\" fill=\"#FFECA8\" opacity=\".75\" transform=\"rotate(-28 45 49)\"/> <ellipse cx=\"47\" cy=\"64\" rx=\"4.1\" ry=\"5.2\" fill=\"#463224\"/><ellipse cx=\"73\" cy=\"64\" rx=\"4.1\" ry=\"5.2\" fill=\"#463224\"/> <circle cx=\"48.4\" cy=\"62.1\" r=\"1.5\" fill=\"#FFFFFF\"/><circle cx=\"74.4\" cy=\"62.1\" r=\"1.5\" fill=\"#FFFFFF\"/> <circle cx=\"39\" cy=\"78\" r=\"5.6\" fill=\"#FF9860\" opacity=\".8\"/><circle cx=\"81\" cy=\"78\" r=\"5.6\" fill=\"#FF9860\" opacity=\".8\"/> <path d=\"M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z\" fill=\"#E8872B\" stroke=\"#D4761F\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/> <path d=\"M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z\" fill=\"#F99B3A\" stroke=\"#DD7E24\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg>";
   var EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var WD_KO = ['일', '월', '화', '수', '목', '금', '토'];
@@ -502,6 +560,12 @@
   function saveSound() {
     try { localStorage.setItem(SOUND_KEY, state.sound ? '1' : '0'); } catch (e) {}
   }
+  function loadQuick() {
+    try { var v = localStorage.getItem(QUICK_KEY); return typeof v === 'string' ? v : ''; } catch (e) { return ''; }
+  }
+  function saveQuickNote() {
+    try { localStorage.setItem(QUICK_KEY, quickNote.value); } catch (e) {}
+  }
 
   var days = loadDays();
   var state = { sound: loadSound() };
@@ -526,6 +590,9 @@
   var saveMom = document.getElementById('save-mom');
   var countKid = document.getElementById('count-kid');
   var countMom = document.getElementById('count-mom');
+  var quickNote = document.getElementById('quick-note');
+  var saveQuick = document.getElementById('save-quick');
+  var countQuick = document.getElementById('count-quick');
   var notifyMomBtn = document.getElementById('notify-mom');
   var notifyKidBtn = document.getElementById('notify-kid');
   var soundBtn = document.getElementById('sound-btn');
@@ -710,6 +777,7 @@
   function updateCounts() {
     countKid.textContent = kidNote.value.length + '자';
     countMom.textContent = momNote.value.length + '자';
+    countQuick.textContent = quickNote.value.length + '자';
   }
   function syncMemos() {
     var v = days[selectedDate] || {};
@@ -784,6 +852,15 @@
   });
   kidNote.addEventListener('input', function () { onNoteInput('kid'); });
   momNote.addEventListener('input', function () { onNoteInput('mom'); });
+  var quickTimer = null;
+  quickNote.addEventListener('input', function () {
+    saveQuickNote();
+    updateCounts();
+    saveQuick.textContent = '✓ 저장됨';
+    saveQuick.classList.add('show');
+    if (quickTimer) clearTimeout(quickTimer);
+    quickTimer = setTimeout(function () { saveQuick.classList.remove('show'); }, 1800);
+  });
   soundBtn.addEventListener('click', function () {
     state.sound = !state.sound;
     saveSound();
@@ -936,6 +1013,7 @@
     closeModal();
   });
 
+  quickNote.value = loadQuick();
   syncSound();
   renderCalendar();
   renderDayBar();

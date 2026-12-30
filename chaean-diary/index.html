@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>채안이와 엄마와의 교환일기</title>
+<meta name="description" content="채안이와 엄마가 하루에 3~4문장씩 주고받는 컴퓨터용 교환일기" />
+<meta name="theme-color" content="#FFF9EA" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="채안이와 엄마와의 교환일기" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="manifest" href="manifest.webmanifest?v=20261230a" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261230a" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+  :root {
+    --bg: #FFF9EA;
+    --glow: #FFF0C2;
+    --card: #FFFFFF;
+    --line: #F3E6C3;
+    --ink: #3D3120;
+    --ink-2: #5C4B2E;
+    --muted: #A3906C;
+    --accent: #F2A61F;
+    --accent-d: #C17F0C;
+    --accent-t: #FFF3CC;
+    --accent-m: #F4D57E;
+    --rule: #F0E4C4;
+    --placeholder: #CDBB96;
+    --mom-bg: #FFF5D6;
+    --hint: #8E5E12;
+    --radius: 22px;
+    --jua: 'Jua', 'Noto Sans KR', sans-serif;
+    --shadow: 0 1px 2px rgba(60, 40, 30, .04), 0 6px 18px rgba(60, 40, 30, .055);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: radial-gradient(120% 44% at 50% 0%, var(--glow) 0%, rgba(255, 255, 255, 0) 70%);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.45;
+    word-break: keep-all;
+    overflow-x: hidden;
+  }
+  button, textarea { font-family: inherit; }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:focus-visible { outline: 2.5px solid var(--accent-d); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  #app {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: calc(14px + env(safe-area-inset-top)) 24px calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ── 상단 헤더 ── */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1 1 auto; }
+  .brand-ico { flex: none; width: 46px; height: 46px; display: block; filter: drop-shadow(0 2px 2px rgba(120, 80, 50, .14)); }
+  .brand-ico svg { display: block; width: 100%; height: 100%; }
+  h1 {
+    margin: 0; min-width: 0;
+    font-family: var(--jua); font-weight: 400;
+    font-size: clamp(17px, 4.7vw, 29px);
+    line-height: 1.22; letter-spacing: -.01em; color: var(--ink); white-space: nowrap;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+  .today-btn {
+    height: 36px; padding: 0 16px; border-radius: 999px;
+    border: 1.6px solid var(--accent-m); background: var(--card); color: var(--accent-d);
+    font-family: var(--jua); font-weight: 400; font-size: 15px; line-height: 1; letter-spacing: .01em;
+    box-shadow: 0 1px 2px rgba(60, 40, 30, .05);
+    -webkit-appearance: none; appearance: none;
+    transition: background .15s, transform .1s;
+  }
+  .today-btn:hover { background: var(--accent-t); }
+  .today-btn:active { transform: scale(.95); }
+  .icon-btn {
+    width: 36px; height: 36px; padding: 0; border-radius: 50%;
+    border: 1.5px solid var(--accent-m); background: var(--card); color: var(--accent-d);
+    display: flex; align-items: center; justify-content: center;
+    -webkit-appearance: none; appearance: none;
+    transition: background .15s, transform .1s;
+  }
+  .icon-btn:active { transform: scale(.92); }
+  .icon-btn .ico-off { display: none; }
+  .icon-btn.off { background: var(--accent-t); color: var(--muted); border-color: var(--line); }
+  .icon-btn.off .ico-on { display: none; }
+  .icon-btn.off .ico-off { display: block; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  /* ── 달력 ── */
+  .cal-card { width: 100%; max-width: 640px; margin: 0 auto; padding: 14px 20px 10px; }
+  .cal-head { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .nav-btn {
+    width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%;
+    background: var(--accent-t); color: var(--accent-d);
+    display: flex; align-items: center; justify-content: center;
+    -webkit-appearance: none; appearance: none;
+    transition: background .15s, transform .1s;
+  }
+  .nav-btn:hover { background: var(--accent-m); }
+  .nav-btn:active { transform: scale(.9); }
+  .cal-title { display: flex; flex-direction: column; align-items: center; min-width: 216px; }
+  #year-label { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .1em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  #month-label {
+    margin: 0; font-family: var(--jua); font-weight: 400; font-size: 27px; line-height: 1.25;
+    letter-spacing: 0; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 4px; }
+  .wd { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 2px 0 5px; letter-spacing: .05em; }
+  .wd.sun { color: var(--accent-d); }
+  .day-slot, .day { height: 45px; }
+  .day {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    border: 0; padding: 0; background: transparent; -webkit-appearance: none; appearance: none;
+  }
+  .day .circle {
+    position: relative; width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; border: 1.6px solid var(--line);
+    transition: background .15s, border-color .15s, box-shadow .15s, transform .1s;
+  }
+  .day:hover .circle { border-color: var(--accent-m); }
+  .day:active .circle { transform: scale(.93); }
+  .day .disc { font-size: 14.5px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1; }
+  .day.today .disc { color: var(--accent-d); }
+  .day.today::after {
+    content: ""; position: absolute; left: 50%; bottom: -1px; width: 5px; height: 5px; margin-left: -2.5px;
+    border-radius: 50%; background: var(--accent-d);
+  }
+  .day.selected .circle { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 5px var(--accent); }
+  .day.written-kid .circle { background: var(--accent-t); border-color: var(--accent); }
+  .day.written-kid .disc { color: var(--accent-d); font-weight: 800; }
+  .day.written-mom .circle { background: var(--mom-bg); border-color: var(--accent-d); }
+  .day.written-mom .disc { color: var(--ink); font-weight: 800; }
+  .day .badge {
+    position: absolute; right: -4px; bottom: -4px; width: 19px; height: 19px; border-radius: 50%;
+    background: #fff; border: 1.5px solid var(--card); box-shadow: 0 1px 2px rgba(120, 80, 50, .18);
+    display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none;
+  }
+  .day .badge svg { display: block; width: 100%; height: 100%; }
+  .day .badge.heart { font-size: 11px; line-height: 1; overflow: visible; }
+  .day.done .circle { width: 42px; height: 42px; background: transparent; border: 0; }
+  .day.done .stk { display: block; width: 100%; height: 100%; transform: rotate(var(--tilt, 0deg)); filter: drop-shadow(0 2px 2px rgba(120, 80, 50, .2)); }
+  .day.done .stk svg { display: block; width: 100%; height: 100%; }
+  .day.done .num {
+    position: absolute; top: -3px; left: -3px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px;
+    background: #fff; border: 1.5px solid var(--accent-m); color: var(--accent-d);
+    font-size: 10px; font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums; z-index: 1;
+  }
+  .day.just-done .circle { animation: stampPop .36s cubic-bezier(.22, 1.6, .36, 1) both; }
+  @keyframes stampPop {
+    0% { transform: scale(0.55) rotate(-14deg); }
+    65% { transform: scale(1.16) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .cal-legend {
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+    margin-top: 4px; padding-top: 8px; border-top: 1.5px dashed var(--line);
+    font-size: 12px; font-weight: 700; color: var(--muted);
+  }
+  .lg { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .lg-ico { width: 19px; height: 19px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .lg-ico svg { display: block; width: 100%; height: 100%; }
+  .lg-ico.heart { font-size: 12px; border: 0; overflow: visible; }
+  .lg-ico.big { width: 22px; height: 22px; border: 0; overflow: visible; filter: drop-shadow(0 1px 1px rgba(120, 80, 50, .2)); }
+
+  /* ── 색종이 ── */
+  .confetti { position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; overflow: hidden; z-index: 160; }
+  .conf-piece { position: absolute; width: 10px; height: 10px; border-radius: 3px; animation: fall 1.1s ease-out forwards; }
+  @keyframes fall {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(0.7); opacity: 0; }
+  }
+
+  /* ── 선택한 날짜 ── */
+  .day-bar { display: flex; align-items: center; gap: 10px; padding: 2px 6px 0; min-height: 30px; }
+  #day-label {
+    margin: 0; font-family: var(--jua); font-weight: 400; font-size: 22px; line-height: 1.3;
+    color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .day-rule {
+    flex: 1 1 auto; min-width: 16px; height: 3px;
+    background-image: radial-gradient(circle, var(--accent-m) 1.2px, transparent 1.4px);
+    background-size: 7px 3px; background-repeat: repeat-x; background-position: left center;
+  }
+  .day-status {
+    flex: none; font-size: 12.5px; font-weight: 800; color: var(--muted); background: var(--card);
+    border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 11px; white-space: nowrap;
+  }
+  .day-status.kid { color: var(--accent-d); border-color: var(--accent-m); background: var(--accent-t); }
+  .day-status.mom { color: var(--accent-d); border-color: var(--accent-m); background: var(--mom-bg); }
+  .day-status.both { color: #fff; border-color: var(--accent-d); background: var(--accent-d); }
+
+  /* ── 메모장 2단 ── */
+  .memo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .memo { padding: 14px 20px 10px; display: flex; flex-direction: column; min-width: 0; transition: border-color .15s, box-shadow .15s; }
+  .memo:focus-within { border-color: var(--accent-m); box-shadow: 0 0 0 3px var(--accent-t), var(--shadow); }
+  .memo.shake { animation: shake .34s ease; }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .memo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; min-height: 29px; }
+  .memo-title {
+    margin: 0; display: flex; align-items: center; gap: 7px;
+    font-family: var(--jua); font-weight: 400; font-size: 22px; line-height: 1.25; color: var(--ink);
+    letter-spacing: 0; white-space: nowrap;
+  }
+  .memo-ico { flex: none; width: 24px; height: 24px; display: inline-block; }
+  .memo-ico svg { display: block; width: 100%; height: 100%; }
+  .memo-ico.heart { width: 23px; height: 23px; }
+  .save-ind {
+    flex: none; font-size: 11.5px; font-weight: 800; color: var(--accent-d); background: var(--accent-t);
+    border-radius: 999px; padding: 3px 9px; white-space: nowrap; opacity: 0; transform: translateY(-2px);
+    transition: opacity .2s, transform .2s;
+  }
+  .save-ind.show { opacity: 1; transform: translateY(0); }
+  .note {
+    display: block; width: 100%; height: 150px; resize: none; border: 0; outline: none;
+    background-color: transparent;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, var(--rule) 29px, var(--rule) 30px);
+    background-attachment: local;
+    padding: 0 2px; margin: 0;
+    font-family: inherit; font-size: 17px; font-weight: 500; line-height: 30px; color: var(--ink);
+    caret-color: var(--accent-d);
+  }
+  .note::placeholder { color: var(--placeholder); font-weight: 500; }
+  .memo-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+  .count { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tip { font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+  /* ── 아랫단 알림 버튼 2종 ── */
+  .notify-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .notify-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 54px; padding: 0 12px; border-radius: 18px;
+    border: 1.8px solid var(--accent);
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--accent-t) 100%);
+    color: var(--accent-d);
+    font-family: var(--jua); font-weight: 400; font-size: clamp(15px, 2.1vw, 20px); line-height: 1; letter-spacing: .01em;
+    box-shadow: 0 3px 10px rgba(120, 80, 50, .10), inset 0 1px 0 rgba(255, 255, 255, .9);
+    white-space: nowrap;
+    -webkit-appearance: none; appearance: none;
+    transition: transform .1s, background .15s, box-shadow .12s, border-color .15s;
+  }
+  .notify-btn:hover { background: var(--accent-t); border-color: var(--accent-d); }
+  .notify-btn:active { transform: scale(.975); box-shadow: 0 1px 3px rgba(120, 80, 50, .12); }
+
+  /* ── 토스트 ── */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    width: max-content; max-width: min(420px, calc(100vw - 36px));
+    padding: 11px 18px; border-radius: 16px;
+    background: var(--card); border: 1.5px solid var(--accent-m); color: var(--ink);
+    box-shadow: 0 6px 18px rgba(60, 40, 30, .14);
+    font-size: 14px; font-weight: 700; line-height: 1.4; text-align: center; word-break: keep-all;
+    opacity: 0; pointer-events: none; z-index: 200;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── 알림 보내기 모달 ── */
+  .modal {
+    position: fixed; inset: 0; z-index: 150; padding: 18px;
+    background: rgba(59, 47, 42, .38);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal.hidden { display: none; }
+  .modal-card {
+    width: 100%; max-width: 440px; background: var(--card);
+    border: 1.5px solid var(--accent-m); border-radius: 24px;
+    box-shadow: 0 18px 50px rgba(60, 40, 30, .25);
+    padding: 20px 20px 12px;
+  }
+  .modal-title { margin: 0; font-family: var(--jua); font-weight: 400; font-size: 21px; line-height: 1.3; color: var(--ink); }
+  .modal-sub { margin: 4px 0 10px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .share-preview {
+    margin: 0 0 14px; padding: 12px 14px; border-radius: 14px;
+    background: var(--accent-t); border: 1.5px dashed var(--accent-m);
+    color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 500; line-height: 1.55;
+    white-space: pre-wrap; word-break: break-word; max-height: 156px; overflow-y: auto;
+  }
+  .modal-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .modal-actions button {
+    height: 44px; padding: 0 4px; border-radius: 13px;
+    border: 1.5px solid var(--accent-m); background: #fff; color: var(--accent-d);
+    font-family: var(--jua); font-weight: 400; font-size: clamp(13px, 3.4vw, 15px); line-height: 1;
+    white-space: nowrap; -webkit-appearance: none; appearance: none;
+    transition: background .15s, transform .1s;
+  }
+  .modal-actions button:hover { background: var(--accent-t); }
+  .modal-actions button:active { transform: scale(.96); }
+  .modal-actions button.primary { background: var(--accent-d); border-color: var(--accent-d); color: #fff; }
+  .modal-actions button.primary:hover { background: var(--accent); border-color: var(--accent); }
+  .modal-close {
+    margin-top: 8px; width: 100%; height: 36px; border: 0; border-radius: 12px;
+    background: transparent; color: var(--muted); font-size: 13px; font-weight: 700;
+  }
+  .modal-close:hover { background: var(--accent-t); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .day.just-done .circle, .memo.shake { animation: none; }
+    .toast, .save-ind { transition: none; }
+  }
+
+  /* ── 모바일(390px)에서도 세로로 깨지지 않게 ── */
+  @media (max-width: 760px) {
+    #app { padding: calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)); gap: 10px; }
+    .top { min-height: 38px; }
+    h1 { font-size: clamp(18px, 5.1vw, 24px); }
+    .brand { gap: 7px; }
+    .brand-ico { width: 38px; height: 38px; }
+    .top-actions { gap: 6px; }
+    .today-btn { height: 33px; padding: 0 12px; font-size: 14px; }
+    .icon-btn { width: 33px; height: 33px; }
+    .cal-card { padding: 10px 10px 8px; border-radius: 20px; }
+    .cal-head { gap: 10px; }
+    .cal-title { min-width: 178px; }
+    #month-label { font-size: 23px; }
+    .nav-btn { width: 32px; height: 32px; }
+    .wd { font-size: 11px; padding: 1px 0 4px; }
+    .day-slot, .day { height: 42px; }
+    .day .circle { width: 35px; height: 35px; }
+    .day .disc { font-size: 13.5px; }
+    .day.done .circle { width: 40px; height: 40px; }
+    .cal-legend { gap: 10px; font-size: 11px; padding-top: 7px; }
+    .lg-ico { width: 17px; height: 17px; }
+    .lg-ico.big { width: 20px; height: 20px; }
+    .day-bar { gap: 7px; padding: 1px 3px 0; }
+    #day-label { font-size: 19px; }
+    .day-status { font-size: 11px; padding: 3px 8px; }
+    .memo-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .memo { padding: 12px 14px 8px; border-radius: 18px; }
+    .memo-title { font-size: 20px; }
+    .note { height: 120px; font-size: 16px; }
+    .notify-row { gap: 8px; }
+    .notify-btn { height: 50px; border-radius: 16px; padding: 0 4px; gap: 5px; font-size: 14.5px; }
+    .modal { padding: 14px; }
+    .modal-card { padding: 18px 16px 10px; border-radius: 20px; }
+    .modal-title { font-size: 19px; }
+    .modal-actions { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-ico" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF3C2" stroke="#EBBE45" stroke-width="2.5"/><g fill="#FFD65C" stroke="#D6961C" stroke-width="2.9" stroke-linejoin="round"> <path d="M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z"/> <path d="M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z"/> <path d="M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z"/> </g> <circle cx="60" cy="67" r="38" fill="#FFD352" stroke="#D6961C" stroke-width="3"/> <ellipse cx="45" cy="49" rx="11" ry="6" fill="#FFECA8" opacity=".75" transform="rotate(-28 45 49)"/> <ellipse cx="47" cy="64" rx="4.1" ry="5.2" fill="#463224"/><ellipse cx="73" cy="64" rx="4.1" ry="5.2" fill="#463224"/> <circle cx="48.4" cy="62.1" r="1.5" fill="#FFFFFF"/><circle cx="74.4" cy="62.1" r="1.5" fill="#FFFFFF"/> <circle cx="39" cy="78" r="5.6" fill="#FF9860" opacity=".8"/><circle cx="81" cy="78" r="5.6" fill="#FF9860" opacity=".8"/> <path d="M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z" fill="#E8872B" stroke="#D4761F" stroke-width="1.7" stroke-linejoin="round"/> <path d="M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z" fill="#F99B3A" stroke="#DD7E24" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+      <h1>채안이와 엄마와의 교환일기</h1>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="today-btn" class="today-btn" aria-label="오늘로 이동" title="오늘로 이동">오늘</button>
+      <button type="button" id="sound-btn" class="icon-btn" aria-label="소리 끄기" aria-pressed="true" title="소리 켜기/끄기">
+        <svg class="ico-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.6 7.6 0 0 1 0 11"/>
+        </svg>
+        <svg class="ico-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="cal-card card" aria-label="교환일기 달력">
+    <div class="cal-head">
+      <button type="button" id="prev-month" class="nav-btn" aria-label="이전 달">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </button>
+      <div class="cal-title">
+        <span id="year-label">2026년</span>
+        <h2 id="month-label">12월 December</h2>
+      </div>
+      <button type="button" id="next-month" class="nav-btn" aria-label="다음 달">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+      </button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-legend" aria-label="달력 표시 안내">
+      <span class="lg"><span class="lg-ico" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF3C2" stroke="#EBBE45" stroke-width="2.5"/><g fill="#FFD65C" stroke="#D6961C" stroke-width="2.9" stroke-linejoin="round"> <path d="M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z"/> <path d="M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z"/> <path d="M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z"/> </g> <circle cx="60" cy="67" r="38" fill="#FFD352" stroke="#D6961C" stroke-width="3"/> <ellipse cx="45" cy="49" rx="11" ry="6" fill="#FFECA8" opacity=".75" transform="rotate(-28 45 49)"/> <ellipse cx="47" cy="64" rx="4.1" ry="5.2" fill="#463224"/><ellipse cx="73" cy="64" rx="4.1" ry="5.2" fill="#463224"/> <circle cx="48.4" cy="62.1" r="1.5" fill="#FFFFFF"/><circle cx="74.4" cy="62.1" r="1.5" fill="#FFFFFF"/> <circle cx="39" cy="78" r="5.6" fill="#FF9860" opacity=".8"/><circle cx="81" cy="78" r="5.6" fill="#FF9860" opacity=".8"/> <path d="M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z" fill="#E8872B" stroke="#D4761F" stroke-width="1.7" stroke-linejoin="round"/> <path d="M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z" fill="#F99B3A" stroke="#DD7E24" stroke-width="1.8" stroke-linejoin="round"/></svg></span>채안이만</span>
+      <span class="lg"><span class="lg-ico heart" aria-hidden="true">💛</span>엄마만</span>
+      <span class="lg"><span class="lg-ico big" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF3C2" stroke="#EBBE45" stroke-width="2.5"/><g fill="#FFD65C" stroke="#D6961C" stroke-width="2.9" stroke-linejoin="round"> <path d="M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z"/> <path d="M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z"/> <path d="M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z"/> </g> <circle cx="60" cy="67" r="38" fill="#FFD352" stroke="#D6961C" stroke-width="3"/> <ellipse cx="45" cy="49" rx="11" ry="6" fill="#FFECA8" opacity=".75" transform="rotate(-28 45 49)"/> <ellipse cx="47" cy="64" rx="4.1" ry="5.2" fill="#463224"/><ellipse cx="73" cy="64" rx="4.1" ry="5.2" fill="#463224"/> <circle cx="48.4" cy="62.1" r="1.5" fill="#FFFFFF"/><circle cx="74.4" cy="62.1" r="1.5" fill="#FFFFFF"/> <circle cx="39" cy="78" r="5.6" fill="#FF9860" opacity=".8"/><circle cx="81" cy="78" r="5.6" fill="#FF9860" opacity=".8"/> <path d="M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z" fill="#E8872B" stroke="#D4761F" stroke-width="1.7" stroke-linejoin="round"/> <path d="M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z" fill="#F99B3A" stroke="#DD7E24" stroke-width="1.8" stroke-linejoin="round"/></svg></span>둘 다 완성</span>
+    </div>
+  </section>
+
+  <div class="day-bar">
+    <h2 id="day-label">12월 30일 (수) · 오늘</h2>
+    <span class="day-rule" aria-hidden="true"></span>
+    <span id="day-status" class="day-status">아직 비어 있어요</span>
+  </div>
+
+  <main class="memo-row">
+    <article class="memo card" id="memo-kid">
+      <header class="memo-head">
+        <h3 class="memo-title" id="kid-title"><span class="memo-ico" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#FFF3C2" stroke="#EBBE45" stroke-width="2.5"/><g fill="#FFD65C" stroke="#D6961C" stroke-width="2.9" stroke-linejoin="round"> <path d="M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z"/> <path d="M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z"/> <path d="M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z"/> </g> <circle cx="60" cy="67" r="38" fill="#FFD352" stroke="#D6961C" stroke-width="3"/> <ellipse cx="45" cy="49" rx="11" ry="6" fill="#FFECA8" opacity=".75" transform="rotate(-28 45 49)"/> <ellipse cx="47" cy="64" rx="4.1" ry="5.2" fill="#463224"/><ellipse cx="73" cy="64" rx="4.1" ry="5.2" fill="#463224"/> <circle cx="48.4" cy="62.1" r="1.5" fill="#FFFFFF"/><circle cx="74.4" cy="62.1" r="1.5" fill="#FFFFFF"/> <circle cx="39" cy="78" r="5.6" fill="#FF9860" opacity=".8"/><circle cx="81" cy="78" r="5.6" fill="#FF9860" opacity=".8"/> <path d="M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z" fill="#E8872B" stroke="#D4761F" stroke-width="1.7" stroke-linejoin="round"/> <path d="M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z" fill="#F99B3A" stroke="#DD7E24" stroke-width="1.8" stroke-linejoin="round"/></svg></span>오늘의 채안이가</h3>
+        <span class="save-ind" id="save-kid" role="status" aria-live="polite"></span>
+      </header>
+      <label class="sr-only" for="kid-note">오늘의 채안이가</label>
+      <textarea id="kid-note" class="note" rows="5" maxlength="400" placeholder="오늘 있었던 일을 3~4문장으로 적어 봐!" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <footer class="memo-foot">
+        <span class="count" id="count-kid">0자</span>
+        <span class="tip">3~4문장이면 딱 좋아요 ✏️</span>
+      </footer>
+    </article>
+
+    <article class="memo card" id="memo-mom">
+      <header class="memo-head">
+        <h3 class="memo-title" id="mom-title"><span class="memo-ico heart" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 20.6C8.6 18.2 2.6 13.9 2.6 9.1 2.6 6 5 4 7.7 4c1.7 0 3.2.8 4.3 2.3C13.1 4.8 14.6 4 16.3 4 19 4 21.4 6 21.4 9.1c0 4.8-6 9.1-9.4 11.5z" fill="#F7C948" stroke="#E2A926" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.4 8.2c.5-1 1.4-1.6 2.5-1.7" fill="none" stroke="#FFF3C2" stroke-width="1.5" stroke-linecap="round"/></svg></span>오늘의 주희가</h3>
+        <span class="save-ind" id="save-mom" role="status" aria-live="polite"></span>
+      </header>
+      <label class="sr-only" for="mom-note">오늘의 주희가</label>
+      <textarea id="mom-note" class="note" rows="5" maxlength="400" placeholder="채안이에게 전하고 싶은 말을 3~4문장으로 적어 주세요." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <footer class="memo-foot">
+        <span class="count" id="count-mom">0자</span>
+        <span class="tip">하루에 한 번, 짧게라도 💌</span>
+      </footer>
+    </article>
+  </main>
+
+  <section class="notify-row" aria-label="알림 보내기">
+    <button type="button" id="notify-mom" class="notify-btn" aria-label="채안이가 쓴 오늘의 일기를 엄마에게 알리기">💛 엄마에게 알림</button>
+    <button type="button" id="notify-kid" class="notify-btn" aria-label="엄마가 쓴 오늘의 일기를 채안이에게 알리기">🐥 채안이에게 알림</button>
+  </section>
+</div>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="share-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="share-title">
+  <div class="modal-card" role="document">
+    <h3 class="modal-title" id="share-title">알림 보내기</h3>
+    <p class="modal-sub">아래 내용을 공유하거나 복사해서 가족에게 보내 보세요.</p>
+    <pre class="share-preview" id="share-preview"></pre>
+    <div class="modal-actions">
+      <button type="button" id="share-share" class="primary">공유하기</button>
+      <button type="button" id="share-copy">복사하기</button>
+      <button type="button" id="share-sms">문자 보내기</button>
+    </div>
+    <button type="button" id="share-close" class="modal-close">닫기</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TITLE = "채안이와 엄마와의 교환일기";
+  var KID_NAME = "채안이";
+  var KID_TITLE = "오늘의 채안이가";
+  var EMOJI = "🐥";
+  var STORE_KEY = "chaean_diary_v1";
+  var SOUND_KEY = STORE_KEY + '_sound';
+  var STICKER_SVG = "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><circle cx=\"60\" cy=\"60\" r=\"57\" fill=\"#FFF3C2\" stroke=\"#EBBE45\" stroke-width=\"2.5\"/><g fill=\"#FFD65C\" stroke=\"#D6961C\" stroke-width=\"2.9\" stroke-linejoin=\"round\"> <path d=\"M54.5 38 C46 31 45 19 50 14 C57 18 60.5 29 60.5 38 Z\"/> <path d=\"M60 38 C58 26 62 13 67 11 C72 17 69.5 30 66.5 38 Z\"/> <path d=\"M66 38 C70 28 77 19 83 19 C83 27 76.5 35 70 39 Z\"/> </g> <circle cx=\"60\" cy=\"67\" r=\"38\" fill=\"#FFD352\" stroke=\"#D6961C\" stroke-width=\"3\"/> <ellipse cx=\"45\" cy=\"49\" rx=\"11\" ry=\"6\" fill=\"#FFECA8\" opacity=\".75\" transform=\"rotate(-28 45 49)\"/> <ellipse cx=\"47\" cy=\"64\" rx=\"4.1\" ry=\"5.2\" fill=\"#463224\"/><ellipse cx=\"73\" cy=\"64\" rx=\"4.1\" ry=\"5.2\" fill=\"#463224\"/> <circle cx=\"48.4\" cy=\"62.1\" r=\"1.5\" fill=\"#FFFFFF\"/><circle cx=\"74.4\" cy=\"62.1\" r=\"1.5\" fill=\"#FFFFFF\"/> <circle cx=\"39\" cy=\"78\" r=\"5.6\" fill=\"#FF9860\" opacity=\".8\"/><circle cx=\"81\" cy=\"78\" r=\"5.6\" fill=\"#FF9860\" opacity=\".8\"/> <path d=\"M54.5 72.5 Q60 79.8 65.5 72.5 Q60 74.4 54.5 72.5 Z\" fill=\"#E8872B\" stroke=\"#D4761F\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/> <path d=\"M51.5 69.5 Q60 64.8 68.5 69.5 Q60 76 51.5 69.5 Z\" fill=\"#F99B3A\" stroke=\"#DD7E24\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg>";
+  var EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var WD_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseYmd(key) { var p = key.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function todayDate() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+
+  /* ── 저장소 ── */
+  function loadDays() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return {};
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return {};
+      var out = {};
+      Object.keys(obj).forEach(function (k) {
+        if (!DATE_RE.test(k)) return;
+        var v = obj[k] || {};
+        var kid = typeof v.kid === 'string' ? v.kid : '';
+        var mom = typeof v.mom === 'string' ? v.mom : '';
+        if (kid.trim() || mom.trim()) out[k] = { kid: kid, mom: mom };
+      });
+      return out;
+    } catch (e) { return {}; }
+  }
+  function saveDays() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(days)); } catch (e) {}
+  }
+  function loadSound() {
+    try { var v = localStorage.getItem(SOUND_KEY); return v === null ? true : v === '1'; } catch (e) { return true; }
+  }
+  function saveSound() {
+    try { localStorage.setItem(SOUND_KEY, state.sound ? '1' : '0'); } catch (e) {}
+  }
+
+  var days = loadDays();
+  var state = { sound: loadSound() };
+  var todayKey = ymd(todayDate());
+  var selectedDate = todayKey;
+  var viewYear = todayDate().getFullYear();
+  var viewMonth = todayDate().getMonth();
+
+  var yearLabel = document.getElementById('year-label');
+  var monthLabel = document.getElementById('month-label');
+  var calGrid = document.getElementById('cal-grid');
+  var prevBtn = document.getElementById('prev-month');
+  var nextBtn = document.getElementById('next-month');
+  var todayBtn = document.getElementById('today-btn');
+  var dayLabel = document.getElementById('day-label');
+  var dayStatus = document.getElementById('day-status');
+  var kidNote = document.getElementById('kid-note');
+  var momNote = document.getElementById('mom-note');
+  var memoKid = document.getElementById('memo-kid');
+  var memoMom = document.getElementById('memo-mom');
+  var saveKid = document.getElementById('save-kid');
+  var saveMom = document.getElementById('save-mom');
+  var countKid = document.getElementById('count-kid');
+  var countMom = document.getElementById('count-mom');
+  var notifyMomBtn = document.getElementById('notify-mom');
+  var notifyKidBtn = document.getElementById('notify-kid');
+  var soundBtn = document.getElementById('sound-btn');
+  var toastEl = document.getElementById('toast');
+  var modal = document.getElementById('share-modal');
+  var shareTitle = document.getElementById('share-title');
+  var sharePreview = document.getElementById('share-preview');
+  var shareShareBtn = document.getElementById('share-share');
+  var shareCopyBtn = document.getElementById('share-copy');
+  var shareSmsBtn = document.getElementById('share-sms');
+  var shareCloseBtn = document.getElementById('share-close');
+
+  /* ── 소리 (Web Audio) ── */
+  var audioCtx = null;
+  function getAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function tone(ctx, f1, f2, delay, dur, vol, type) {
+    var t0 = ctx.currentTime + delay;
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.type = type || 'triangle';
+    osc.frequency.setValueAtTime(f1, t0);
+    if (f2 && f2 !== f1) osc.frequency.exponentialRampToValueAtTime(f2, t0 + dur * 0.55);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.03);
+  }
+  function playChime() {
+    if (!state.sound) return;
+    var ctx = getAudio();
+    if (!ctx) return;
+    tone(ctx, 660, 990, 0, 0.2, 0.14, 'sine');
+    tone(ctx, 880, 1320, 0.11, 0.24, 0.13, 'sine');
+    tone(ctx, 1320, 1580, 0.22, 0.22, 0.08, 'sine');
+  }
+  function syncSound() {
+    soundBtn.classList.toggle('off', !state.sound);
+    soundBtn.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', state.sound ? '소리 끄기' : '소리 켜기');
+  }
+
+  /* ── 토스트 ── */
+  var toastTimer = null;
+  function showToast(msg, ms) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 2600);
+  }
+
+  /* ── 색종이 ── */
+  function burst(el) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var layer = document.getElementById('confetti');
+    if (!layer) return;
+    var cx = window.innerWidth / 2;
+    var cy = window.innerHeight * 0.4;
+    if (el && el.getBoundingClientRect) {
+      var rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) { cx = rect.left + rect.width / 2; cy = rect.top + rect.height / 2; }
+    }
+    var colors = ['#FFCA28', '#FF7E6B', '#62CBA8', '#79B4EC', '#B49AE6', '#FF9EC4'];
+    var n = 16;
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement('span');
+      p.className = 'conf-piece';
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      p.style.background = colors[i % colors.length];
+      var ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.4;
+      var dist = 46 + Math.random() * 60;
+      p.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      p.style.setProperty('--dy', Math.round(Math.sin(ang) * dist - 18) + 'px');
+      layer.appendChild(p);
+      setTimeout((function (node) { return function () { node.remove(); }; })(p), 1150);
+    }
+  }
+
+  /* ── 달력 ── */
+  function dayState(key) {
+    var v = days[key] || {};
+    var kid = !!(v.kid && v.kid.trim());
+    var mom = !!(v.mom && v.mom.trim());
+    return { kid: kid, mom: mom, both: kid && mom };
+  }
+  function tiltFor(key) {
+    var h = 0;
+    for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    return (h % 9) - 4;
+  }
+  function renderCalendar(popKey) {
+    yearLabel.textContent = viewYear + '년';
+    monthLabel.textContent = (viewMonth + 1) + '월 ' + EN_MONTHS[viewMonth];
+    var first = new Date(viewYear, viewMonth, 1);
+    var last = new Date(viewYear, viewMonth + 1, 0);
+    var offset = (first.getDay() + 6) % 7;
+    var rows = Math.ceil((offset + last.getDate()) / 7);
+    var wds = ['월', '화', '수', '목', '금', '토', '일'];
+    var html = '';
+    for (var w = 0; w < 7; w++) html += '<div class="wd' + (w === 6 ? ' sun' : '') + '" aria-hidden="true">' + wds[w] + '</div>';
+    for (var idx = 0; idx < rows * 7; idx++) {
+      var dayNum = idx - offset + 1;
+      if (dayNum < 1 || dayNum > last.getDate()) {
+        html += '<div class="day-slot empty" aria-hidden="true"></div>';
+        continue;
+      }
+      var d = new Date(viewYear, viewMonth, dayNum);
+      var key = ymd(d);
+      var st = dayState(key);
+      var cls = 'day';
+      if (st.both) cls += ' done';
+      else if (st.kid) cls += ' written-kid';
+      else if (st.mom) cls += ' written-mom';
+      if (key === todayKey) cls += ' today';
+      if (key === selectedDate) cls += ' selected';
+      if (popKey && key === popKey) cls += ' just-done';
+      var label = (viewMonth + 1) + '월 ' + dayNum + '일 ' + WD_KO[d.getDay()] + '요일';
+      if (st.both) label += ', ' + KID_NAME + '와 엄마 둘 다 씀, 교환 완성';
+      else if (st.kid) label += ', ' + KID_NAME + '만 씀';
+      else if (st.mom) label += ', 엄마만 씀';
+      else label += ', 아직 비어 있음';
+      if (key === todayKey) label += ', 오늘';
+      var pressed = key === selectedDate ? 'true' : 'false';
+      if (st.both) {
+        html += '<button type="button" class="' + cls + '" data-date="' + key + '" aria-label="' + label + '" aria-pressed="' + pressed + '">'
+          + '<span class="circle"><span class="stk" style="--tilt:' + tiltFor(key) + 'deg">' + STICKER_SVG + '</span><span class="num">' + dayNum + '</span></span>'
+          + '</button>';
+      } else {
+        var badge = '';
+        if (st.kid) badge = '<span class="badge" aria-hidden="true">' + STICKER_SVG + '</span>';
+        else if (st.mom) badge = '<span class="badge heart" aria-hidden="true">💛</span>';
+        html += '<button type="button" class="' + cls + '" data-date="' + key + '" aria-label="' + label + '" aria-pressed="' + pressed + '">'
+          + '<span class="circle"><span class="disc">' + dayNum + '</span>' + badge + '</span>'
+          + '</button>';
+      }
+    }
+    calGrid.innerHTML = html;
+  }
+
+  /* ── 선택한 날짜 · 메모장 ── */
+  function dateLabel(key) {
+    var d = parseYmd(key);
+    var s = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD_KO[d.getDay()] + ')';
+    if (d.getFullYear() !== todayDate().getFullYear()) s = d.getFullYear() + '년 ' + s;
+    return s;
+  }
+  function renderDayBar() {
+    var lab = dateLabel(selectedDate);
+    if (selectedDate === todayKey) lab += ' · 오늘';
+    dayLabel.textContent = lab;
+    var st = dayState(selectedDate);
+    dayStatus.className = 'day-status';
+    if (st.both) { dayStatus.textContent = '둘 다 완성! 💛'; dayStatus.classList.add('both'); }
+    else if (st.kid) { dayStatus.textContent = KID_NAME + '가 썼어요 ✏️'; dayStatus.classList.add('kid'); }
+    else if (st.mom) { dayStatus.textContent = '엄마가 썼어요 💛'; dayStatus.classList.add('mom'); }
+    else { dayStatus.textContent = '아직 비어 있어요'; }
+  }
+  var saveTimers = { kid: null, mom: null };
+  function flashSaved(role) {
+    var el = role === 'kid' ? saveKid : saveMom;
+    el.textContent = '✓ 저장됨';
+    el.classList.add('show');
+    if (saveTimers[role]) clearTimeout(saveTimers[role]);
+    saveTimers[role] = setTimeout(function () { el.classList.remove('show'); }, 1800);
+  }
+  function hideSaved(role) {
+    var el = role === 'kid' ? saveKid : saveMom;
+    if (saveTimers[role]) clearTimeout(saveTimers[role]);
+    el.classList.remove('show');
+  }
+  function updateCounts() {
+    countKid.textContent = kidNote.value.length + '자';
+    countMom.textContent = momNote.value.length + '자';
+  }
+  function syncMemos() {
+    var v = days[selectedDate] || {};
+    var kid = v.kid || '';
+    var mom = v.mom || '';
+    if (kidNote.value !== kid) kidNote.value = kid;
+    if (momNote.value !== mom) momNote.value = mom;
+    updateCounts();
+    hideSaved('kid');
+    hideSaved('mom');
+  }
+  function celebrate() {
+    var el = calGrid.querySelector('.day[data-date="' + selectedDate + '"]');
+    burst(el);
+    playChime();
+    showToast('둘 다 썼어요! 오늘의 교환일기 완성 💛', 2800);
+  }
+  function onNoteInput(role) {
+    var ta = role === 'kid' ? kidNote : momNote;
+    var val = ta.value;
+    var prev = dayState(selectedDate);
+    var cur = days[selectedDate] || { kid: '', mom: '' };
+    cur[role] = val;
+    if (!cur.kid.trim() && !cur.mom.trim()) delete days[selectedDate];
+    else days[selectedDate] = { kid: cur.kid || '', mom: cur.mom || '' };
+    saveDays();
+    flashSaved(role);
+    updateCounts();
+    var now = dayState(selectedDate);
+    if (!prev.both && now.both) {
+      renderCalendar(selectedDate);
+      renderDayBar();
+      celebrate();
+    } else {
+      renderCalendar();
+      renderDayBar();
+    }
+  }
+  function selectDate(key) {
+    selectedDate = key;
+    var d = parseYmd(key);
+    viewYear = d.getFullYear();
+    viewMonth = d.getMonth();
+    renderCalendar();
+    renderDayBar();
+    syncMemos();
+  }
+  function shiftMonth(delta) {
+    var d = new Date(viewYear, viewMonth + delta, 1);
+    viewYear = d.getFullYear();
+    viewMonth = d.getMonth();
+    renderCalendar();
+  }
+
+  calGrid.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('button.day') : null;
+    if (!btn) return;
+    var key = btn.getAttribute('data-date');
+    if (key) selectDate(key);
+  });
+  prevBtn.addEventListener('click', function () { shiftMonth(-1); });
+  nextBtn.addEventListener('click', function () { shiftMonth(1); });
+  todayBtn.addEventListener('click', function () {
+    var t = todayDate();
+    todayKey = ymd(t);
+    viewYear = t.getFullYear();
+    viewMonth = t.getMonth();
+    selectedDate = todayKey;
+    renderCalendar();
+    renderDayBar();
+    syncMemos();
+  });
+  kidNote.addEventListener('input', function () { onNoteInput('kid'); });
+  momNote.addEventListener('input', function () { onNoteInput('mom'); });
+  soundBtn.addEventListener('click', function () {
+    state.sound = !state.sound;
+    saveSound();
+    syncSound();
+    if (state.sound) playChime();
+  });
+
+  /* ── 알림 보내기 ── */
+  var pendingRole = null;
+  var pendingText = '';
+  function excerpt(t) {
+    t = t.trim();
+    if (t.length > 140) t = t.slice(0, 140).replace(/\s+$/, '') + '…';
+    return t;
+  }
+  function buildShareText(role) {
+    var v = days[selectedDate] || {};
+    var body = (role === 'kid' ? v.kid : v.mom) || '';
+    if (!body.trim()) return null;
+    var dl = dateLabel(selectedDate);
+    var lines;
+    if (role === 'kid') {
+      lines = [
+        '[' + TITLE + ' · ' + dl + ']',
+        KID_NAME + '가 엄마에게 오늘의 일기를 썼어요! 💌',
+        '',
+        '"' + excerpt(body) + '"',
+        '',
+        '엄마, 교환일기 보러 와 주세요 💛'
+      ];
+    } else {
+      lines = [
+        '[' + TITLE + ' · ' + dl + ']',
+        '엄마가 ' + KID_NAME + '에게 오늘의 일기를 남겼어요! 💛',
+        '',
+        '"' + excerpt(body) + '"',
+        '',
+        KID_NAME + ', 교환일기에서 확인해 봐 ' + EMOJI
+      ];
+    }
+    return lines.join('\n');
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  function openSmsApp(text) {
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    var href = 'sms:' + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(text);
+    try {
+      var a = document.createElement('a');
+      a.href = href;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch (e) {}
+  }
+  function copyText(text, okMsg) {
+    function done(ok) {
+      if (ok) showToast(okMsg || '복사되었어요! 카톡이나 문자에 붙여넣기 해 주세요', 3200);
+      else openSmsApp(text);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+        return;
+      } catch (e) {}
+    }
+    done(legacyCopy(text));
+  }
+  function openNotify(role) {
+    var text = buildShareText(role);
+    if (!text) {
+      var card = role === 'kid' ? memoKid : memoMom;
+      var ta = role === 'kid' ? kidNote : momNote;
+      showToast('먼저 ' + (role === 'kid' ? KID_NAME : '주희') + ' 글을 적어 주세요 ✏️', 2600);
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      try { ta.focus(); } catch (e) {}
+      return;
+    }
+    pendingRole = role;
+    pendingText = text;
+    shareTitle.textContent = role === 'kid' ? (KID_NAME + '가 엄마에게 알림 보내기 💌') : ('엄마가 ' + KID_NAME + '에게 알림 보내기 💛');
+    sharePreview.textContent = text;
+    burst(role === 'kid' ? notifyMomBtn : notifyKidBtn);
+    playChime();
+    modal.classList.remove('hidden');
+    setTimeout(function () { try { shareCloseBtn.focus(); } catch (e) {} }, 30);
+  }
+  function closeModal() {
+    modal.classList.add('hidden');
+    pendingRole = null;
+  }
+  notifyMomBtn.addEventListener('click', function () { openNotify('kid'); });
+  notifyKidBtn.addEventListener('click', function () { openNotify('mom'); });
+  shareCloseBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+  });
+  shareCopyBtn.addEventListener('click', function () {
+    copyText(pendingText, '복사되었어요! 카톡이나 문자에 붙여넣어 보내 보세요');
+    closeModal();
+  });
+  shareSmsBtn.addEventListener('click', function () {
+    var text = pendingText;
+    var role = pendingRole;
+    openSmsApp(text);
+    closeModal();
+    showToast('문자 앱을 열었어요! ' + (role === 'kid' ? '엄마에게' : KID_NAME + '에게') + ' 보내 주세요', 3000);
+  });
+  shareShareBtn.addEventListener('click', function () {
+    var text = pendingText;
+    if (typeof navigator.share === 'function') {
+      try {
+        var p = navigator.share({ title: TITLE, text: text });
+        if (p && typeof p.then === 'function') {
+          p.then(function () { closeModal(); showToast('알림을 보냈어요!'); }).catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyText(text, '공유가 안 되어 대신 복사했어요! 붙여넣어 보내 보세요');
+            closeModal();
+          });
+          return;
+        }
+        closeModal();
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    copyText(text, '이 브라우저는 공유 기능이 없어 대신 복사했어요! 붙여넣어 보내 보세요');
+    closeModal();
+  });
+
+  syncSound();
+  renderCalendar();
+  renderDayBar();
+  syncMemos();
+})();
+</script>
+</body>
+</html>

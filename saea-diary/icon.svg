@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" fill="#EE8E70"/><circle cx="256" cy="256" r="214" fill="#F8B7A0" opacity=".55"/><rect x="112" y="84" width="288" height="344" rx="46" fill="#FFFDF8" stroke="#ECA98E" stroke-width="11"/><line x1="166" y1="364" x2="350" y2="364" stroke="#F6D6C6" stroke-width="12" stroke-linecap="round"/><line x1="166" y1="400" x2="306" y2="400" stroke="#F6D6C6" stroke-width="12" stroke-linecap="round"/><g transform="translate(256 228) scale(1.6) translate(-60 -60)"><g fill="#FFFDF8" stroke="#DCA98F" stroke-width="3" stroke-linejoin="round">
+  <circle cx="60" cy="27" r="13"/><circle cx="79.9" cy="34.3" r="13"/><circle cx="90.5" cy="52.6" r="13"/>
+  <circle cx="86.8" cy="73.5" r="13"/><circle cx="70.6" cy="87.1" r="13"/><circle cx="49.4" cy="87.1" r="13"/>
+  <circle cx="33.2" cy="73.5" r="13"/><circle cx="29.5" cy="52.6" r="13"/><circle cx="40.1" cy="34.3" r="13"/>
+  <circle cx="60" cy="58" r="29" stroke="none"/>
+</g>
+<g transform="rotate(-28 23 63)"><ellipse cx="23" cy="63" rx="10.5" ry="6.5" fill="#F7B7A0" stroke="#D9967E" stroke-width="2.2"/><ellipse cx="21.5" cy="63" rx="5" ry="2.8" fill="#F28B84"/></g>
+<g transform="rotate(28 97 63)"><ellipse cx="97" cy="63" rx="10.5" ry="6.5" fill="#F7B7A0" stroke="#D9967E" stroke-width="2.2"/><ellipse cx="98.5" cy="63" rx="5" ry="2.8" fill="#F28B84"/></g>
+<ellipse cx="60" cy="65" rx="22.5" ry="20.5" fill="#FFDEC8" stroke="#DDA88E" stroke-width="2.6"/>
+<g fill="#FFFDF8" stroke="#DCA98F" stroke-width="2.6">
+  <circle cx="51.5" cy="45" r="6.2"/><circle cx="68.5" cy="45" r="6.2"/><circle cx="60" cy="41.5" r="7.5"/>
+</g>
+<ellipse cx="50.5" cy="64" rx="3.7" ry="4.6" fill="#4A322A"/><ellipse cx="69.5" cy="64" rx="3.7" ry="4.6" fill="#4A322A"/>
+<circle cx="51.8" cy="62.2" r="1.35" fill="#FFFFFF"/><circle cx="70.8" cy="62.2" r="1.35" fill="#FFFFFF"/>
+<circle cx="43" cy="74.5" r="5" fill="#F78E8E" opacity=".72"/><circle cx="77" cy="74.5" r="5" fill="#F78E8E" opacity=".72"/>
+<path d="M56.4 69.4 Q60 66.2 63.6 69.4 Q61.8 72.4 60 72.6 Q58.2 72.4 56.4 69.4 Z" fill="#D47F7F"/>
+<path d="M60 72.6 V74.8 M60 74.8 Q56.4 78.8 52.8 76.2 M60 74.8 Q63.6 78.8 67.2 76.2" fill="none" stroke="#8C5A4C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#232327"/>
+      <stop offset="1" stop-color="#111113"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#D08A45" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#D08A45" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#D08A45" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="label" cx="35%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#F2C28D"/>
+      <stop offset="1" stop-color="#D08A45"/>
+    </radialGradient>
+  </defs>
+  <!-- rounded charcoal tile -->
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bg)"/>
+  <!-- accent glow behind the vinyl -->
+  <circle cx="256" cy="256" r="232" fill="url(#glow)" opacity=".55"/>
+  <!-- vinyl disc -->
+  <circle cx="256" cy="256" r="178" fill="#18181B"/>
+  <g fill="none" stroke="#2E2E35" stroke-width="3">
+    <circle cx="256" cy="256" r="166"/>
+    <circle cx="256" cy="256" r="150"/>
+    <circle cx="256" cy="256" r="134"/>
+    <circle cx="256" cy="256" r="118"/>
+  </g>
+  <!-- groove sheen -->
+  <path d="M 118 172 A 168 168 0 0 1 214 92" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+  <!-- accent label -->
+  <circle cx="256" cy="256" r="78" fill="url(#label)"/>
+  <!-- sound-wave bars on the label -->
+  <g fill="#141416">
+    <rect x="204" y="246" width="14" height="44" rx="7"/>
+    <rect x="228" y="226" width="14" height="84" rx="7"/>
+    <rect x="252" y="212" width="14" height="112" rx="7" opacity=".92"/>
+    <rect x="276" y="236" width="14" height="64" rx="7"/>
+    <rect x="300" y="252" width="14" height="32" rx="7" opacity=".85"/>
+  </g>
+  <circle cx="256" cy="256" r="9" fill="#F5F1E8"/>
+</svg>

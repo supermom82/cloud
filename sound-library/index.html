@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MOODBOX — 나만의 사운드 라이브러리</title>
+<meta name="description" content="재즈부터 귀여운 피아노, 명랑한 팝, 사계절 자연의 소리, 명상곡까지 — 9가지 무드로 정리한 나만의 사운드 라이브러리" />
+<meta name="theme-color" content="#131315" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="MOODBOX" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+<div class="aura" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="MOODBOX 홈">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 38 38" width="38" height="38">
+        <rect width="38" height="38" rx="12" fill="#161618"/>
+        <rect x="9"  y="16" width="3.2" height="9"  rx="1.6" fill="var(--accent)"/>
+        <rect x="14.6" y="10" width="3.2" height="18" rx="1.6" fill="var(--accent)"/>
+        <rect x="20.2" y="13" width="3.2" height="13" rx="1.6" fill="#F5F1E8"/>
+        <rect x="25.8" y="17" width="3.2" height="6"  rx="1.6" fill="#F5F1E8" opacity=".55"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">MOODBOX</span>
+      <span class="brand-sub">나만의 사운드 라이브러리</span>
+    </span>
+  </a>
+
+  <div class="tools">
+    <label class="search" for="search">
+      <svg class="search-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="search" type="search" placeholder="곡 · 무드 검색" autocomplete="off" aria-label="곡이나 무드 검색" />
+    </label>
+    <div class="seg" role="tablist" aria-label="곡 목록 전환">
+      <button class="seg-btn is-on" id="tab-all" type="button" role="tab" aria-selected="true">전체 곡</button>
+      <button class="seg-btn" id="tab-fav" type="button" role="tab" aria-selected="false">♥ 즐겨찾기 <span class="seg-num" id="fav-count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap intro">
+    <p class="eyebrow">MOOD PLAYLISTS · 9</p>
+    <h1>오늘의 기분에 어울리는<br class="br-m" /> 소리를 골라 보세요.</h1>
+    <p class="lede">9가지 무드, 15개의 사운드. 마음에 드는 카드를 누르면 그 무드의 소리만 모아 보여드려요.</p>
+  </section>
+
+  <section class="wrap shelf" aria-label="무드 플레이리스트">
+    <div id="playlist-grid" class="playlist-grid"></div>
+  </section>
+
+  <section class="wrap library" id="library" aria-label="곡 목록">
+    <div class="lib-head">
+      <div>
+        <p class="eyebrow" id="lib-eyebrow">ALL TRACKS</p>
+        <h2 id="lib-title">전체 곡</h2>
+      </div>
+      <div class="lib-meta">
+        <span class="lib-count" id="lib-count">15곡</span>
+        <button class="ghost-btn" id="lib-clear" type="button" hidden>전체 보기</button>
+      </div>
+    </div>
+    <div id="track-list" class="track-list" role="list"></div>
+    <div id="empty" class="empty" hidden>
+      <span class="empty-heart" aria-hidden="true">♡</span>
+      <p class="empty-title" id="empty-title">아직 즐겨찾기가 없어요</p>
+      <p class="empty-sub" id="empty-sub">곡 오른쪽의 하트를 누르면 여기에 모여요.</p>
+    </div>
+  </section>
+
+  <footer class="wrap foot">
+    <span>MOODBOX</span><span class="foot-dot">·</span><span>새 곡은 <code>tracks.js</code>에 한 줄만 추가하면 돼요</span>
+  </footer>
+</main>
+
+<!-- ─── Persistent Now-Playing Dock ─────────────────────────────── -->
+<div class="dock" id="dock">
+  <div class="dock-progress" aria-hidden="true"><span id="dock-progress-fill"></span></div>
+  <div class="dock-inner">
+    <button class="dock-open" id="dock-open" type="button" aria-label="플레이어 펼치기">
+      <span class="mini-disc" id="dock-disc"><span class="mini-disc-label" id="dock-emoji">♪</span></span>
+      <span class="dock-text">
+        <span class="dock-title" id="dock-title">아직 고른 곡이 없어요</span>
+        <span class="dock-sub" id="dock-sub">플레이리스트에서 마음에 드는 곡을 눌러 보세요</span>
+      </span>
+    </button>
+    <div class="dock-controls">
+      <button class="icon-btn" id="dock-prev" type="button" aria-label="이전 곡">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20" fill="currentColor" stroke="none"/><line x1="5" x2="5" y1="19" y2="5"/></svg>
+      </button>
+      <button class="play-btn sm" id="dock-play" type="button" aria-label="재생">
+        <span class="i-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8.5 5.4v13.2a1.1 1.1 0 0 0 1.68.93l10.6-6.6a1.1 1.1 0 0 0 0-1.86L10.18 4.47A1.1 1.1 0 0 0 8.5 5.4z" fill="currentColor"/></svg></span>
+        <span class="i-pause" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="6.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg></span>
+      </button>
+      <button class="icon-btn" id="dock-next" type="button" aria-label="다음 곡">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
+      </button>
+      <button class="icon-btn dock-expand" id="dock-expand" type="button" aria-label="플레이어 펼치기">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Expanded Player Sheet ───────────────────────────────────── -->
+<div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="지금 재생 중 플레이어" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <span class="sheet-label">NOW PLAYING</span>
+    <span class="sheet-mood" id="sheet-mood">MOODBOX</span>
+    <button class="icon-btn sheet-close" id="sheet-close" type="button" aria-label="플레이어 접기">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </div>
+
+  <div class="sheet-art">
+    <div class="art-aura" aria-hidden="true"></div>
+    <div class="vinyl" id="vinyl" aria-hidden="true">
+      <span class="vinyl-label" id="vinyl-label"><span id="vinyl-emoji">♪</span></span>
+    </div>
+  </div>
+
+  <div class="sheet-meta">
+    <h3 class="sheet-title" id="sheet-title">곡을 골라 주세요</h3>
+    <p class="sheet-sub" id="sheet-sub">플레이리스트에서 마음에 드는 곡을 눌러 보세요</p>
+  </div>
+
+  <div class="seek" id="seek-wrap">
+    <input id="seek" class="range seek-range" type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 위치" />
+    <div class="seek-times"><span id="t-cur">0:00</span><span id="t-dur">0:00</span></div>
+    <div class="live-note" id="live-note" hidden><span class="live-dot" aria-hidden="true"></span>실시간으로 만들어지는 소리 <span class="live-sep">·</span> <b>∞ 무한 재생</b></div>
+  </div>
+
+  <div class="sheet-controls">
+    <button class="ctl" id="btn-shuffle" type="button" aria-label="셔플" aria-pressed="false" title="셔플">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
+    </button>
+    <button class="ctl" id="btn-prev" type="button" aria-label="이전 곡">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20" fill="currentColor" stroke="none"/><line x1="5" x2="5" y1="19" y2="5"/></svg>
+    </button>
+    <button class="play-btn lg" id="btn-play" type="button" aria-label="재생">
+      <span class="i-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8.5 5.4v13.2a1.1 1.1 0 0 0 1.68.93l10.6-6.6a1.1 1.1 0 0 0 0-1.86L10.18 4.47A1.1 1.1 0 0 0 8.5 5.4z" fill="currentColor"/></svg></span>
+      <span class="i-pause" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><rect x="6.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg></span>
+    </button>
+    <button class="ctl" id="btn-next" type="button" aria-label="다음 곡">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
+    </button>
+    <button class="ctl" id="btn-repeat" type="button" aria-label="반복: 끄기" aria-pressed="false" title="반복: 끄기">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+      <span class="ctl-sup" id="repeat-sup" aria-hidden="true">1</span>
+    </button>
+  </div>
+
+  <div class="sheet-row volume-row">
+    <button class="icon-btn" id="btn-mute" type="button" aria-label="음소거">
+      <span class="i-vol" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></span>
+      <span class="i-mute" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg></span>
+    </button>
+    <input id="vol" class="range vol-range" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="볼륨" />
+    <span class="vol-pct" id="vol-pct">80</span>
+  </div>
+
+  <div class="sleep">
+    <div class="block-head">
+      <span class="block-title">수면 타이머</span>
+      <span class="sleep-status" id="sleep-status">꺼짐</span>
+    </div>
+    <div class="chips" id="sleep-chips" role="group" aria-label="수면 타이머 시간">
+      <button class="chip is-on" type="button" data-sleep="off">끄기</button>
+      <button class="chip" type="button" data-sleep="10">10분</button>
+      <button class="chip" type="button" data-sleep="20">20분</button>
+      <button class="chip" type="button" data-sleep="30">30분</button>
+      <button class="chip" type="button" data-sleep="60">60분</button>
+      <button class="chip" type="button" data-sleep="end">곡 끝</button>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./tracks.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

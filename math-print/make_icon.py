@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""하루 한 장 연산 학습지 앱 아이콘 — icon.svg 를 PNG(512·192·180)로 만든다."""
+"""연산력 앱 아이콘 — icon.svg 를 PNG(512·192·180)로 만든다."""
 import os
 os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/workspace/tmp/pw')
 os.environ.setdefault('LD_LIBRARY_PATH', '/workspace/tmp/pwlibs/usr/lib/x86_64-linux-gnu:/workspace/tmp/syslibs')

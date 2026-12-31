@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""하루 한 장 연산 학습지 자동 검증.
+"""연산력 자동 검증.
 
 1) 수학 정확성: 13개 단원 × 100개 시드 = 1,300장(26,000문제)을 페이지의 생성 엔진에서 뽑아
    Python(Fraction/Decimal)으로 독립 재검산 — NaN/float 오류/음수 뺄셈/0 나눗셈/약분 누락/중복 문제 확인.
@@ -858,11 +858,11 @@ def main():
                 for blob_name in ('wsText', 'akText'):
                     ok(not ARTIFACT.search(info[blob_name]), tag + ' artifact in ' + blob_name)
                 ok(not info['akHidden'], tag + ' answer page hidden by default')
-                ok('하루 한 장 연산 학습지' in info['wsText'], tag + ' worksheet title missing')
+                ok('연산력' in info['wsText'], tag + ' worksheet title missing')
                 for label in ('이름', '날짜', '시간', '점수'):
                     ok(label in info['wsText'], tag + ' fill-in missing: ' + label)
                 ok(('GRADE %d' % GRADE_OF[unit]) in info['wsText'], tag + ' grade badge missing')
-                ok(('하루 한 장 연산 학습지' in info['akText']) and ('정답지' in info['akText']), tag + ' answer key header missing')
+                ok(('연산력 · 정답지' in info['akText']), tag + ' answer key header missing')
                 ok(('SEED #' in info['akText']) and (info['seedcode'].replace('#', '') in info['akText']), tag + ' answer key seed missing')
                 ok(('SEED #' in info['wsText']) and (info['seedcode'].replace('#', '') in info['wsText']), tag + ' worksheet seed missing')
                 ok(('1 / 2' in info['wsText']) and ('2 / 2' in info['akText']), tag + ' page numbers missing')
@@ -1009,7 +1009,7 @@ def main():
                         ok(abs(pages[0]['w'] - 595.28) < 2 and abs(pages[0]['h'] - 841.89) < 2, tg + ' page size %r' % ((pages[0]['w'], pages[0]['h']),))
                         t0p = pages[0]['text']
                         t1p = pages[1]['text']
-                        ok('하루 한 장 연산 학습지' in t0p and '이름' in t0p and '점수' in t0p, tg + ' worksheet header text missing')
+                        ok('연산력' in t0p and '이름' in t0p and '점수' in t0p, tg + ' worksheet header text missing')
                         ok('정답지' not in t0p, tg + ' worksheet page leaks 정답지')
                         ok('정답지' in t1p and '2 / 2' in t1p and '1 / 2' in t0p, tg + ' answer page text missing')
                         ok('GRADE %d' % GRADE_OF[unit] in t0p, tg + ' grade badge text missing')

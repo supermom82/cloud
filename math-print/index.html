@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>하루 한 장 연산 학습지</title>
-<meta name="description" content="4·6학년 매일 한 장 연산 학습지 — A4 1쪽 문제지와 정답지를 바로 인쇄하는 무료 연산 문제 생성기" />
+<title>연산력 · 4·6학년 연산 워크북</title>
+<meta name="description" content="연산력 — 4·6학년 연산 13단원, A4 1쪽 문제지와 정답지를 바로 인쇄하는 무료 연산 문제 생성기" />
 <meta name="theme-color" content="#F2F4F8" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="연산 학습지" />
+<meta name="apple-mobile-web-app-title" content="연산력" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -293,8 +293,8 @@
     <div class="brand">
       <div class="logo" aria-hidden="true">🧮</div>
       <div>
-        <h1>하루 한 장 연산 학습지</h1>
-        <p>4·6학년 · 매일 한 장, A4로 바로 뽑는 연산 워크북</p>
+        <h1>연산력</h1>
+        <p>4·6학년 · A4로 바로 뽑는 연산 워크북</p>
       </div>
     </div>
     <div class="heropills">
@@ -1281,7 +1281,7 @@
     if (isAnswer) {
       return '<div class="mast">' +
         '<div class="mast-l">' +
-          '<div class="mast-k">하루 한 장 연산 학습지 · 정답지</div>' +
+          '<div class="mast-k">연산력 · 정답지</div>' +
           '<div class="mast-t">' + gradeBadge + '<span class="mast-title">' + def.label + ' 정답' + orient + '</span></div>' +
         '</div>' +
         '<div class="aknote"><div>문제 번호 순서와 같습니다</div><div class="mono">SEED #' + sheet.code + ' · ' + sheet.count + '문제</div></div>' +
@@ -1289,7 +1289,7 @@
     }
     return '<div class="mast">' +
       '<div class="mast-l">' +
-        '<div class="mast-k">하루 한 장 연산 학습지</div>' +
+        '<div class="mast-k">연산력</div>' +
         '<div class="mast-t">' + gradeBadge + '<span class="mast-title">' + def.label + orient + '</span></div>' +
       '</div>' +
       '<div class="caps">' +
@@ -1319,7 +1319,7 @@
     return mastHTML(sheet, false) +
       '<p class="hint">' + def.hint + '</p>' +
       '<div class="grid ws" style="--rows:' + rows + '">' + cells + '</div>' +
-      '<div class="sfoot"><span class="sf-name">하루 한 장 연산 학습지</span><span class="mono">SEED #' + sheet.code + '</span><span class="pg" id="pg-ws">' + (CUR_ANSWERS ? '1 / 2' : '1 / 1') + '</span></div>';
+      '<div class="sfoot"><span class="sf-name">연산력</span><span class="mono">SEED #' + sheet.code + '</span><span class="pg" id="pg-ws">' + (CUR_ANSWERS ? '1 / 2' : '1 / 1') + '</span></div>';
   }
 
   function answerHTML(sheet) {
@@ -1335,7 +1335,7 @@
     return mastHTML(sheet, true) +
       '<p class="hint">같은 문제 번호끼리 짝이 맞습니다. 아이가 푼 문제지와 나란히 놓고 채점해 보세요.</p>' +
       '<div class="grid ak" style="--rows:' + rows + '">' + cells + '</div>' +
-      '<div class="sfoot"><span class="sf-name">하루 한 장 연산 학습지</span><span class="mono">SEED #' + sheet.code + '</span><span class="pg">정답지 2 / 2</span></div>';
+      '<div class="sfoot"><span class="sf-name">연산력</span><span class="mono">SEED #' + sheet.code + '</span><span class="pg">정답지 2 / 2</span></div>';
   }
 
   /* ============================================================
@@ -1426,7 +1426,7 @@
     var bits = [state.grade + '학년', def.label, state.count + '문제'];
     if (def.vertical) bits.push(state.vertical ? '세로셈' : '가로셈');
     el('pv-desc').textContent = bits.join(' · ');
-    document.title = '하루 한 장 연산 학습지 · ' + state.grade + '학년 ' + def.label;
+    document.title = '연산력 · ' + state.grade + '학년 ' + def.label;
   }
 
   function render() {

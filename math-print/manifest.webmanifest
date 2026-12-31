@@ -1,0 +1,17 @@
+{
+  "name": "하루 한 장 연산 학습지",
+  "short_name": "연산 학습지",
+  "description": "4·6학년 매일 한 장 연산 학습지 — A4 1쪽 문제지와 정답지를 바로 인쇄하는 무료 연산 문제 생성기",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F4F8",
+  "theme_color": "#F2F4F8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

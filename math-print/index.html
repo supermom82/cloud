@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>하루 한 장 연산 학습지</title>
+<meta name="description" content="4·6학년 매일 한 장 연산 학습지 — A4 1쪽 문제지와 정답지를 바로 인쇄하는 무료 연산 문제 생성기" />
+<meta name="theme-color" content="#F2F4F8" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="연산 학습지" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" />
+<style>
+  :root {
+    --bg: #F2F4F8;
+    --panel: #FFFFFF;
+    --line: #E2E8F0;
+    --line2: #CBD5E1;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --blue: #2563EB;
+    --blue-d: #1D4ED8;
+    --blue-s: #EEF4FF;
+    --blue-b: #BFD4FE;
+    --emerald: #059669;
+    --emerald-d: #047857;
+    --emerald-s: #E9FBF3;
+    --emerald-b: #A7E8CC;
+    --indigo: #4F46E5;
+    --accent: var(--blue);
+    --accent-d: var(--blue-d);
+    --accent-s: var(--blue-s);
+    --accent-b: var(--blue-b);
+    --accent-rgb: 37, 99, 235;
+    --sans: 'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font-family: var(--sans);
+    font-feature-settings: "tnum" 0;
+    background:
+      radial-gradient(1100px 420px at 50% -160px, #E3EAFB 0%, rgba(226, 234, 251, 0) 72%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  body[data-grade="6"] {
+    --accent: var(--emerald); --accent-d: var(--emerald-d); --accent-s: var(--emerald-s); --accent-b: var(--emerald-b); --accent-rgb: 5, 150, 105;
+  }
+  [hidden] { display: none !important; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .svgdefs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* ================= App shell ================= */
+  .app { max-width: 1000px; margin: 0 auto; padding: 22px 18px 46px; }
+  .hero { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 4px 4px 18px; }
+  .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+  .logo {
+    flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 26px;
+    background: linear-gradient(140deg, #2563EB 0%, #4F46E5 55%, #059669 130%);
+    box-shadow: 0 8px 20px -6px rgba(37, 99, 235, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
+  }
+  .brand h1 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.18; }
+  .brand p { margin: 3px 0 0; font-size: 12.8px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; }
+  .heropills { display: flex; gap: 7px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px; border-radius: 999px;
+    background: #FFFFFF; border: 1px solid var(--line); color: #475569; font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap;
+  }
+  .pill.mono { font-size: 11px; letter-spacing: 0.02em; }
+
+  .dock {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 16px 18px 18px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 18px 40px -22px rgba(15, 23, 42, .22);
+    display: flex; flex-direction: column; gap: 13px;
+  }
+  .drow { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+  .drow-top { justify-content: space-between; }
+
+  .seg { display: inline-flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px; background: #EEF2F7; border: 1px solid #E2E8F0; }
+  .seg button {
+    appearance: none; border: 0; background: transparent; font-family: inherit; cursor: pointer;
+    color: #64748B; font-weight: 700; font-size: 13.5px; line-height: 1.2; padding: 7px 14px; border-radius: 999px;
+    transition: background .16s ease, color .16s ease, box-shadow .16s ease, transform .08s ease;
+  }
+  .seg button:hover { color: var(--ink); }
+  .seg button:active { transform: scale(.97); }
+  .seg.grade button { font-size: 15px; font-weight: 800; padding: 9px 22px; letter-spacing: -0.02em; }
+  .seg.grade .g4[aria-selected="true"] { background: var(--blue); color: #fff; box-shadow: 0 4px 12px -2px rgba(37, 99, 235, .45); }
+  .seg.grade .g6[aria-selected="true"] { background: var(--emerald); color: #fff; box-shadow: 0 4px 12px -2px rgba(5, 150, 105, .45); }
+  .seg.small button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(15, 23, 42, .16), inset 0 0 0 1.5px var(--accent); }
+
+  .seedwrap { display: inline-flex; align-items: center; gap: 7px; }
+  .seedlabel { font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; color: #94A3B8; }
+  .seedcode { font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: var(--accent-d); background: var(--accent-s); border: 1px solid var(--accent-b); padding: 4px 9px; border-radius: 8px; letter-spacing: 0.03em; }
+  .minibtn { appearance: none; font-family: inherit; font-size: 12px; font-weight: 700; color: #475569; background: #fff; border: 1px solid var(--line2); border-radius: 8px; padding: 5px 10px; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+  .minibtn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-s); }
+
+  .units { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    appearance: none; font-family: inherit; font-size: 13.2px; font-weight: 700; letter-spacing: -0.015em; color: #334155; line-height: 1.2;
+    background: #fff; border: 1.5px solid var(--line2); border-radius: 999px; padding: 8px 14px; cursor: pointer;
+    transition: background .14s ease, color .14s ease, border-color .14s ease, box-shadow .14s ease, transform .08s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent-d); background: var(--accent-s); }
+  .chip:active { transform: scale(.97); }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 12px -3px rgba(var(--accent-rgb), .5); }
+
+  .opts { gap: 12px 20px; }
+  .opt { display: inline-flex; align-items: center; gap: 8px; }
+  .olabel { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
+
+  .switchwrap { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; user-select: none; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .switchwrap input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .switch { position: relative; width: 40px; height: 24px; border-radius: 999px; background: #CBD5E1; transition: background .16s ease; flex: none; }
+  .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, .3); transition: transform .16s ease; }
+  .switchwrap input:checked + .switch { background: var(--accent); }
+  .switchwrap input:checked + .switch::after { transform: translateX(16px); }
+  .switchwrap input:focus-visible + .switch { outline: 2px solid var(--indigo); outline-offset: 2px; }
+  .switchwrap .swtxt em { font-style: normal; font-weight: 600; color: var(--muted); font-size: 12px; }
+
+  .actions { padding-top: 2px; }
+  .btn {
+    appearance: none; font-family: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2;
+    border-radius: 13px; padding: 12px 17px; cursor: pointer; border: 1.5px solid transparent;
+    transition: background .14s ease, border-color .14s ease, color .14s ease, box-shadow .14s ease, transform .08s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { background: #fff; border-color: var(--line2); color: var(--ink); }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent-d); background: var(--accent-s); }
+  .btn.ghost[aria-pressed="true"] { border-color: var(--accent-b); background: var(--accent-s); color: var(--accent-d); }
+  .btn.hero-btn {
+    margin-left: auto; background: var(--ink); color: #fff; border-color: var(--ink);
+    box-shadow: 0 10px 22px -10px rgba(15, 23, 42, .65);
+  }
+  .btn.hero-btn:hover { background: #1E293B; border-color: #1E293B; box-shadow: 0 12px 24px -10px rgba(79, 70, 229, .6); }
+
+  .previewbar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin: 22px 4px 12px; }
+  .pv-label { font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; margin-right: 2px; }
+  .pv-right { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
+
+  #preview { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .pagecol { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+  .plabel { font-size: 11.5px; font-weight: 800; color: #64748B; letter-spacing: 0.08em; display: inline-flex; gap: 6px; align-items: center; }
+  .plabel .mono { color: var(--accent-d); background: var(--accent-s); border: 1px solid var(--accent-b); padding: 2px 6px; border-radius: 6px; font-size: 10.5px; letter-spacing: 0.04em; }
+  .pagewrap {
+    position: relative; overflow: hidden; border-radius: 6px; background: #fff;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, .06), 0 24px 48px -18px rgba(15, 23, 42, .25);
+  }
+  .footno { margin: 30px auto 0; text-align: center; font-size: 12px; font-weight: 600; color: #94A3B8; letter-spacing: -0.01em; }
+
+  /* ================= A4 sheet (screen + print) ================= */
+  .sheet {
+    position: absolute; top: 0; left: 0; width: 210mm; height: 297mm; box-sizing: border-box;
+    padding: 10mm 11mm 6.5mm; background: #FFFFFF; color: #111827;
+    transform-origin: top left; transform: scale(var(--scale, .9));
+    display: flex; flex-direction: column; overflow: hidden;
+    font-family: var(--sans); letter-spacing: -0.01em;
+    --sink: #0F172A; --ssub: #475569; --sline: #94A3B8;
+  }
+  .sheet[data-grade="4"] { --sacc: #2563EB; --sacc-d: #1D4ED8; --sacc-soft: #EDF3FF; --sacc-b: #BFD4FE; }
+  .sheet[data-grade="6"] { --sacc: #059669; --sacc-d: #047857; --sacc-soft: #E7FAF1; --sacc-b: #A7E8CC; }
+
+  .sheet .mast { flex: none; border-top: 0.7mm solid var(--sink); padding-top: 2.4mm; display: flex; justify-content: space-between; align-items: flex-start; gap: 5mm; }
+  .sheet .mast-k { font-size: 7.6pt; font-weight: 700; color: var(--ssub); letter-spacing: 0.015em; margin-bottom: 1.1mm; }
+  .sheet .mast-t { display: flex; align-items: center; gap: 2.3mm; min-width: 0; }
+  .sheet .gbadge {
+    flex: none; display: inline-block; font-family: var(--mono); font-size: 7.2pt; font-weight: 800; letter-spacing: 0.05em;
+    color: #fff; background: var(--sacc); padding: 1.05mm 2.3mm 0.95mm; border-radius: 999px; white-space: nowrap; line-height: 1;
+  }
+  .sheet .mast-title { font-size: 16pt; font-weight: 800; letter-spacing: -0.035em; color: var(--sink); line-height: 1.16; white-space: nowrap; }
+
+  .sheet .caps { flex: none; display: grid; grid-template-columns: auto auto; gap: 1.5mm 1.8mm; }
+  .sheet .cap {
+    display: flex; align-items: center; gap: 1.2mm; height: 6.7mm; padding: 0 2.6mm; border-radius: 999px;
+    border: 0.25mm solid #CBD5E1; font-size: 7.9pt; font-weight: 700; color: var(--sink); white-space: nowrap;
+  }
+  .sheet .cap b { font-weight: 800; color: var(--ssub); font-size: 7.2pt; letter-spacing: 0; }
+  .sheet .cap .ln { display: inline-block; height: 0.82em; border-bottom: 0.22mm solid var(--sline); }
+  .sheet .cap .u { font-weight: 600; color: var(--ssub); font-size: 7.4pt; }
+  .sheet .ln-name { width: 23mm; } .sheet .ln-y { width: 6.2mm; } .sheet .ln-m { width: 4.6mm; } .sheet .ln-d { width: 4.6mm; }
+  .sheet .ln-min { width: 5mm; } .sheet .ln-sec { width: 5mm; } .sheet .ln-score { width: 6.6mm; }
+
+  .sheet .hint { flex: none; margin: 1.9mm 0 0; font-size: 7.9pt; font-weight: 600; color: var(--ssub); line-height: 1.36; letter-spacing: -0.012em; }
+
+  .sheet .grid {
+    flex: 1 1 auto; min-height: 0; margin-top: 2.2mm; position: relative;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 10), minmax(0, 1fr));
+    grid-auto-flow: column; column-gap: 8mm;
+  }
+  .sheet .grid::before { content: ''; position: absolute; left: 50%; top: 1mm; bottom: 1mm; border-left: 0.22mm solid #E2E8F0; }
+
+  .sheet .prob { display: flex; align-items: stretch; gap: 2.1mm; min-height: 0; min-width: 0; padding: 1.3mm 0 1mm; }
+  .sheet .pnum {
+    flex: none; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+    width: calc(var(--fs) * 1.6); height: calc(var(--fs) * 1.6); margin-top: 0.1em; border-radius: 1.5mm;
+    font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: calc(var(--fs) * 0.5); font-weight: 800; line-height: 1;
+    color: var(--sacc-d); background: var(--sacc-soft); letter-spacing: -0.02em;
+  }
+  .sheet .pbody { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .sheet .prompt { flex: none; font-size: calc(var(--fs) * 0.585); font-weight: 600; color: var(--ssub); line-height: 1.3; margin: 0 0 0.3em; letter-spacing: -0.012em; word-break: keep-all; }
+  .sheet .pmain { flex: none; font-size: var(--fs); font-weight: 600; color: var(--sink); line-height: 1.22; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  .sheet .pmain.textual { font-size: calc(var(--fs) * 0.85); line-height: 1.36; font-weight: 600; letter-spacing: -0.018em; word-break: keep-all; }
+  .sheet .pmain .op { margin: 0 0.05em; color: #1F2937; }
+  .sheet .pmain .eq { color: #1F2937; }
+
+  .sheet .ansblank { display: inline-block; height: 0.95em; border-bottom: 0.28mm solid var(--sline); vertical-align: -0.1em; margin-left: 0.12em; }
+
+  .sheet .work { position: relative; flex: 1 1 0; min-height: 3.2mm; margin-top: 1.1mm; }
+  .sheet .work svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* vertical stacked arithmetic */
+  .sheet .vs { display: inline-flex; flex-direction: column; align-items: stretch; min-width: 5.3em; font-size: var(--fs); line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 0.06em; }
+  .sheet .vs .vr { display: flex; justify-content: flex-end; align-items: baseline; white-space: nowrap; }
+  .sheet .vs .vo { width: 1.45em; flex: none; text-align: center; font-weight: 600; }
+  .sheet .vs .vn { min-width: 2.9em; text-align: right; font-weight: 600; color: var(--sink); }
+  .sheet .vs .vl { border-top: 0.32mm solid #111827; margin: 0.24em 0 0; }
+
+  /* fractions */
+  .sheet .fr { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; vertical-align: middle; line-height: 1.04; margin: 0 0.14em; }
+  .sheet .fr .fn { padding: 0 0.2em 0.09em; border-bottom: 0.075em solid currentColor; }
+  .sheet .fr .fd { padding: 0.09em 0.2em 0; }
+  .sheet .mx { display: inline-flex; align-items: center; vertical-align: middle; }
+  .sheet .mx .mw { margin-right: 0.1em; }
+
+  /* square box & variable */
+  .sheet .bx { display: inline-block; width: 1.04em; height: 1.04em; border: 0.075em solid var(--sink); border-radius: 0.14em; vertical-align: -0.14em; margin: 0 0.05em; }
+  .sheet .var { font-family: 'Times New Roman', 'Noto Serif CJK KR', Georgia, serif; font-style: italic; font-weight: 700; padding: 0 0.04em; }
+
+  .sheet .sfoot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 3mm; margin-top: 1.8mm; padding-top: 1.2mm; border-top: 0.22mm solid #E2E8F0; font-size: 7.3pt; font-weight: 600; color: #64748B; letter-spacing: 0; }
+  .sheet .sfoot .sf-name { font-weight: 700; color: #64748B; letter-spacing: -0.01em; }
+  .sheet .sfoot .mono { font-weight: 700; color: #475569; font-size: 7pt; letter-spacing: 0.04em; }
+  .sheet .sfoot .pg { font-family: var(--mono); font-weight: 800; color: var(--sink); font-size: 7.4pt; letter-spacing: 0.02em; }
+
+  /* answer key */
+  .sheet .aknote { flex: none; text-align: right; font-size: 7.6pt; font-weight: 600; color: var(--ssub); line-height: 1.45; }
+  .sheet .aknote .mono { font-size: 7.2pt; letter-spacing: 0.03em; color: #475569; font-weight: 700; }
+  .sheet .ansrow { display: flex; align-items: center; gap: 2.4mm; min-height: 0; min-width: 0; padding: 1mm 0; border-bottom: 0.2mm dashed #E2E8F0; }
+  .sheet .amain { font-size: var(--fs); font-weight: 600; color: var(--sink); font-variant-numeric: tabular-nums; line-height: 1.2; white-space: nowrap; }
+  .sheet .amain .fr { font-size: 0.94em; }
+
+  /* ================= Responsive (screen) ================= */
+  @media screen and (max-width: 760px) {
+    .app { padding: 16px 12px 36px; }
+    .brand h1 { font-size: 20px; }
+    .dock { padding: 13px 13px 15px; border-radius: 18px; }
+    .seg.grade button { padding: 8px 17px; font-size: 14.5px; }
+    .chip { padding: 7px 12px; font-size: 12.6px; }
+    .actions { gap: 8px; }
+    .actions .btn { flex: 1 1 auto; padding: 12px 12px; font-size: 13.8px; }
+    .btn.hero-btn { flex: 1 1 100%; margin-left: 0; order: -1; }
+    .pv-right { margin-left: 0; flex-basis: 100%; }
+    .heropills { display: none; }
+  }
+
+  /* ================= Print ================= */
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+    .no-print { display: none !important; }
+    .app { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    #preview { display: block !important; padding: 0 !important; margin: 0 !important; }
+    .pagecol { display: block !important; margin: 0 !important; gap: 0 !important; }
+    .pagecol[hidden] { display: none !important; }
+    .pagecol + .pagecol { break-before: page; page-break-before: always; }
+    .pagewrap { width: 210mm !important; height: 297mm !important; border-radius: 0 !important; box-shadow: none !important; overflow: hidden !important; }
+    .sheet { position: static !important; transform: none !important; width: 210mm !important; height: 297mm !important; overflow: hidden !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body data-grade="4">
+<svg class="svgdefs" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="dotgrid" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="7.5" cy="7.5" r="1.05" fill="#CBD5E1" />
+    </pattern>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="hero no-print">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🧮</div>
+      <div>
+        <h1>하루 한 장 연산 학습지</h1>
+        <p>4·6학년 · 매일 한 장, A4로 바로 뽑는 연산 워크북</p>
+      </div>
+    </div>
+    <div class="heropills">
+      <span class="pill mono">A4 · 210×297mm</span>
+      <span class="pill" id="pill-pages">문제 1쪽 + 정답지 1쪽</span>
+    </div>
+  </header>
+
+  <section class="dock no-print" aria-label="학습지 설정">
+    <div class="drow drow-top">
+      <div class="seg grade" id="grade-seg" role="tablist" aria-label="학년 선택">
+        <button type="button" class="g4" data-grade="4" role="tab" aria-selected="true">4학년</button>
+        <button type="button" class="g6" data-grade="6" role="tab" aria-selected="false">6학년</button>
+      </div>
+      <div class="seedwrap" aria-label="학습지 시드">
+        <span class="seedlabel">SEED</span>
+        <code class="seedcode" id="seedcode">#000000</code>
+        <button type="button" class="minibtn" id="btn-copy">링크 복사</button>
+      </div>
+    </div>
+
+    <div class="units" id="unit-chips" role="tablist" aria-label="단원 선택"></div>
+
+    <div class="drow opts">
+      <div class="opt">
+        <span class="olabel">문제 수</span>
+        <div class="seg small" id="count-seg" role="group" aria-label="문제 수">
+          <button type="button" data-count="10">10</button>
+          <button type="button" data-count="16">16</button>
+          <button type="button" data-count="20">20</button>
+          <button type="button" data-count="24">24</button>
+        </div>
+      </div>
+      <div class="opt" id="orient-opt">
+        <span class="olabel">쓰는 방식</span>
+        <div class="seg small" id="orient-seg" role="group" aria-label="쓰는 방식">
+          <button type="button" data-vert="1">세로셈</button>
+          <button type="button" data-vert="0">가로셈</button>
+        </div>
+      </div>
+      <label class="switchwrap" for="with-answers">
+        <input type="checkbox" id="with-answers" checked />
+        <span class="switch" aria-hidden="true"></span>
+        <span class="swtxt">정답지 함께 인쇄 <em>(2쪽)</em></span>
+      </label>
+    </div>
+
+    <div class="drow actions">
+      <button type="button" class="btn ghost" id="btn-new">🔄 새 문제 뽑기</button>
+      <button type="button" class="btn ghost" id="btn-ans" aria-pressed="true">👀 정답 보기/숨기기</button>
+      <button type="button" class="btn hero-btn" id="btn-print">🖨️ A4 인쇄</button>
+    </div>
+  </section>
+
+  <div class="previewbar no-print">
+    <span class="pv-label">미리보기</span>
+    <span class="pill mono">A4 · 210×297mm</span>
+    <span class="pill mono" id="pv-seed">SEED #000000</span>
+    <span class="pv-right" id="pv-desc"></span>
+  </div>
+
+  <main id="preview">
+    <div class="pagecol" id="col-ws">
+      <div class="plabel no-print"><span class="mono">01</span> 문제지</div>
+      <div class="pagewrap" id="wrap-ws"><div class="sheet" id="sheet-ws" data-grade="4"></div></div>
+    </div>
+    <div class="pagecol" id="col-ak">
+      <div class="plabel no-print"><span class="mono">02</span> 정답지</div>
+      <div class="pagewrap" id="wrap-ak"><div class="sheet" id="sheet-ak" data-grade="4"></div></div>
+    </div>
+  </main>
+
+  <p class="footno no-print">문제는 모두 이 기기에서 바로 만들어집니다 · 인쇄는 A4 세로 · 배경 그래픽을 켜면 색 배지까지 그대로 나와요</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     1) Seeded PRNG & exact math helpers
+     ============================================================ */
+  function mulberry32(a) {
+    return function () {
+      var t = (a += 0x6D2B79F5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function ri(rng, lo, hi) { return lo + Math.floor(rng() * (hi - lo + 1)); }
+  function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+  function shuffle(rng, arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function isInt(v) { return typeof v === 'number' && isFinite(v) && Math.floor(v) === v; }
+
+  /* rationals: [num, den] reduced, den > 0 */
+  function rat(n, d) {
+    if (d < 0) { n = -n; d = -d; }
+    if (n === 0) return [0, 1];
+    var g = gcd(n, d);
+    return [n / g, d / g];
+  }
+  function ratAdd(a, b) { return rat(a[0] * b[1] + b[0] * a[1], a[1] * b[1]); }
+  function ratSub(a, b) { return rat(a[0] * b[1] - b[0] * a[1], a[1] * b[1]); }
+  function ratMul(a, b) { return rat(a[0] * b[0], a[1] * b[1]); }
+  function ratDiv(a, b) { return rat(a[0] * b[1], a[1] * b[0]); }
+  /* mixed number {w, n, d} canonical: n === 0 && d === 1, or 1 <= n < d and gcd(n,d) === 1 */
+  function mixedToRat(m) { return m.n === 0 ? [m.w, 1] : rat(m.w * m.d + m.n, m.d); }
+  function ratToMixed(r) {
+    var n = r[0], d = r[1];
+    var w = Math.floor(n / d), rem = n - w * d;
+    if (rem === 0) return { w: w, n: 0, d: 1 };
+    return { w: w, n: rem, d: d };
+  }
+  function isCanonMixed(m) {
+    if (!m || !isInt(m.w) || !isInt(m.n) || !isInt(m.d)) return false;
+    if (m.w < 0 || m.d < 1 || m.n < 0 || m.n >= m.d) return false;
+    if (m.n === 0) return m.d === 1;
+    return m.d >= 2 && gcd(m.n, m.d) === 1;
+  }
+  function fracText(m) {
+    if (m.n === 0) return String(m.w);
+    return (m.w ? m.w + ' ' : '') + m.n + '/' + m.d;
+  }
+  function fracHTML(m) {
+    if (m.n === 0) return String(m.w);
+    var fr = '<span class="fr"><span class="fn">' + m.n + '</span><span class="fd">' + m.d + '</span></span>';
+    return m.w ? '<span class="mx"><span class="mw">' + m.w + '</span>' + fr + '</span>' : fr;
+  }
+  /* decimals as integer hundredths, exact formatting without floating point */
+  function fmtH(v) {
+    var s = String(v);
+    while (s.length < 3) s = '0' + s;
+    var ip = s.slice(0, s.length - 2), fp = s.slice(-2);
+    if (fp === '00') return ip;
+    if (fp.charAt(1) === '0') return ip + '.' + fp.charAt(0);
+    return ip + '.' + fp;
+  }
+  function decH(s) {
+    var p = String(s).split('.');
+    if (p.length === 1) return parseInt(p[0], 10) * 100;
+    var f = p[1];
+    if (f.length === 1) return parseInt(p[0], 10) * 100 + parseInt(f, 10) * 10;
+    return parseInt(p[0], 10) * 100 + parseInt(f, 10);
+  }
+  function parseDecParts(s) {
+    var p = String(s).split('.');
+    if (p.length === 1 && /^\d+$/.test(p[0])) return [parseInt(p[0], 10), 0];
+    if (p.length === 2 && /^\d+$/.test(p[0]) && /^\d+$/.test(p[1]) && p[1].length > 0) return [parseInt(p[0] + p[1], 10), p[1].length];
+    return [NaN, -1];
+  }
+  function applyOp(op, x, y) {
+    if (op === '+') return x + y;
+    if (op === '−' || op === '-') return (x - y >= 0) ? x - y : null;
+    if (op === '×' || op === '*') return x * y;
+    if (op === '÷' || op === '/') return (y !== 0 && x % y === 0) ? x / y : null;
+    return null;
+  }
+
+  /* exact natural-number expression evaluator: + − × ÷ ( ) */
+  function evalNatural(expr) {
+    var s = String(expr).replace(/\s+/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+    var pos = 0;
+    function primary() {
+      if (s.charAt(pos) === '(') {
+        pos++;
+        var v = exprAdd();
+        if (s.charAt(pos) !== ')') throw new Error('paren');
+        pos++;
+        return v;
+      }
+      var st = pos;
+      while (pos < s.length && s.charAt(pos) >= '0' && s.charAt(pos) <= '9') pos++;
+      if (st === pos) throw new Error('num');
+      return parseInt(s.slice(st, pos), 10);
+    }
+    function term() {
+      var v = primary();
+      while (s.charAt(pos) === '*' || s.charAt(pos) === '/') {
+        var op = s.charAt(pos++);
+        var r = primary();
+        if (op === '*') v = v * r;
+        else {
+          if (r === 0 || v % r !== 0) throw new Error('div');
+          v = v / r;
+        }
+      }
+      return v;
+    }
+    function exprAdd() {
+      var v = term();
+      while (s.charAt(pos) === '+' || s.charAt(pos) === '-') {
+        var op = s.charAt(pos++);
+        var r = term();
+        v = op === '+' ? v + r : v - r;
+        if (v < 0) throw new Error('neg');
+      }
+      return v;
+    }
+    var out = exprAdd();
+    if (pos !== s.length) throw new Error('tail');
+    return out;
+  }
+
+  /* ============================================================
+     2) HTML fragments
+     ============================================================ */
+  function vstack(a, b, op) {
+    return '<div class="vs">' +
+      '<div class="vr"><span class="vn">' + a + '</span></div>' +
+      '<div class="vr"><span class="vo">' + op + '</span><span class="vn">' + b + '</span></div>' +
+      '<div class="vl"></div>' +
+      '</div>';
+  }
+  function ansBlank(em) { return '<span class="ansblank" style="width:' + em + 'em"></span>'; }
+  function dotWork() { return '<div class="work" aria-hidden="true"><svg preserveAspectRatio="none"><rect width="100%" height="100%" fill="url(#dotgrid)"/></svg></div>'; }
+  function josaEun(n) {
+    var d = Math.abs(n) % 10;
+    return [0, 1, 3, 6, 7, 8].indexOf(d) >= 0 ? '은' : '는';
+  }
+  function josaRo(n) {
+    var d = Math.abs(n) % 10;
+    return [0, 3, 6].indexOf(d) >= 0 ? '으로' : '로';
+  }
+
+  /* ============================================================
+     3) Generators (deterministic, each returns {key, mainHTML, mainText, ansHTML, ansText, data, ...})
+     ============================================================ */
+  function digitsAddCarry(a, b) {
+    var c = 0, carry = 0;
+    while (a > 0 || b > 0) {
+      var s = (a % 10) + (b % 10) + carry;
+      if (s >= 10) { c++; carry = 1; } else carry = 0;
+      a = Math.floor(a / 10); b = Math.floor(b / 10);
+    }
+    return c;
+  }
+  function digitsSubBorrow(a, b) {
+    var c = 0, borrow = 0;
+    while (a > 0 || b > 0) {
+      var d = (a % 10) - borrow - (b % 10);
+      if (d < 0) { c++; borrow = 1; } else borrow = 0;
+      a = Math.floor(a / 10); b = Math.floor(b / 10);
+    }
+    return c;
+  }
+
+  function probAdd(a, b) {
+    var ans = a + b;
+    return {
+      key: a + '+' + b, prompt: null, textual: false,
+      mainHTML: a + ' <span class="op">+</span> ' + b + ' <span class="eq">=</span> ' + ansBlank(2.3),
+      mainText: a + ' + ' + b + ' =',
+      verticalHTML: vstack(a, b, '+'),
+      ansHTML: String(ans), ansText: String(ans),
+      data: { kind: 'add', a: a, b: b, ans: ans }
+    };
+  }
+  function probSub(a, b) {
+    var ans = a - b;
+    return {
+      key: a + '-' + b, prompt: null, textual: false,
+      mainHTML: a + ' <span class="op">−</span> ' + b + ' <span class="eq">=</span> ' + ansBlank(2.3),
+      mainText: a + ' − ' + b + ' =',
+      verticalHTML: vstack(a, b, '−'),
+      ansHTML: String(ans), ansText: String(ans),
+      data: { kind: 'sub', a: a, b: b, ans: ans }
+    };
+  }
+
+  function genAdd3(rng, idx, count) {
+    var needCarry = idx < Math.ceil(count * 0.6);
+    for (var t = 0; t < 800; t++) {
+      var a = ri(rng, 112, 989), b = ri(rng, 112, 989);
+      var c = digitsAddCarry(a, b);
+      if (needCarry ? c < 1 : c !== 0) continue;
+      return probAdd(a, b);
+    }
+    return null;
+  }
+  function genSub3(rng, idx, count) {
+    var needBorrow = idx < Math.ceil(count * 0.6);
+    for (var t = 0; t < 900; t++) {
+      var a = ri(rng, 212, 989), b = ri(rng, 112, a - 1);
+      if (b < 100) continue;
+      var c = digitsSubBorrow(a, b);
+      if (needBorrow ? c < 1 : c !== 0) continue;
+      if (a - b < 10) continue;
+      return probSub(a, b);
+    }
+    return null;
+  }
+  function genMix3(rng, idx, count) {
+    if (idx % 2 === 0) return genAdd3(rng, Math.floor(idx / 2), Math.ceil(count / 2));
+    return genSub3(rng, Math.floor(idx / 2), Math.floor(count / 2));
+  }
+
+  function genMul(rng, idx, count) {
+    var pattern = ['C', 'D', 'A', 'B', 'C', 'D', 'C', 'D'];
+    var sub = pattern[idx % pattern.length];
+    for (var t = 0; t < 60; t++) {
+      var a, b;
+      if (sub === 'A') { a = ri(rng, 2, 9) * 10; b = ri(rng, 2, 9) * 10; }
+      else if (sub === 'B') { a = ri(rng, 2, 9) * 100; b = ri(rng, 2, 9); }
+      else if (sub === 'C') { a = ri(rng, 112, 989); b = ri(rng, 2, 9); }
+      else { a = ri(rng, 112, 989); b = ri(rng, 11, 98); if (b % 10 === 0) b += 1; }
+      var ans = a * b;
+      return {
+        key: a + 'x' + b, prompt: null, textual: false,
+        mainHTML: a + ' <span class="op">×</span> ' + b + ' <span class="eq">=</span> ' + ansBlank(2.8),
+        mainText: a + ' × ' + b + ' =',
+        verticalHTML: vstack(a, b, '×'),
+        ansHTML: String(ans), ansText: String(ans),
+        data: { kind: 'mul', a: a, b: b, ans: ans, sub: sub }
+      };
+    }
+    return null;
+  }
+
+  function genDiv(rng, idx, count) {
+    var pattern = ['A', 'B', 'B', 'A', 'B', 'A', 'B', 'B'];
+    var sub = pattern[idx % pattern.length];
+    var exact = [3, 8, 15, 18].indexOf(idx % 20) >= 0;
+    for (var t = 0; t < 900; t++) {
+      var dividend, divisor;
+      if (sub === 'A') {
+        divisor = ri(rng, 2, 9) * 10;
+        if (exact) {
+          var qa = ri(rng, 2, 9);
+          dividend = divisor * qa;
+          if (dividend < 100 || dividend > 999) continue;
+        } else {
+          dividend = ri(rng, 101, 989);
+        }
+      } else {
+        divisor = ri(rng, 12, 98);
+        if (divisor % 10 === 0) divisor += 1;
+        if (divisor > 99) continue;
+        if (exact) {
+          var qb = ri(rng, 2, 9);
+          dividend = divisor * qb;
+          if (dividend < 33 || dividend > 989) continue;
+          if (dividend < 100 && dividend <= divisor) continue;
+        } else {
+          if (rng() < 0.4 && divisor <= 76) dividend = ri(rng, divisor + 2, 99);
+          else dividend = ri(rng, 101, 989);
+        }
+      }
+      if (dividend <= divisor) continue;
+      var q = Math.floor(dividend / divisor), r = dividend % divisor;
+      if (q < 1) continue;
+      if (exact && r !== 0) continue;
+      var ansText = r === 0 ? String(q) : q + ' … ' + r;
+      return {
+        key: dividend + '/' + divisor, prompt: null, textual: false,
+        mainHTML: dividend + ' <span class="op">÷</span> ' + divisor + ' <span class="eq">=</span> ' + ansBlank(3.3),
+        mainText: dividend + ' ÷ ' + divisor + ' =',
+        ansHTML: ansText, ansText: ansText,
+        data: { kind: 'div', dividend: dividend, divisor: divisor, q: q, r: r, sub: sub }
+      };
+    }
+    return null;
+  }
+
+  function fprob(data, opSym, blankEm) {
+    var AH = fracHTML(data.a), BH = fracHTML(data.b);
+    var opTxt = opSym === '÷' ? '÷' : opSym;
+    var mainHTML = AH + ' <span class="op">' + opSym + '</span> ' + BH + ' <span class="eq">=</span> ' + ansBlank(blankEm || 2.6);
+    var mainText = fracText(data.a) + ' ' + opSym + ' ' + fracText(data.b) + ' =';
+    return {
+      key: mainText, prompt: null, textual: false,
+      mainHTML: mainHTML, mainText: mainText,
+      ansHTML: fracHTML(data.ans), ansText: fracText(data.ans),
+      data: data
+    };
+  }
+
+  function genFrac4(rng, idx, count) {
+    var pattern = ['aa', 'ss', 'ma', 'ms', 'MMa', 'MMs', 'am', 'wm'];
+    var sub = pattern[idx % pattern.length];
+    for (var t = 0; t < 500; t++) {
+      var d = ri(rng, 3, 12);
+      var a, b, op;
+      var n1, n2, w1, w2;
+      if (sub === 'aa') {
+        n1 = ri(rng, 1, d - 1); n2 = ri(rng, 1, d - 1);
+        if (gcd(n1, d) !== 1 || gcd(n2, d) !== 1) continue;
+        a = { w: 0, n: n1, d: d }; b = { w: 0, n: n2, d: d }; op = '+';
+      } else if (sub === 'ss') {
+        n1 = ri(rng, 2, d - 1); n2 = ri(rng, 1, n1 - 1);
+        if (gcd(n1, d) !== 1 || gcd(n2, d) !== 1) continue;
+        a = { w: 0, n: n1, d: d }; b = { w: 0, n: n2, d: d }; op = '−';
+      } else if (sub === 'ma' || sub === 'am') {
+        w1 = ri(rng, 1, 4); n1 = ri(rng, 1, d - 1); n2 = ri(rng, 1, d - 1);
+        if (gcd(n1, d) !== 1 || gcd(n2, d) !== 1) continue;
+        if (sub === 'ma') { a = { w: w1, n: n1, d: d }; b = { w: 0, n: n2, d: d }; }
+        else { a = { w: 0, n: n2, d: d }; b = { w: w1, n: n1, d: d }; }
+        op = '+';
+      } else if (sub === 'ms') {
+        w1 = ri(rng, 1, 4); n1 = ri(rng, 1, d - 1); n2 = ri(rng, 1, d - 1);
+        if (n1 === n2 || gcd(n1, d) !== 1 || gcd(n2, d) !== 1) continue;
+        a = { w: w1, n: n1, d: d }; b = { w: 0, n: n2, d: d }; op = '−';
+      } else if (sub === 'MMa') {
+        w1 = ri(rng, 1, 4); w2 = ri(rng, 1, 4); n1 = ri(rng, 1, d - 1); n2 = ri(rng, 1, d - 1);
+        if (gcd(n1, d) !== 1 || gcd(n2, d) !== 1) continue;
+        a = { w: w1, n: n1, d: d }; b = { w: w2, n: n2, d: d }; op = '+';
+      } else if (sub === 'MMs') {
+        w1 = ri(rng, 2, 5); w2 = ri(rng, 1, w1); n1 = ri(rng, 1, d - 1); n2 = ri(rng, 1, d - 1);
+        if (gcd(n1, d) !== 1 || gcd(n2, d) !== 1) continue;
+        if (!(w1 > w2 || (w1 === w2 && n1 > n2))) continue;
+        a = { w: w1, n: n1, d: d }; b = { w: w2, n: n2, d: d }; op = '−';
+      } else { /* wm: 자연수 − 진분수 */
+        w1 = ri(rng, 2, 5); n2 = ri(rng, 1, d - 1);
+        if (gcd(n2, d) !== 1) continue;
+        a = { w: w1, n: 0, d: 1 }; b = { w: 0, n: n2, d: d }; op = '−';
+      }
+      var A = mixedToRat(a), B = mixedToRat(b);
+      var R = op === '+' ? ratAdd(A, B) : ratSub(A, B);
+      if (R[0] <= 0) continue;
+      var ans = ratToMixed(R);
+      if (ans.w > 8) continue;
+      var data = { kind: 'frac', op: op, a: a, b: b, ans: ans };
+      return fprob(data, op, 3.1);
+    }
+    return null;
+  }
+
+  function genDec4(rng, idx, count) {
+    var pattern = ['tt', 'mh', 'hh', 'tt', 'mh', 'hh', 'mi', 'mh'];
+    var sub = pattern[idx % pattern.length];
+    var op = (idx % 2 === 0) ? '+' : '−';
+    for (var t = 0; t < 900; t++) {
+      var aH, bH;
+      if (sub === 'tt') {
+        aH = ri(rng, 11, 499) * 10; bH = ri(rng, 11, 499) * 10;
+      } else if (sub === 'hh') {
+        aH = ri(rng, 105, 4999); if (aH % 10 === 0) aH += 1;
+        bH = ri(rng, 105, 4999); if (bH % 10 === 0) bH += 1;
+      } else if (sub === 'mh') {
+        var tH = ri(rng, 11, 399) * 10;
+        var hH = ri(rng, 105, 3999); if (hH % 10 === 0) hH += 1;
+        if (rng() < 0.5) { aH = tH; bH = hH; } else { aH = hH; bH = tH; }
+      } else { /* mi: 정수 ± 소수 */
+        var intN = ri(rng, 2, 40) * 100;
+        var dH = ri(rng, 11, 899) * 10;
+        if (rng() < 0.5) { aH = intN; bH = dH; } else { aH = dH; bH = intN; }
+      }
+      if (aH === bH) continue;
+      if (sub === 'tt') {
+        if (aH % 100 === 0 || bH % 100 === 0) continue;
+      } else if (sub === 'hh') {
+        if (aH % 10 === 0 || bH % 10 === 0 || aH % 100 === 0 || bH % 100 === 0) continue;
+      } else if (sub === 'mh') {
+        var a1 = (aH % 10 === 0 && aH % 100 !== 0), b1 = (bH % 10 === 0 && bH % 100 !== 0);
+        if (!(a1 !== b1)) continue;
+      } else {
+        var aInt = (aH % 100 === 0), bInt = (bH % 100 === 0);
+        if (!(aInt !== bInt)) continue;
+      }
+      var rH;
+      if (op === '+') rH = aH + bH;
+      else { if (aH <= bH) continue; rH = aH - bH; }
+      if (rH <= 0 || rH > 9998) continue;
+      var sa = fmtH(aH), sb = fmtH(bH), sr = fmtH(rH);
+      var mainHTML = sa + ' <span class="op">' + op + '</span> ' + sb + ' <span class="eq">=</span> ' + ansBlank(2.3);
+      var mainText = sa + ' ' + op + ' ' + sb + ' =';
+      var data = { kind: 'dec', op: op, a: sa, b: sb, ans: sr, aH: aH, bH: bH, rH: rH };
+      return { key: mainText, prompt: null, textual: false, mainHTML: mainHTML, mainText: mainText, ansHTML: sr, ansText: sr, data: data };
+    }
+    return null;
+  }
+
+  function genCalc4(rng) {
+    var t = ri(rng, 0, 11);
+    var a, b, c, d, k, s;
+    switch (t) {
+      case 0: a = ri(rng, 2, 40); b = ri(rng, 2, 9); c = ri(rng, 2, 9); return a + ' + ' + b + ' × ' + c;
+      case 1: a = ri(rng, 2, 9); b = ri(rng, 2, 9); c = ri(rng, 2, 40); return a + ' × ' + b + ' + ' + c;
+      case 2: b = ri(rng, 2, 9); c = ri(rng, 2, 9); a = b * c + ri(rng, 2, 30); return a + ' − ' + b + ' × ' + c;
+      case 3: a = ri(rng, 2, 15); b = ri(rng, 2, 15); c = ri(rng, 2, 9); return '(' + a + ' + ' + b + ') × ' + c;
+      case 4: a = ri(rng, 6, 30); b = ri(rng, 2, a - 2); c = ri(rng, 2, 9); return '(' + a + ' − ' + b + ') × ' + c;
+      case 5: a = ri(rng, 2, 9); b = ri(rng, 2, 9); c = ri(rng, 2, 9); d = ri(rng, 2, 9); return a + ' × ' + b + ' − ' + c + ' × ' + d;
+      case 6: b = ri(rng, 2, 9); k = ri(rng, 2, 9); a = b * k; c = ri(rng, 2, 40); return a + ' ÷ ' + b + ' + ' + c;
+      case 7: c = ri(rng, 2, 9); k = ri(rng, 2, 9); b = c * k; a = ri(rng, 2, 40); return a + ' + ' + b + ' ÷ ' + c;
+      case 8: c = ri(rng, 2, 9); k = ri(rng, 2, 12); s = c * k; a = ri(rng, 1, s - 1); b = s - a; return '(' + a + ' + ' + b + ') ÷ ' + c;
+      case 9: c = ri(rng, 2, 6); k = ri(rng, 2, 9); a = c * k; b = ri(rng, 2, 9); d = ri(rng, 2, 40); return a + ' × ' + b + ' ÷ ' + c + ' + ' + d;
+      case 10: a = ri(rng, 2, 9); b = ri(rng, 2, 9); c = ri(rng, 2, 30); return '100 − ' + a + ' × ' + b + ' + ' + c;
+      default: b = ri(rng, 2, 9); c = ri(rng, 2, 9); d = ri(rng, 2, c - 1); a = ri(rng, 2, 40); return a + ' + ' + b + ' × (' + c + ' − ' + d + ')';
+    }
+  }
+
+  function genMixed4(rng, idx, count) {
+    var isBox = idx % 2 === 1;
+    for (var t = 0; t < 400; t++) {
+      if (!isBox) {
+        var expr = genCalc4(rng), v;
+        try { v = evalNatural(expr); } catch (e) { continue; }
+        if (!isInt(v) || v < 0 || v > 400) continue;
+        var mainHTML = expr + ' <span class="eq">=</span> ' + ansBlank(2.4);
+        var mainText = expr + ' =';
+        return { key: 'calc:' + expr, prompt: null, textual: false, mainHTML: mainHTML, mainText: mainText, ansHTML: String(v), ansText: String(v), data: { kind: 'calc', expr: expr, ans: v } };
+      }
+      var form = ri(rng, 0, 7);
+      var op, box, known, result, x;
+      if (form === 0) { x = ri(rng, 2, 40); known = ri(rng, 2, 40); op = '+'; box = 'L'; result = x + known; }
+      else if (form === 1) { x = ri(rng, 2, 40); known = ri(rng, 2, 40); op = '+'; box = 'R'; result = x + known; }
+      else if (form === 2) { x = ri(rng, 12, 60); known = ri(rng, 2, x - 2); op = '−'; box = 'L'; result = x - known; }
+      else if (form === 3) { known = ri(rng, 12, 60); x = ri(rng, 2, known - 2); op = '−'; box = 'R'; result = known - x; }
+      else if (form === 4) { x = ri(rng, 2, 12); known = ri(rng, 2, 9); op = '×'; box = 'L'; result = x * known; }
+      else if (form === 5) { x = ri(rng, 2, 12); known = ri(rng, 2, 9); op = '×'; box = 'R'; result = x * known; }
+      else if (form === 6) { var c6 = ri(rng, 2, 9); known = ri(rng, 2, 9); x = known * c6; op = '÷'; box = 'L'; result = c6; }
+      else { var c7 = ri(rng, 2, 9); x = ri(rng, 2, 9); known = c7 * x; op = '÷'; box = 'R'; result = c7; }
+      var BX = '<span class="bx" aria-label="네모"></span>';
+      var mh2, mt2;
+      if (box === 'L') {
+        mh2 = BX + ' <span class="op">' + op + '</span> ' + known + ' <span class="eq">=</span> ' + result;
+        mt2 = '□ ' + op + ' ' + known + ' = ' + result;
+      } else {
+        mh2 = known + ' <span class="op">' + op + '</span> ' + BX + ' <span class="eq">=</span> ' + result;
+        mt2 = known + ' ' + op + ' □ = ' + result;
+      }
+      return { key: 'box:' + mt2, prompt: null, textual: false, mainHTML: mh2, mainText: mt2, ansHTML: String(x), ansText: String(x), data: { kind: 'box', op: op, box: box, known: known, result: result, x: x } };
+    }
+    return null;
+  }
+
+  function randProper(rng, dmin, dmax) {
+    for (var t = 0; t < 200; t++) {
+      var d = ri(rng, dmin || 2, dmax || 10);
+      var n = ri(rng, 1, d - 1);
+      if (d >= 2 && gcd(n, d) === 1) return { w: 0, n: n, d: d };
+    }
+    return { w: 0, n: 1, d: 2 };
+  }
+  function randMixed(rng, wmax) {
+    for (var t = 0; t < 200; t++) {
+      var d = ri(rng, 2, 9);
+      var n = ri(rng, 1, d - 1);
+      if (gcd(n, d) === 1) return { w: ri(rng, 1, wmax || 3), n: n, d: d };
+    }
+    return { w: 1, n: 1, d: 2 };
+  }
+
+  function genFdiv(rng, idx, count) {
+    var pattern = ['nn', 'fn', 'ff', 'fn', 'ff', 'nn', 'ff', 'fn', 'ff', 'ff'];
+    var sub = pattern[idx % pattern.length];
+    for (var t = 0; t < 400; t++) {
+      var a, b;
+      if (sub === 'nn') {
+        var x = ri(rng, 1, 12), y = ri(rng, 2, 12);
+        if (x % y === 0) continue;
+        a = { w: x, n: 0, d: 1 }; b = { w: y, n: 0, d: 1 };
+      } else if (sub === 'fn') {
+        a = rng() < 0.45 ? randMixed(rng, 3) : randProper(rng, 2, 9);
+        b = { w: ri(rng, 2, 9), n: 0, d: 1 };
+      } else {
+        a = rng() < 0.4 ? randMixed(rng, 2) : randProper(rng, 2, 10);
+        b = rng() < 0.2 ? randMixed(rng, 2) : randProper(rng, 2, 10);
+      }
+      var A = mixedToRat(a), B = mixedToRat(b);
+      if (B[0] === 0) continue;
+      var R = ratDiv(A, B);
+      if (R[0] <= 0) continue;
+      if (R[1] > 48 || R[0] > 120) continue;
+      if (R[0] === R[1]) continue;
+      var ans = ratToMixed(R);
+      if (ans.w > 12) continue;
+      var data = { kind: 'fdiv', sub: sub, a: a, b: b, ans: ans };
+      return fprob(data, '÷', 3.3);
+    }
+    return null;
+  }
+
+  function decDivProb(data) {
+    var mainHTML = data.dividend + ' <span class="op">÷</span> ' + data.divisor + ' <span class="eq">=</span> ' + ansBlank(2.3);
+    var mainText = data.dividend + ' ÷ ' + data.divisor + ' =';
+    return { key: mainText, prompt: null, textual: false, mainHTML: mainHTML, mainText: mainText, ansHTML: data.ans, ansText: data.ans, data: data };
+  }
+
+  function genDdiv(rng, idx, count) {
+    var pattern = ['dn', 'dn', 'dd', 'dn', 'dd'];
+    var sub = pattern[idx % pattern.length];
+    for (var t = 0; t < 1200; t++) {
+      if (sub === 'dn') {
+        var k = ri(rng, 2, 9);
+        var qmax = Math.floor(9999 / k);
+        var qH;
+        if (rng() < 0.5) {
+          var h1 = Math.floor(qmax / 10);
+          if (h1 < 12) continue;
+          qH = ri(rng, 12, Math.min(999, h1)) * 10;
+        } else {
+          var hi2 = Math.min(9999, qmax);
+          if (hi2 < 105) continue;
+          qH = ri(rng, 105, hi2);
+          if (qH % 10 === 0) continue;
+        }
+        var aH = qH * k;
+        if (aH % 100 === 0) continue;
+        if (aH < 101 || aH > 9999) continue;
+        var dividend = fmtH(aH), ans = fmtH(qH);
+        if (dividend.indexOf('.') < 0 || ans.indexOf('.') < 0) continue;
+        return decDivProb({ kind: 'ddiv', sub: 'dn', dividend: dividend, divisor: String(k), ans: ans, aH: aH, k: k, qH: qH });
+      } else {
+        var bH;
+        if (rng() < 0.65) bH = ri(rng, 1, 95) * 10;           /* 0.1 ~ 9.5 */
+        else { bH = ri(rng, 11, 950); if (bH % 10 === 0) continue; }  /* 0.11 ~ 9.49 */
+        var qH2;
+        var qk = rng();
+        if (qk < 0.5) qH2 = ri(rng, 2, 30) * 100;            /* 정수 몫 */
+        else if (qk < 0.8) qH2 = ri(rng, 15, 99) * 10;       /* 소수 한 자리 몫 */
+        else qH2 = ri(rng, 105, 999);                        /* 소수 두 자리 몫 */
+        if ((bH * qH2) % 100 !== 0) continue;
+        var aH2 = (bH * qH2) / 100;
+        if (aH2 < 101 || aH2 > 9999) continue;
+        if (aH2 % 100 === 0) continue;
+        var dividend2 = fmtH(aH2), divisor2 = fmtH(bH), ans2 = fmtH(qH2);
+        if (dividend2.indexOf('.') < 0 || divisor2.indexOf('.') < 0) continue;
+        return decDivProb({ kind: 'ddiv', sub: 'dd', dividend: dividend2, divisor: divisor2, ans: ans2, aH: aH2, bH: bH, qH: qH2 });
+      }
+    }
+    return null;
+  }
+
+  function genRatio(rng, idx, count) {
+    var pattern = ['percent', 'rdec', 'pof', 'rfrac', 'baseof', 'percent', 'rdec', 'pof'];
+    var sub = pattern[idx % pattern.length];
+    for (var t = 0; t < 400; t++) {
+      if (sub === 'percent') {
+        var b = pick(rng, [2, 4, 5, 10, 20, 25, 50, 100]);
+        var a = ri(rng, 1, b);
+        if (a === b) continue;
+        var pct = (a * 100) / b;
+        if (!isInt(pct)) continue;
+        var text = a + josaEun(a) + ' ' + b + '의 몇 %입니까?';
+        return { key: 'pct:' + a + ':' + b, prompt: null, textual: true, mainHTML: text, mainText: text, ansHTML: pct + '%', ansText: pct + '%', data: { kind: 'percent', a: a, b: b, ans: pct } };
+      }
+      if (sub === 'rdec') {
+        var b2 = pick(rng, [2, 4, 5, 8, 10, 20, 25, 40, 50, 100]);
+        var a2 = ri(rng, 1, Math.min(b2 * 2, 99));
+        if (a2 % b2 === 0) continue;
+        var scale = 0, num = 0, sc;
+        var scales = [10, 100, 1000];
+        for (var i = 0; i < scales.length; i++) {
+          sc = scales[i];
+          if ((a2 * sc) % b2 === 0) { scale = sc; num = (a2 * sc) / b2; break; }
+        }
+        if (!scale) continue;
+        var digits = scale === 10 ? 1 : (scale === 100 ? 2 : 3);
+        var ip = Math.floor(num / scale), fp = String(num % scale);
+        while (fp.length < digits) fp = '0' + fp;
+        var ansStr = ip + '.' + fp;
+        if (ansStr.length > 6) continue;
+        var text2 = a2 + ' : ' + b2 + '의 비율을 소수로 나타내세요.';
+        return { key: 'rdec:' + a2 + ':' + b2, prompt: null, textual: true, mainHTML: text2, mainText: text2, ansHTML: ansStr, ansText: ansStr, data: { kind: 'ratioDec', a: a2, b: b2, ans: ansStr } };
+      }
+      if (sub === 'rfrac') {
+        var b3 = ri(rng, 2, 24), a3 = ri(rng, 2, 24);
+        if (a3 === b3) continue;
+        if (gcd(a3, b3) < 2) continue;
+        if (a3 % b3 === 0) continue;
+        var ans3 = ratToMixed(rat(a3, b3));
+        if (ans3.w > 4) continue;
+        var text3 = a3 + ' : ' + b3 + '의 비율을 분수로 나타내세요.';
+        return { key: 'rfrac:' + a3 + ':' + b3, prompt: null, textual: true, mainHTML: text3, mainText: text3, ansHTML: fracHTML(ans3), ansText: fracText(ans3), data: { kind: 'ratioFrac', a: a3, b: b3, ans: ans3 } };
+      }
+      if (sub === 'pof') {
+        var base = pick(rng, [20, 40, 60, 80, 100, 120, 200, 300, 400, 500, 600, 800]);
+        var pct2 = pick(rng, [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 75, 80, 90]);
+        var ans4 = (base * pct2) / 100;
+        if (!isInt(ans4)) continue;
+        var text4 = base + '의 ' + pct2 + '%는 얼마입니까?';
+        return { key: 'pof:' + base + ':' + pct2, prompt: null, textual: true, mainHTML: text4, mainText: text4, ansHTML: String(ans4), ansText: String(ans4), data: { kind: 'percentOf', base: base, pct: pct2, ans: ans4 } };
+      }
+      /* baseof */
+      var base5 = pick(rng, [20, 40, 60, 80, 100, 120, 200, 300, 400, 500, 600, 800]);
+      var pct3 = pick(rng, [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 75, 80, 90]);
+      var part = (base5 * pct3) / 100;
+      if (!isInt(part) || part < 1) continue;
+      var text5 = '어떤 수의 ' + pct3 + '%가 ' + part + '입니다. 어떤 수는 얼마입니까?';
+      return { key: 'baseof:' + pct3 + ':' + part, prompt: null, textual: true, mainHTML: text5, mainText: text5, ansHTML: String(base5), ansText: String(base5), data: { kind: 'baseOf', pct: pct3, part: part, ans: base5 } };
+    }
+    return null;
+  }
+
+  function genProp(rng, idx, count) {
+    var pattern = ['simp', 'eq', 'share', 'eq', 'simp', 'eq', 'share', 'eq', 'eq', 'share'];
+    var sub = pattern[idx % pattern.length];
+    for (var t = 0; t < 500; t++) {
+      if (sub === 'simp') {
+        var a = ri(rng, 2, 60), b = ri(rng, 2, 60);
+        if (a === b) continue;
+        var g = gcd(a, b);
+        if (g < 2) continue;
+        var sa = a / g, sb = b / g;
+        if (sa === sb) continue;
+        var mainHTML = a + ' : ' + b;
+        return { key: 'simp:' + a + ':' + b, prompt: '가장 간단한 자연수의 비로 나타내세요.', textual: false, mainHTML: mainHTML, mainText: mainHTML, ansHTML: sa + ' : ' + sb, ansText: sa + ' : ' + sb, data: { kind: 'simpRatio', a: a, b: b, ansA: sa, ansB: sb } };
+      }
+      if (sub === 'eq') {
+        var p = ri(rng, 1, 9), q = ri(rng, 1, 9);
+        if (p === q || gcd(p, q) !== 1) continue;
+        var m1 = ri(rng, 1, 6), m2 = ri(rng, 1, 6);
+        if (m1 === m2) continue;
+        var terms = [p * m1, q * m1, p * m2, q * m2];
+        var boxIdx = ri(rng, 0, 3);
+        var x = terms[boxIdx];
+        if (x > 99) continue;
+        var BX = '<span class="bx" aria-label="네모"></span>';
+        var disp = terms.map(function (v, i) { return i === boxIdx ? BX : String(v); });
+        var mh = disp[0] + ' : ' + disp[1] + ' <span class="eq">=</span> ' + disp[2] + ' : ' + disp[3];
+        var tx = terms.map(function (v, i) { return i === boxIdx ? '□' : String(v); });
+        var mt = tx[0] + ' : ' + tx[1] + ' = ' + tx[2] + ' : ' + tx[3];
+        return { key: 'peq:' + terms.join(':') + ':' + boxIdx, prompt: '□에 알맞은 수를 구하세요.', textual: false, mainHTML: mh, mainText: mt, ansHTML: String(x), ansText: String(x), data: { kind: 'propEq', terms: terms, boxIdx: boxIdx, x: x } };
+      }
+      var p2 = ri(rng, 1, 7), q2 = ri(rng, 1, 7);
+      if (p2 === q2 || gcd(p2, q2) !== 1) continue;
+      var item = pick(rng, ['개', '송이', '자루', '마리']);
+      var u = ri(rng, 1, 9);
+      var total = u * (p2 + q2);
+      if (total < 6) continue;
+      var ans1 = total * p2 / (p2 + q2), ans2 = total * q2 / (p2 + q2);
+      var text = total + item + '를 ' + p2 + ' : ' + q2 + josaRo(q2) + ' 나누면 각각 몇 ' + item + '일까요?';
+      var astr = ans1 + item + ', ' + ans2 + item;
+      return { key: 'share:' + total + ':' + p2 + ':' + q2, prompt: null, textual: true, mainHTML: text, mainText: text, ansHTML: astr, ansText: astr, data: { kind: 'propShare', total: total, r1: p2, r2: q2, item: item, ans1: ans1, ans2: ans2 } };
+    }
+    return null;
+  }
+
+  function genCalc6(rng) {
+    var t = ri(rng, 0, 9);
+    var a, b, c, d, k, q, s;
+    switch (t) {
+      case 0: a = ri(rng, 3, 12); b = ri(rng, 3, 12); c = ri(rng, 3, 12); d = ri(rng, 3, 12); return a + ' × ' + b + ' + ' + c + ' × ' + d;
+      case 1: a = ri(rng, 5, 60); b = ri(rng, 3, 9); c = ri(rng, 2, 12); d = ri(rng, 2, 12); return a + ' + ' + b + ' × (' + c + ' + ' + d + ')';
+      case 2: a = ri(rng, 5, 20); b = ri(rng, 5, 20); c = ri(rng, 3, 8); d = ri(rng, 2, 30); return '(' + a + ' + ' + b + ') × ' + c + ' − ' + d;
+      case 3: c = ri(rng, 2, 6); k = ri(rng, 3, 9); a = c * k; b = ri(rng, 3, 9); d = ri(rng, 3, 40); return a + ' × ' + b + ' ÷ ' + c + ' + ' + d;
+      case 4: a = ri(rng, 3, 9); b = ri(rng, 12, 30); c = ri(rng, 2, b - 2); d = ri(rng, 3, 40); return a + ' × (' + b + ' − ' + c + ') + ' + d;
+      case 5: c = ri(rng, 2, 6); k = ri(rng, 3, 8); b = c * k; d = ri(rng, 2, 6); a = k * d + ri(rng, 5, 40); return a + ' − ' + b + ' ÷ ' + c + ' × ' + d;
+      case 6: c = ri(rng, 2, 9); q = ri(rng, 3, 9); s = c * q; a = ri(rng, 1, s - 1); b = s - a; d = ri(rng, 2, 9); return '(' + a + ' + ' + b + ') ÷ ' + c + ' × ' + d;
+      case 7: d = ri(rng, 2, 9); k = ri(rng, 3, 9); c = d * k; a = ri(rng, 4, 12); b = ri(rng, 4, 12); return a + ' × ' + b + ' − ' + c + ' ÷ ' + d;
+      case 8: a = ri(rng, 3, 12); b = ri(rng, 4, 12); c = ri(rng, 2, 8); d = ri(rng, 2, 8); return a + ' × ' + b + ' − (' + c + ' + ' + d + ')';
+      default: a = ri(rng, 3, 12); b = ri(rng, 3, 9); c = ri(rng, 2, 9); d = ri(rng, 3, 30); return a + ' × ' + b + ' × ' + c + ' − ' + d;
+    }
+  }
+
+  function genEq6(rng, idx, count) {
+    var isCalc = idx % 2 === 1;
+    for (var t = 0; t < 500; t++) {
+      if (isCalc) {
+        var expr = genCalc6(rng), v;
+        try { v = evalNatural(expr); } catch (e) { continue; }
+        if (!isInt(v) || v < 0 || v > 1000) continue;
+        var mhC = expr + ' <span class="eq">=</span> ' + ansBlank(2.4);
+        var mtC = expr + ' =';
+        return { key: 'calc:' + expr, prompt: null, textual: false, mainHTML: mhC, mainText: mtC, ansHTML: String(v), ansText: String(v), data: { kind: 'calc', expr: expr, ans: v } };
+      }
+      var forms = ['x+a', 'x-a', 'a-x', 'ax', 'x/a', 'a/x', 'ax+b', 'ax-b'];
+      var form = pick(rng, forms);
+      var x, a, b = null, c;
+      if (form === 'x+a') { a = ri(rng, 2, 40); x = ri(rng, 2, 50); c = x + a; }
+      else if (form === 'x-a') { a = ri(rng, 2, 40); x = ri(rng, 10, 60); c = x - a; if (c < 1) continue; }
+      else if (form === 'a-x') { x = ri(rng, 2, 40); c = ri(rng, 2, 40); a = x + c; }
+      else if (form === 'ax') { a = ri(rng, 2, 9); x = ri(rng, 2, 12); c = a * x; }
+      else if (form === 'x/a') { a = ri(rng, 2, 9); c = ri(rng, 2, 12); x = a * c; }
+      else if (form === 'a/x') { x = ri(rng, 2, 9); c = ri(rng, 2, 9); a = c * x; }
+      else if (form === 'ax+b') { a = ri(rng, 2, 9); x = ri(rng, 2, 12); b = ri(rng, 2, 30); c = a * x + b; }
+      else { a = ri(rng, 2, 9); x = ri(rng, 2, 12); b = ri(rng, 2, 30); c = a * x - b; if (c < 1) continue; }
+      var X = '<i class="var">x</i>';
+      var mh, mt;
+      if (form === 'x+a') { mh = X + ' <span class="op">+</span> ' + a + ' <span class="eq">=</span> ' + c; mt = 'x + ' + a + ' = ' + c; }
+      else if (form === 'x-a') { mh = X + ' <span class="op">−</span> ' + a + ' <span class="eq">=</span> ' + c; mt = 'x − ' + a + ' = ' + c; }
+      else if (form === 'a-x') { mh = a + ' <span class="op">−</span> ' + X + ' <span class="eq">=</span> ' + c; mt = a + ' − x = ' + c; }
+      else if (form === 'ax') { mh = a + ' <span class="op">×</span> ' + X + ' <span class="eq">=</span> ' + c; mt = a + ' × x = ' + c; }
+      else if (form === 'x/a') { mh = X + ' <span class="op">÷</span> ' + a + ' <span class="eq">=</span> ' + c; mt = 'x ÷ ' + a + ' = ' + c; }
+      else if (form === 'a/x') { mh = a + ' <span class="op">÷</span> ' + X + ' <span class="eq">=</span> ' + c; mt = a + ' ÷ x = ' + c; }
+      else if (form === 'ax+b') { mh = a + ' <span class="op">×</span> ' + X + ' <span class="op">+</span> ' + b + ' <span class="eq">=</span> ' + c; mt = a + ' × x + ' + b + ' = ' + c; }
+      else { mh = a + ' <span class="op">×</span> ' + X + ' <span class="op">−</span> ' + b + ' <span class="eq">=</span> ' + c; mt = a + ' × x − ' + b + ' = ' + c; }
+      return { key: 'eq:' + mt, prompt: 'x의 값을 구하세요.', textual: false, mainHTML: mh, mainText: mt, ansHTML: 'x = ' + x, ansText: String(x), data: { kind: 'eq', form: form, a: a, b: b, c: c, x: x } };
+    }
+    return null;
+  }
+
+  /* ============================================================
+     4) Unit registry
+     ============================================================ */
+  var UNITS = {
+    add3: { id: 'add3', grade: 4, label: '3자리 덧셈', hint: '세 자리 수의 덧셈을 계산하세요. 받아올림이 있는지 꼭 확인해요.', vertical: true, gen: genAdd3 },
+    sub3: { id: 'sub3', grade: 4, label: '3자리 뺄셈', hint: '세 자리 수의 뺄셈을 계산하세요. 받아내림이 있는지 꼭 확인해요.', vertical: true, gen: genSub3 },
+    mix3: { id: 'mix3', grade: 4, label: '3자리 덧셈·뺄셈 혼합', hint: '덧셈과 뺄셈을 구별해 계산하세요. 받아올림과 받아내림에 주의해요.', vertical: true, gen: genMix3 },
+    mul: { id: 'mul', grade: 4, label: '곱셈', hint: '몇십·몇백 곱하기, (세 자리)×(한 자리), (세 자리)×(두 자리) 곱셈을 계산하세요.', vertical: true, gen: genMul },
+    div: { id: 'div', grade: 4, label: '나눗셈', hint: '몫과 나머지를 구하세요. 나누어떨어지면 몫만 씁니다.', vertical: false, gen: genDiv },
+    frac4: { id: 'frac4', grade: 4, label: '분수 덧셈·뺄셈', hint: '분모가 같은 분수의 덧셈과 뺄셈을 하고, 답은 기약분수나 대분수로 나타내세요.', vertical: false, gen: genFrac4 },
+    dec4: { id: 'dec4', grade: 4, label: '소수 덧셈·뺄셈', hint: '소수의 덧셈과 뺄셈을 계산하세요. 소수점의 자리를 맞추어 계산해요.', vertical: false, gen: genDec4 },
+    mixed4: { id: 'mixed4', grade: 4, label: '혼합 계산 · □ 구하기', hint: '계산 순서에 맞게 계산하고, □에 알맞은 수를 구하세요.', vertical: false, gen: genMixed4 },
+    fdiv: { id: 'fdiv', grade: 6, label: '분수의 나눗셈', hint: '분수의 나눗셈을 계산하고, 답은 기약분수나 대분수로 나타내세요.', vertical: false, gen: genFdiv },
+    ddiv: { id: 'ddiv', grade: 6, label: '소수의 나눗셈', hint: '소수의 나눗셈을 계산하세요. 나누어떨어지는 문제입니다.', vertical: false, gen: genDdiv },
+    ratio: { id: 'ratio', grade: 6, label: '비와 비율 · 백분율', hint: '비율을 소수·분수·백분율로 나타내거나, 비교하는 양과 기준량을 구하세요.', vertical: false, gen: genRatio },
+    prop: { id: 'prop', grade: 6, label: '비례식 · 비례배분', hint: '가장 간단한 자연수의 비로 나타내거나, □에 알맞은 수를 구하고, 비례배분하세요.', vertical: false, gen: genProp },
+    eq6: { id: 'eq6', grade: 6, label: '기초 방정식 · 혼합 계산', hint: 'x의 값을 구하고, 계산 순서에 맞게 계산하세요.', vertical: false, gen: genEq6 }
+  };
+  var GRADE_UNITS = {
+    4: ['add3', 'sub3', 'mix3', 'mul', 'div', 'frac4', 'dec4', 'mixed4'],
+    6: ['fdiv', 'ddiv', 'ratio', 'prop', 'eq6']
+  };
+  var UNIT_IDS = Object.keys(UNITS);
+
+  /* ============================================================
+     5) Self-verification (math correctness of every generated problem)
+     ============================================================ */
+  function verifyEq(d, ansText) {
+    var x = d.x, a = d.a, b = d.b, c = d.c;
+    if (!(isInt(x) && x > 0 && isInt(a) && a > 0 && isInt(c) && c >= 0)) return false;
+    var ok;
+    switch (d.form) {
+      case 'x+a': ok = (x + a === c); break;
+      case 'x-a': ok = (x - a === c); break;
+      case 'a-x': ok = (a - x === c); break;
+      case 'ax': ok = (a * x === c); break;
+      case 'x/a': ok = (x === a * c); break;
+      case 'a/x': ok = (a === c * x); break;
+      case 'ax+b': ok = (isInt(b) && a * x + b === c); break;
+      case 'ax-b': ok = (isInt(b) && a * x - b === c); break;
+      default: return false;
+    }
+    return ok && ansText === String(x);
+  }
+
+  function verifyProblem(p) {
+    var d = p && p.data;
+    if (!d || !d.kind) return false;
+    if (typeof p.mainText !== 'string' || typeof p.ansText !== 'string' || !p.ansText.length || !p.mainText.length) return false;
+    if (/NaN|undefined|Infinity|null/.test(p.mainText + '|' + p.ansText + '|' + p.mainHTML + '|' + p.ansHTML)) return false;
+    switch (d.kind) {
+      case 'add':
+        return isInt(d.a) && isInt(d.b) && d.a >= 100 && d.a <= 999 && d.b >= 100 && d.b <= 999 && d.a + d.b === d.ans && p.ansText === String(d.ans);
+      case 'sub':
+        return isInt(d.a) && isInt(d.b) && d.a >= 100 && d.a <= 999 && d.b >= 100 && d.b <= 999 && d.a > d.b && d.a - d.b === d.ans && d.ans > 0 && p.ansText === String(d.ans);
+      case 'mul':
+        return isInt(d.a) && isInt(d.b) && d.a * d.b === d.ans && p.ansText === String(d.ans);
+      case 'div':
+        return isInt(d.q) && isInt(d.r) && d.divisor > 0 && d.dividend > d.divisor && d.q * d.divisor + d.r === d.dividend && d.r >= 0 && d.r < d.divisor && d.q >= 1 && p.ansText === (d.r === 0 ? String(d.q) : d.q + ' … ' + d.r);
+      case 'frac': {
+        if (!isCanonMixed(d.a) || !isCanonMixed(d.b) || !isCanonMixed(d.ans)) return false;
+        if (d.op !== '+' && d.op !== '−') return false;
+        var A = mixedToRat(d.a), B = mixedToRat(d.b), C = mixedToRat(d.ans);
+        var R = d.op === '+' ? ratAdd(A, B) : ratSub(A, B);
+        return R[0] === C[0] && R[1] === C[1] && R[0] > 0 && p.ansText === fracText(d.ans);
+      }
+      case 'dec': {
+        if (!/^\d+(\.\d{1,2})?$/.test(d.a) || !/^\d+(\.\d{1,2})?$/.test(d.b) || !/^\d+(\.\d{1,2})?$/.test(d.ans)) return false;
+        var Ad = decH(d.a), Bd = decH(d.b), Cd = decH(d.ans);
+        var Rd = d.op === '+' ? Ad + Bd : Ad - Bd;
+        return (d.op === '+' || d.op === '−') && Rd === Cd && Rd > 0 && fmtH(Cd) === d.ans && fmtH(Ad) === d.a && fmtH(Bd) === d.b;
+      }
+      case 'calc': {
+        var v;
+        try { v = evalNatural(d.expr); } catch (e) { return false; }
+        return v === d.ans && isInt(d.ans) && d.ans >= 0 && p.ansText === String(d.ans);
+      }
+      case 'box': {
+        var x = d.x, k = d.known, c = d.result;
+        if (!(isInt(x) && isInt(k) && isInt(c) && x > 0 && k > 0 && c >= 0)) return false;
+        var lhs = d.box === 'L' ? applyOp(d.op, x, k) : applyOp(d.op, k, x);
+        return lhs !== null && lhs === c && p.ansText === String(x);
+      }
+      case 'fdiv': {
+        if (!isCanonMixed(d.a) || !isCanonMixed(d.b) || !isCanonMixed(d.ans)) return false;
+        var Af = mixedToRat(d.a), Bf = mixedToRat(d.b), Cf = mixedToRat(d.ans);
+        if (Bf[0] === 0) return false;
+        var Rf = ratDiv(Af, Bf);
+        return Rf[0] === Cf[0] && Rf[1] === Cf[1] && Rf[0] > 0 && p.ansText === fracText(d.ans);
+      }
+      case 'ddiv': {
+        if (!/^\d+(\.\d{1,2})?$/.test(d.dividend) || !/^\d+(\.\d{1,2})?$/.test(d.ans)) return false;
+        if (d.sub === 'dn') {
+          if (!isInt(d.k) || d.k <= 0 || d.aH !== d.qH * d.k) return false;
+          return d.divisor === String(d.k) && d.dividend === fmtH(d.aH) && d.ans === fmtH(d.qH) && d.dividend.indexOf('.') >= 0;
+        }
+        if (!/^\d+(\.\d{1,2})?$/.test(d.divisor)) return false;
+        if (d.bH <= 0) return false;
+        if (d.aH * 100 !== d.bH * d.qH) return false;
+        return d.dividend === fmtH(d.aH) && d.divisor === fmtH(d.bH) && d.ans === fmtH(d.qH) && d.dividend.indexOf('.') >= 0 && d.divisor.indexOf('.') >= 0;
+      }
+      case 'ratioFrac': {
+        if (!isCanonMixed(d.ans)) return false;
+        var Rr = rat(d.a, d.b), Cr = mixedToRat(d.ans);
+        return d.b > 0 && Rr[0] === Cr[0] && Rr[1] === Cr[1] && p.ansText === fracText(d.ans);
+      }
+      case 'ratioDec': {
+        var parts = parseDecParts(d.ans);
+        var vv = parts[0], kk = parts[1];
+        if (!(isInt(vv) && kk >= 1 && kk <= 3)) return false;
+        return d.b > 0 && d.a * Math.pow(10, kk) === d.b * vv && p.ansText === d.ans;
+      }
+      case 'percent':
+        return isInt(d.a) && isInt(d.b) && d.b > 0 && d.a >= 1 && d.a < d.b && isInt(d.ans) && d.ans * d.b === d.a * 100 && p.ansText === d.ans + '%';
+      case 'percentOf':
+        return isInt(d.ans) && d.ans * 100 === d.base * d.pct && p.ansText === String(d.ans);
+      case 'baseOf':
+        return isInt(d.ans) && d.ans > 0 && d.part * 100 === d.ans * d.pct && p.ansText === String(d.ans);
+      case 'simpRatio':
+        return isInt(d.ansA) && isInt(d.ansB) && d.a * d.ansB === d.b * d.ansA && gcd(d.ansA, d.ansB) === 1 && d.ansA < d.a && d.ansB < d.b && p.ansText === d.ansA + ' : ' + d.ansB;
+      case 'propEq': {
+        var tt = d.terms;
+        if (!(tt && tt.length === 4)) return false;
+        return tt[0] * tt[3] === tt[1] * tt[2] && tt[d.boxIdx] === d.x && d.x > 0 && isInt(d.x) && p.ansText === String(d.x);
+      }
+      case 'propShare':
+        return isInt(d.ans1) && isInt(d.ans2) && d.ans1 + d.ans2 === d.total && d.ans1 * d.r2 === d.ans2 * d.r1 && d.ans1 * (d.r1 + d.r2) === d.total * d.r1 && p.ansText === d.ans1 + d.item + ', ' + d.ans2 + d.item;
+      case 'eq':
+        return verifyEq(d, p.ansText);
+    }
+    return false;
+  }
+
+  /* ============================================================
+     6) Sheet generation
+     ============================================================ */
+  function codeOf(seed) {
+    var s = ((seed >>> 0) >>> 0).toString(36).toUpperCase();
+    while (s.length < 6) s = '0' + s;
+    return s;
+  }
+  function randomSeed() {
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return 100000000 + (arr[0] % 900000000);
+      }
+    } catch (e) { /* ignore */ }
+    return 100000000 + Math.floor(Math.random() * 900000000);
+  }
+
+  function generateSheet(unitId, count, seed, opts) {
+    opts = opts || {};
+    var def = UNITS[unitId];
+    if (!def) throw new Error('unknown unit: ' + unitId);
+    count = (count | 0) || 20;
+    var s = (seed >>> 0) || 1;
+    var rng = mulberry32(s);
+    var problems = [], seen = Object.create(null);
+    for (var i = 0; i < count; i++) {
+      var chosen = null;
+      for (var t = 0; t < 160; t++) {
+        var p = def.gen(rng, i, count, opts);
+        if (!p) continue;
+        if (seen[p.key]) continue;
+        if (!verifyProblem(p)) continue;
+        chosen = p; break;
+      }
+      if (!chosen) throw new Error('problem generation failed: ' + unitId + ' #' + (i + 1));
+      seen[chosen.key] = 1;
+      problems.push(chosen);
+    }
+    shuffle(rng, problems);
+    for (var j = 0; j < problems.length; j++) problems[j].n = j + 1;
+    return {
+      unitId: unitId, grade: def.grade, count: count, seed: s,
+      vertical: def.vertical ? opts.vertical !== false : false,
+      code: codeOf(s), problems: problems
+    };
+  }
+
+  /* ============================================================
+     7) Sheet rendering (worksheet + answer key)
+     ============================================================ */
+  var FS_BY_COUNT = { 10: 20, 16: 18, 20: 16.5, 24: 15 };
+  var AFS_BY_COUNT = { 10: 21, 16: 19, 20: 17.5, 24: 16.5 };
+  var CUR_ANSWERS = true;
+
+  function mastHTML(sheet, isAnswer) {
+    var def = UNITS[sheet.unitId];
+    var orient = def.vertical ? (' · ' + (sheet.vertical ? '세로셈' : '가로셈')) : '';
+    var gradeBadge = '<span class="gbadge">GRADE ' + def.grade + '</span>';
+    if (isAnswer) {
+      return '<div class="mast">' +
+        '<div class="mast-l">' +
+          '<div class="mast-k">하루 한 장 연산 학습지 · 정답지</div>' +
+          '<div class="mast-t">' + gradeBadge + '<span class="mast-title">' + def.label + ' 정답' + orient + '</span></div>' +
+        '</div>' +
+        '<div class="aknote"><div>문제 번호 순서와 같습니다</div><div class="mono">SEED #' + sheet.code + ' · ' + sheet.count + '문제</div></div>' +
+      '</div>';
+    }
+    return '<div class="mast">' +
+      '<div class="mast-l">' +
+        '<div class="mast-k">하루 한 장 연산 학습지</div>' +
+        '<div class="mast-t">' + gradeBadge + '<span class="mast-title">' + def.label + orient + '</span></div>' +
+      '</div>' +
+      '<div class="caps">' +
+        '<span class="cap"><b>이름</b><span class="ln ln-name"></span></span>' +
+        '<span class="cap"><b>날짜</b><span class="ln ln-y"></span><span class="u">년</span><span class="ln ln-m"></span><span class="u">월</span><span class="ln ln-d"></span><span class="u">일</span></span>' +
+        '<span class="cap"><b>시간</b><span class="ln ln-min"></span><span class="u">분</span><span class="ln ln-sec"></span><span class="u">초</span></span>' +
+        '<span class="cap"><b>점수</b><span class="ln ln-score"></span><span class="u">/ ' + sheet.count + '</span></span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function worksheetHTML(sheet) {
+    var def = UNITS[sheet.unitId];
+    var rows = sheet.count / 2;
+    var cells = '';
+    for (var i = 0; i < sheet.problems.length; i++) {
+      var p = sheet.problems[i];
+      var isV = sheet.vertical && !!p.verticalHTML;
+      cells += '<div class="prob' + (isV ? ' vert' : '') + '">' +
+        '<span class="pnum">' + (p.n < 10 ? '0' + p.n : p.n) + '</span>' +
+        '<div class="pbody">' +
+          (p.prompt ? '<div class="prompt">' + p.prompt + '</div>' : '') +
+          '<div class="pmain' + (p.textual ? ' textual' : '') + '">' + (isV ? p.verticalHTML : p.mainHTML) + '</div>' +
+          dotWork() +
+        '</div></div>';
+    }
+    return mastHTML(sheet, false) +
+      '<p class="hint">' + def.hint + '</p>' +
+      '<div class="grid ws" style="--rows:' + rows + '">' + cells + '</div>' +
+      '<div class="sfoot"><span class="sf-name">하루 한 장 연산 학습지</span><span class="mono">SEED #' + sheet.code + '</span><span class="pg" id="pg-ws">' + (CUR_ANSWERS ? '1 / 2' : '1 / 1') + '</span></div>';
+  }
+
+  function answerHTML(sheet) {
+    var rows = sheet.count / 2;
+    var cells = '';
+    for (var i = 0; i < sheet.problems.length; i++) {
+      var p = sheet.problems[i];
+      cells += '<div class="ansrow">' +
+        '<span class="pnum">' + (p.n < 10 ? '0' + p.n : p.n) + '</span>' +
+        '<span class="amain">' + p.ansHTML + '</span>' +
+        '</div>';
+    }
+    return mastHTML(sheet, true) +
+      '<p class="hint">같은 문제 번호끼리 짝이 맞습니다. 아이가 푼 문제지와 나란히 놓고 채점해 보세요.</p>' +
+      '<div class="grid ak" style="--rows:' + rows + '">' + cells + '</div>' +
+      '<div class="sfoot"><span class="sf-name">하루 한 장 연산 학습지</span><span class="mono">SEED #' + sheet.code + '</span><span class="pg">정답지 2 / 2</span></div>';
+  }
+
+  /* ============================================================
+     8) App state & UI
+     ============================================================ */
+  var state = { grade: 4, unit: 'add3', count: 20, seed: 0, vertical: true, withAnswers: true };
+  var currentSheet = null;
+  function el(id) { return document.getElementById(id); }
+
+  function readURL() {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { q = new URLSearchParams(''); }
+    var ug = parseInt(q.get('grade'), 10);
+    var uu = q.get('unit');
+    var grade = (ug === 4 || ug === 6) ? ug : 4;
+    if (uu && UNITS[uu]) grade = UNITS[uu].grade;
+    state.grade = grade;
+    state.unit = (uu && UNITS[uu] && UNITS[uu].grade === grade) ? uu : GRADE_UNITS[grade][0];
+    var c = parseInt(q.get('count'), 10);
+    state.count = (c === 10 || c === 16 || c === 20 || c === 24) ? c : 20;
+    var sraw = q.get('seed');
+    var sn = (sraw && /^\d+$/.test(sraw)) ? parseInt(sraw, 10) : NaN;
+    state.seed = (sn > 0 && sn <= 4294967295) ? sn : randomSeed();
+    var v = q.get('vert');
+    state.vertical = (v === null) ? true : (v !== '0');
+    var a = q.get('ans');
+    state.withAnswers = (a === null) ? true : (a !== '0');
+  }
+
+  function writeURL() {
+    try {
+      var p = new URLSearchParams();
+      p.set('grade', String(state.grade));
+      p.set('unit', state.unit);
+      p.set('count', String(state.count));
+      p.set('seed', String(state.seed));
+      p.set('vert', state.vertical ? '1' : '0');
+      p.set('ans', state.withAnswers ? '1' : '0');
+      history.replaceState(null, '', location.pathname + '?' + p.toString());
+    } catch (e) { /* file:// or sandboxed */ }
+  }
+
+  function fit() {
+    var preview = el('preview');
+    if (!preview) return;
+    var cs = getComputedStyle(preview);
+    var avail = preview.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    if (!(avail > 0)) avail = document.documentElement.clientWidth - 24;
+    var W = 210 * 96 / 25.4, H = 297 * 96 / 25.4;
+    var s = Math.max(0.2, Math.min(1, avail / W));
+    document.documentElement.style.setProperty('--scale', String(s));
+    var wraps = document.querySelectorAll('.pagewrap');
+    for (var i = 0; i < wraps.length; i++) {
+      wraps[i].style.width = (W * s) + 'px';
+      wraps[i].style.height = (H * s) + 'px';
+    }
+  }
+
+  function fillSheets(sheet) {
+    var ws = el('sheet-ws');
+    ws.dataset.grade = String(sheet.grade);
+    ws.style.setProperty('--rows', String(sheet.count / 2));
+    ws.style.setProperty('--fs', (FS_BY_COUNT[sheet.count] || 16) + 'pt');
+    ws.innerHTML = worksheetHTML(sheet);
+    var ak = el('sheet-ak');
+    ak.dataset.grade = String(sheet.grade);
+    ak.style.setProperty('--rows', String(sheet.count / 2));
+    ak.style.setProperty('--fs', (AFS_BY_COUNT[sheet.count] || 17.5) + 'pt');
+    ak.innerHTML = answerHTML(sheet);
+  }
+
+  function syncAnswerVisibility() {
+    el('col-ak').hidden = !state.withAnswers;
+    el('with-answers').checked = state.withAnswers;
+    el('btn-ans').setAttribute('aria-pressed', String(state.withAnswers));
+    var pg = el('pg-ws');
+    if (pg) pg.textContent = state.withAnswers ? '1 / 2' : '1 / 1';
+    var pill = el('pill-pages');
+    if (pill) pill.textContent = state.withAnswers ? '문제 1쪽 + 정답지 1쪽' : '문제 1쪽';
+    fit();
+  }
+
+  function syncStatus() {
+    var def = UNITS[state.unit];
+    var code = codeOf(state.seed);
+    el('seedcode').textContent = '#' + code;
+    el('pv-seed').textContent = 'SEED #' + code;
+    var bits = [state.grade + '학년', def.label, state.count + '문제'];
+    if (def.vertical) bits.push(state.vertical ? '세로셈' : '가로셈');
+    el('pv-desc').textContent = bits.join(' · ');
+    document.title = '하루 한 장 연산 학습지 · ' + state.grade + '학년 ' + def.label;
+  }
+
+  function render() {
+    var def = UNITS[state.unit];
+    document.body.dataset.grade = String(state.grade);
+
+    var gbtns = document.querySelectorAll('#grade-seg button');
+    for (var i = 0; i < gbtns.length; i++) {
+      gbtns[i].setAttribute('aria-selected', String(parseInt(gbtns[i].dataset.grade, 10) === state.grade));
+    }
+
+    var chips = el('unit-chips');
+    chips.innerHTML = '';
+    var ids = GRADE_UNITS[state.grade];
+    for (var k = 0; k < ids.length; k++) {
+      (function (uid) {
+        var u = UNITS[uid];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (uid === state.unit ? ' on' : '');
+        b.textContent = u.label;
+        b.dataset.unit = uid;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', String(uid === state.unit));
+        b.addEventListener('click', function () {
+          if (state.unit !== uid) { state.unit = uid; render(); }
+        });
+        chips.appendChild(b);
+      })(ids[k]);
+    }
+
+    var cbtns = document.querySelectorAll('#count-seg button');
+    for (var j = 0; j < cbtns.length; j++) cbtns[j].classList.toggle('on', parseInt(cbtns[j].dataset.count, 10) === state.count);
+
+    el('orient-opt').hidden = !def.vertical;
+    var ob = document.querySelectorAll('#orient-seg button');
+    for (var m = 0; m < ob.length; m++) ob[m].classList.toggle('on', (ob[m].dataset.vert === '1') === state.vertical);
+
+    CUR_ANSWERS = state.withAnswers;
+    currentSheet = generateSheet(state.unit, state.count, state.seed, { vertical: state.vertical });
+    fillSheets(currentSheet);
+    syncAnswerVisibility();
+    syncStatus();
+    fit();
+    writeURL();
+  }
+
+  /* events */
+  var gseg = document.querySelectorAll('#grade-seg button');
+  for (var gi = 0; gi < gseg.length; gi++) {
+    (function (b) {
+      b.addEventListener('click', function () {
+        var g = parseInt(b.dataset.grade, 10);
+        if (g === state.grade) return;
+        state.grade = g;
+        if (GRADE_UNITS[g].indexOf(state.unit) < 0) state.unit = GRADE_UNITS[g][0];
+        render();
+      });
+    })(gseg[gi]);
+  }
+  var cseg = document.querySelectorAll('#count-seg button');
+  for (var ci = 0; ci < cseg.length; ci++) {
+    (function (b) {
+      b.addEventListener('click', function () {
+        var c = parseInt(b.dataset.count, 10);
+        if (c === state.count) return;
+        state.count = c;
+        render();
+      });
+    })(cseg[ci]);
+  }
+  var oseg = document.querySelectorAll('#orient-seg button');
+  for (var oi = 0; oi < oseg.length; oi++) {
+    (function (b) {
+      b.addEventListener('click', function () {
+        var v = b.dataset.vert === '1';
+        if (v === state.vertical) return;
+        state.vertical = v;
+        render();
+      });
+    })(oseg[oi]);
+  }
+  el('with-answers').addEventListener('change', function (e) {
+    state.withAnswers = e.target.checked;
+    CUR_ANSWERS = state.withAnswers;
+    var pg = el('pg-ws');
+    if (pg) pg.textContent = state.withAnswers ? '1 / 2' : '1 / 1';
+    syncAnswerVisibility();
+    writeURL();
+  });
+  el('btn-new').addEventListener('click', function () {
+    state.seed = randomSeed();
+    render();
+  });
+  el('btn-ans').addEventListener('click', function () {
+    state.withAnswers = !state.withAnswers;
+    CUR_ANSWERS = state.withAnswers;
+    var pg = el('pg-ws');
+    if (pg) pg.textContent = state.withAnswers ? '1 / 2' : '1 / 1';
+    syncAnswerVisibility();
+    writeURL();
+  });
+  el('btn-print').addEventListener('click', function () { window.print(); });
+  el('btn-copy').addEventListener('click', function () {
+    var btn = el('btn-copy');
+    var text = location.href;
+    function done(ok) {
+      btn.textContent = ok ? '복사됨 ✓' : '링크를 복사해 주세요';
+      setTimeout(function () { btn.textContent = '링크 복사'; }, 1700);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+      } else fallback();
+    } catch (e) { fallback(); }
+    function fallback() {
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
+      } catch (e2) { ok = false; }
+      done(ok);
+    }
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 120); });
+
+  /* expose engine for verification */
+  window.MathPrint = {
+    version: '1.0.0',
+    units: UNIT_IDS.map(function (id) { var u = UNITS[id]; return { id: u.id, grade: u.grade, label: u.label, vertical: u.vertical }; }),
+    gradeUnits: GRADE_UNITS,
+    generateSheet: generateSheet,
+    verifyProblem: verifyProblem,
+    evalNatural: evalNatural,
+    fmtH: fmtH,
+    fracText: fracText,
+    codeOf: codeOf
+  };
+
+  readURL();
+  render();
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); }
+  window.addEventListener('load', fit);
+})();
+</script>
+</body>
+</html>

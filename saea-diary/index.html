@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="새아와 엄마와의 교환일기" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="manifest" href="manifest.webmanifest?v=20261230d" />
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=20261230d" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20261230d" />
+<link rel="manifest" href="manifest.webmanifest?v=20270101a" />
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=20270101a" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=20270101a" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -590,7 +590,7 @@
 <div id="share-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="share-title">
   <div class="modal-card" role="document">
     <h3 class="modal-title" id="share-title">알림 보내기</h3>
-    <p class="modal-sub">아래 내용을 공유하거나 복사해서 가족에게 보내 보세요.</p>
+    <p class="modal-sub">일기 내용은 담지 않고, 쓴 날짜만 알려요. 아래 알림을 공유하거나 복사해 보내 보세요.</p>
     <pre class="share-preview" id="share-preview"></pre>
     <div class="modal-actions">
       <button type="button" id="share-share" class="primary">공유하기</button>
@@ -1071,34 +1071,24 @@
   /* ── 알림 보내기 ── */
   var pendingRole = null;
   var pendingText = '';
-  function excerpt(t) {
-    t = t.trim();
-    if (t.length > 140) t = t.slice(0, 140).replace(/\s+$/, '') + '…';
-    return t;
-  }
   function buildShareText(role) {
     var v = days[selectedDate] || {};
     var body = (role === 'kid' ? v.kid : v.mom) || '';
     if (!body.trim()) return null;
+    /* 일기 본문은 보내지 않고, 쓴 날짜만 알려요 */
     var dl = dateLabel(selectedDate);
     var lines;
     if (role === 'kid') {
       lines = [
-        '[' + TITLE + ' · ' + dl + ']',
-        KID_NAME + '가 엄마에게 오늘의 일기를 썼어요! 💌',
-        '',
-        '"' + excerpt(body) + '"',
-        '',
-        '엄마, 교환일기 보러 와 주세요 💛'
+        '[' + TITLE + ']',
+        dl + ' ' + KID_NAME + '가 교환일기를 썼어요 💌',
+        '엄마, 확인해 주세요 💛'
       ];
     } else {
       lines = [
-        '[' + TITLE + ' · ' + dl + ']',
-        '엄마가 ' + KID_NAME + '에게 오늘의 일기를 남겼어요! 💛',
-        '',
-        '"' + excerpt(body) + '"',
-        '',
-        KID_NAME + ', 교환일기에서 확인해 봐 ' + EMOJI
+        '[' + TITLE + ']',
+        dl + ' 엄마가 교환일기를 남겼어요 💛',
+        KID_NAME + ', 확인해 봐 ' + EMOJI
       ];
     }
     return lines.join('\n');
@@ -1136,7 +1126,7 @@
   }
   function copyText(text, okMsg) {
     function done(ok) {
-      if (ok) showToast(okMsg || '복사되었어요! 카톡이나 문자에 붙여넣기 해 주세요', 3200);
+      if (ok) showToast(okMsg || '알림 메시지가 복사되었어요! 카톡이나 문자에 붙여넣기 해 주세요', 3200);
       else openSmsApp(text);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1180,7 +1170,7 @@
     if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
   });
   shareCopyBtn.addEventListener('click', function () {
-    copyText(pendingText, '복사되었어요! 카톡이나 문자에 붙여넣어 보내 보세요');
+    copyText(pendingText, '알림 메시지가 복사되었어요! 카톡이나 문자에 붙여넣어 보내 보세요');
     closeModal();
   });
   shareSmsBtn.addEventListener('click', function () {
@@ -1198,7 +1188,7 @@
         if (p && typeof p.then === 'function') {
           p.then(function () { closeModal(); showToast('알림을 보냈어요!'); }).catch(function (err) {
             if (err && err.name === 'AbortError') return;
-            copyText(text, '공유가 안 되어 대신 복사했어요! 붙여넣어 보내 보세요');
+            copyText(text, '공유가 안 되어 알림 메시지를 대신 복사했어요! 붙여넣어 보내 보세요');
             closeModal();
           });
           return;
@@ -1209,7 +1199,7 @@
         if (err && err.name === 'AbortError') return;
       }
     }
-    copyText(text, '이 브라우저는 공유 기능이 없어 대신 복사했어요! 붙여넣어 보내 보세요');
+    copyText(text, '이 브라우저는 공유 기능이 없어 알림 메시지를 대신 복사했어요! 붙여넣어 보내 보세요');
     closeModal();
   });
 
